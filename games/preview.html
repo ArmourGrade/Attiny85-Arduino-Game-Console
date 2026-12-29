@@ -1,0 +1,2455 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cosmo games preview</title><style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0c1113;color:#dfe5e4;font:15px/1.5 system-ui,sans-serif;padding:24px 20px 32px}
+header{max-width:1240px;margin:0 auto 20px}h1{font-size:24px;margin:0;color:#d9b77a;font-weight:600}header p{margin:4px 0 0;color:#a3adac;max-width:70ch}
+main{max-width:1240px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+section{background:#141b1e;border:1px solid #2a3438;border-radius:14px;padding:16px}section.on{border-color:#d9b77a}
+h2{margin:0;font-size:18px;color:#d9b77a}section p{margin:2px 0 12px;color:#a3adac;min-height:3em}
+canvas{display:block;width:100%;aspect-ratio:2;image-rendering:pixelated;background:#000;border:6px solid #05080a;border-radius:6px}
+.pad{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}button{font:inherit;color:inherit;background:#222c30;border:1px solid #3a474c;border-radius:9px;padding:10px;cursor:pointer;min-height:44px}
+.pad button{min-height:60px;touch-action:none;user-select:none}button:hover{background:#2b373c}button.down{background:#d9b77a;color:#0c1113}button:focus-visible{outline:2px solid #d9b77a;outline-offset:2px}
+.row{display:flex;gap:10px}.row button{flex:1}</style></head><body><header><h1>ARMOUR GRADE: six Cosmo games</h1><p>Each screen runs the real game code, translated for the browser. Demo runs are playing. Choose “Play it myself” to take over with the on-screen buttons or the ← and → keys.</p></header><main></main><script>
+const LIST=[["Prism_Raider","Prism Raider","Tank raid, 10 mazes. The tank drives by itself: tap to turn, press both buttons to stop and shoot. Smash every reactor.","Turn left","Turn right"],["Comet_Hauler","Comet Hauler","Space shooter, 10 routes, 5 gatekeepers. Press both buttons to shoot. Every pod you tow is an extra gun.","Fly up","Fly down"],["Nova_Trooper","Nova Trooper","Run and gun. 10 levels, 10 bosses.","Jump","Shoot"],["Nebula_Patrol","Nebula Patrol","Space shooter. 10 sectors, 3 guardians. Press both buttons to shoot.","Left","Right"],["Tinker_Trek","Tinker Trek","Platform game, 10 levels. Hold one button to roll, tap the other to jump, tap again in the air for an air boost.","Roll left","Roll right"],["Cosmo_Snake","Cosmo Snake","10 levels, each one faster. Level 10 is endless.","Turn left","Turn right"]];const GAMES={Prism_Raider:function(R,H){const ROM$=[0,62,81,73,69,62,0,66,127,64,0,66,97,81,73,70,33,65,69,75,49,24,20,18,127,16,39,69,69,69,57,60,74,73,73,48,1,113,9,5,3,54,73,73,73,54,6,73,73,41,30,0,54,54,0,0,14,31,62,31,14,8,28,62,127,0,8,8,8,8,8,0,127,62,28,8,0,0,95,0,0,42,28,127,28,42,126,17,17,17,126,127,73,73,73,54,62,65,65,65,34,127,65,65,34,28,127,73,73,73,65,127,9,9,9,1,62,65,73,73,122,127,8,8,8,127,0,65,127,65,0,32,64,65,63,1,127,8,20,34,65,127,64,64,64,64,127,2,12,2,127,127,4,8,16,127,62,65,65,65,62,127,9,9,9,6,62,65,81,33,94,127,9,25,41,70,70,73,73,73,49,1,1,127,1,1,63,64,64,64,63,31,32,64,32,31,63,64,56,64,63,99,20,8,20,99,7,8,112,8,7,97,81,73,69,67,0,0,0,0,0,0,0,192,224,248,254,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,254,248,224,192,0,0,0,0,0,0,0,0,0,128,224,248,252,255,255,255,255,255,255,63,15,3,129,224,240,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,240,224,128,0,0,28,126,255,255,255,255,255,63,31,7,1,0,0,0,6,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,199,255,255,255,255,255,255,255,255,126,28,0,0,1,7,7,3,192,224,248,254,255,255,252,240,224,128,0,0,0,0,0,0,0,0,0,0,0,0,0,0,128,224,248,252,255,255,255,255,255,255,63,15,3,1,0,0,0,0,0,0,0,0,0,1,7,31,127,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,63,31,7,1,0,0,0,0,0,0,0,0,0,0,128,224,120,30,199,224,248,222,199,209,220,223,223,195,189,255,231,165,255,24,24,63,45,62,230,230,62,45,63,24,24,255,165,231,255,189,195,252,180,124,103,103,124,180,252,34,62,20,54,62,8,8,8,0,0,27,30,242,30,27,0,16,16,16,124,108,40,124,68,0,216,120,79,120,216,0,0,255,189,231,165,231,189,255,24,127,85,127,227,227,127,85,127,24,255,189,231,165,231,189,255,254,170,254,199,199,254,170,254,129,195,126,102,231,189,24,24,51,30,60,228,228,60,30,51,24,24,189,231,102,126,195,129,204,120,60,39,39,60,120,204,254,255,191,251,255,239,255,127,0,90,36,90,90,36,90,0,126,129,165,153,153,165,129,126,192,224,176,216,108,54,27,15,15,27,54,108,216,176,224,192,0,60,102,90,90,102,60,0,126,129,153,189,189,153,129,126,8,90,36,125,190,36,90,16,137,36,0,65,0,0,164,9,0,0,0,0,0,0,0,0,16,1,17,0,0,17,16,1,16,0,0,0,2,0,0,3,7,0,34,0,0,34,0,0,16,0,0,0,2,0,0,3,16,1,17,0,0,17,16,1,0,0,0,0,0,0,0,0,7,16,0,0,32,0,0,49,0,32,0,1,0,16,0,0,16,16,0,33,2,16,16,1,16,0,0,0,0,0,1,0,16,1,1,32,18,0,1,1,0,0,1,0,16,0,2,0,19,0,0,2,0,0,1,48,7,0,0,1,0,0,0,80,16,17,1,1,16,0,17,49,0,0,0,2,16,0,0,17,16,1,17,17,33,1,16,17,48,1,0,0,32,0,0,0,0,17,0,1,16,16,1,1,0,0,0,1,16,0,0,48,3,32,0,1,16,0,2,48,17,16,0,2,32,0,1,17,0,16,16,1,16,1,1,0,32,0,0,7,0,0,2,0,0,16,16,1,16,1,1,0,17,16,0,2,32,0,1,17,3,32,0,1,16,0,2,48,7,0,1,0,0,64,16,19,16,1,1,17,16,16,16,16,16,0,2,49,16,0,0,0,16,16,1,17,17,16,1,1,0,0,1,0,0,16,0,2,4,32,0,33,1,16,16,1,19,0,0,1,1,32,0,48,0,2,0,49,1,0,2,0,16,1,1,1,1,1,17,0,48,1,1,0,0,1,49,0,16,1,17,33,17,1,17,0,0,0,32,112,32,0,0,0,16,1,1,17,1,1,17,0,3,0,2,0,0,0,2,48,7,1,0,2,0,16,0,48,0,1,1,1,17,32,16,0,32,0,1,1,52,17,16,2,16,1,1,17,16,1,16,0,0,0,2,0,0,0,16,1,16,17,1,17,18,32,0,0,3,0,0,1,0,16,64,16,3,2,16,0,0,1,32,48,0,17,16,16,1,1,17,0,2,1,32,16,1,2,16,32,0,1,17,0,0,17,16,0,0,0,32,112,0,2,0,0,16,1,1,17,16,16,16,1,3,32,0,19,0,0,2,48,7,32,0,0,1,32,0,48,16,16,1,1,1,1,17,0,16,16,3,1,0,1,16,2,16,16,17,1,1,17,0,0,32,0,0,0,1,0,2,1,16,16,1,33,1,65,0,1,0,16,3,1,0,49,1,0,3,2,0,1,16,0,32,48,16,1,1,0,16,16,16,1,0,1,1,17,32,16,16,0,2,0,2,113,16,32,0,32,0,1,1,1,16,16,16,0,16,1,1,18,16,16,16,1,3,2,0,49,20,0,32,48,174,213,128,168,63,211,0,64,141,20,32,2,161,200,218,18,129,207,217,241,219,64,164,166,175,118,4,79,4,59,4,46,10,0,65,82,77,79,85,82,32,71,82,65,68,69,0,94,3,70,3,94,3,52,7,0,70,4,59,4,52,4,46,4,34,12,0,79,6,105,6,125,6,210,16,0,77,65,90,69,0,83,77,65,83,72,0,82,69,65,67,84,79,82,83,0,86,73,67,84,79,82,89,0,65,76,76,32,82,69,65,67,84,79,82,83,32,68,79,87,78,0,71,65,77,69,32,79,86,69,82,0,77,65,90,69,0,83,67,79,82,69,0,66,69,83,84,0,78,69,87,32,82,69,67,79,82,68,0,80,82,73,83,77,0,82,65,73,68,69,82,0,66,69,83,84,0,60,32,77,65,90,69,0,78,69,87,32,62,0,80,82,69,83,83,32,83,84,65,82,84,0];const rd=a=>{if(!(a>0&&a<ROM$.length))throw new Error('flash read '+a);return ROM$[a]};
+const ix=(i,n,s)=>{if(!(i>=0&&i<n))throw new Error('index '+s+'['+i+']');return i};const sh=n=>{if(!(n>=0&&n<16))throw new Error('shift '+n);return n};
+const buf=new Uint8Array(128);
+let page=0;
+let frame=0;
+let held=0;
+let pressed=0;
+let seed=0;
+let sndPeriod=0;
+let sndTime=0;
+let sndSlide=0;
+let tune=0;
+function i2cStart(){{(R.PORTB=((((R.PORTB|(1<<3))<<16>>16))&255));
+(R.PORTB=((((R.PORTB|(1<<4))<<16>>16))&255));
+0;
+(R.PORTB=((((R.PORTB&((~(1<<3))<<16>>16))<<16>>16))&255));
+0;
+(R.PORTB=((((R.PORTB&((~(1<<4))<<16>>16))<<16>>16))&255));
+}}
+function i2cStop(){{(R.PORTB=((((R.PORTB&((~(1<<3))<<16>>16))<<16>>16))&255));
+(R.PORTB=((((R.PORTB|(1<<4))<<16>>16))&255));
+0;
+(R.PORTB=((((R.PORTB|(1<<3))<<16>>16))&255));
+}}
+function i2cByte(b){return;{for(let i=((8)&255);i;(i=((i-1)&255))){if(((b&128)<<16>>16))(R.PORTB=((((R.PORTB|(1<<3))<<16>>16))&255));
+else (R.PORTB=((((R.PORTB&((~(1<<3))<<16>>16))<<16>>16))&255));
+(R.PORTB=((((R.PORTB|(1<<4))<<16>>16))&255));
+0;
+(R.PORTB=((((R.PORTB&((~(1<<4))<<16>>16))<<16>>16))&255));
+(b=((((b<<sh(1))<<16>>16))&255));
+}(R.PORTB=((((R.PORTB&((~(1<<3))<<16>>16))<<16>>16))&255));
+(R.PORTB=((((R.PORTB|(1<<4))<<16>>16))&255));
+0;
+(R.PORTB=((((R.PORTB&((~(1<<4))<<16>>16))<<16>>16))&255));
+}}
+function sendStrip(){H.strip(page,buf);buf.fill(0);return;{i2cStart();
+i2cByte(((120)&255));
+i2cByte(((0)&255));
+i2cByte(((((176+page)<<16>>16))&255));
+i2cByte(((0)&255));
+i2cByte(((16)&255));
+i2cStop();
+i2cStart();
+i2cByte(((120)&255));
+i2cByte(((64)&255));
+for(let i=((0)&255);(i<128?1:0);(i=((i+1)&255))){i2cByte(((buf[ix(i,128,'buf')])&255));
+(buf[ix(i,128,'buf')]=((0)&255));
+}i2cStop();
+}}
+function sfx(period,slide,time){{(tune=(0));
+(sndPeriod=((period)&255));
+(sndSlide=((slide)<<24>>24));
+(sndTime=((time)&255));
+}}
+function playTune(t){{(tune=(t));
+(sndTime=((0)&255));
+}}
+function soundStep(){{if((((sndTime==0?1:0)&&tune)?1:0)){let p=((rd(tune))&255);if(p){(sndPeriod=((p)&255));
+(sndSlide=((0)<<24>>24));
+(sndTime=((rd((tune+1)))&255));
+(tune=((tune+2)));
+}else {(tune=(0));
+}}if(sndTime){(R.OCR1A=((sndPeriod)&255));
+(R.OCR1C=((sndPeriod)&255));
+(R.TCCR1=((151)&255));
+(sndPeriod=((((sndPeriod+sndSlide)<<16>>16))&255));
+(sndTime=((sndTime-1)&255));
+}else {(R.TCCR1=((0)&255));
+}}}
+function* endFrame(){yield;{while(((((R.TIFR&(1<<4))<<16>>16))?0:1)){}(R.TIFR=(((1<<4))&255));
+(frame=((frame+1)&255));
+soundStep();
+let now=((0)&255);let pins=((R.PINB)&255);if(((pins&(1<<0))<<16>>16))(now=((((now|1)<<16>>16))&255));
+if(((pins&(1<<2))<<16>>16))(now=((((now|2)<<16>>16))&255));
+(pressed=((((now&((~held)<<16>>16))<<16>>16))&255));
+(held=((now)&255));
+}}
+function rnd(){{(seed=((((seed^((seed<<sh(7))&65535))&65535))&65535));
+(seed=((((seed^((seed>>sh(9))&65535))&65535))&65535));
+(seed=((((seed^((seed<<sh(8))&65535))&65535))&65535));
+return ((seed)&255);}}
+function put(x,bits){{if((((x>=0?1:0)&&(x<128?1:0))?1:0))(buf[ix(x,128,'buf')]=((((buf[ix(x,128,'buf')]|bits)<<16>>16))&255));
+}}
+function sprite(x,y,s,w,tall){{let top=((((((page*8)<<16>>16)-y)<<16>>16))<<16>>16);if((((top<=((-8)<<16>>16)?1:0)||(top>=16?1:0))?1:0))return;for(let i=((0)&255);(i<w?1:0);(i=((i+1)&255))){let v=((rd((s+i)))&65535);if(tall)(v=((((v|((((rd(((s+w)+i)))&65535)<<sh(8))&65535))&65535))&65535));
+if((top<0?1:0))(v=((((v<<sh(((-top)<<16>>16)))&65535))&65535));
+else (v=((((v>>sh(top))&65535))&65535));
+put(((((x+i)<<16>>16))<<16>>16),((v)&255));
+}}}
+function bar(x,y,w,bits){{let top=((((((page*8)<<16>>16)-y)<<16>>16))<<16>>16);if((((top<=((-8)<<16>>16)?1:0)||(top>=8?1:0))?1:0))return;let v=((bits)&255);if((top<0?1:0))(v=((((v<<sh(((-top)<<16>>16)))<<16>>16))&255));
+else (v=((((v>>sh(top))<<16>>16))&255));
+for(let i=((0)&255);(i<w?1:0);(i=((i+1)&255)))put(((((x+i)<<16>>16))<<16>>16),((v)&255));
+}}
+function bigPicture(x,y,s){{let top=((((((page*8)<<16>>16)-y)<<16>>16))<<16>>16);if((((top<=((-8)<<16>>16)?1:0)||(top>=32?1:0))?1:0))return;for(let i=((0)&255);(i<16?1:0);(i=((i+1)&255))){let c=((i)&255);if((c>7?1:0))(c=((((15-c)<<16>>16))&255));
+let v=((((rd((s+c))|((((rd(((s+8)+c)))&65535)<<sh(8))&65535))&65535))&65535);let bits=((0)&255);for(let b=((0)&255);(b<8?1:0);(b=((b+1)&255))){let r=((((top+b)<<16>>16))<<24>>24);if((((r>=0?1:0)&&(r<32?1:0))?1:0)){if((((((v>>sh((((r>>sh(1))<<16>>16))))&65535))&1)&65535))(bits=((((bits|((1<<sh(b))<<16>>16))<<16>>16))&255));
+}}put(((((x+((i*2)<<16>>16))<<16>>16))<<16>>16),((bits)&255));
+put(((((((x+((i*2)<<16>>16))<<16>>16)+1)<<16>>16))<<16>>16),((bits)&255));
+}}}
+function letter(x,c){{if((c<48?1:0))return;let g=((1+(((((c-48)<<16>>16))*5)<<16>>16)));for(let i=((0)&255);(i<5?1:0);(i=((i+1)&255)))put(((((x+i)<<16>>16))<<16>>16),((rd((g+i)))&255));
+}}
+function text(row,x,s){{if((row!=page?1:0))return;let c=((rd(s))&255);while(c){letter(((x)&255),((c)&255));
+(x=((((x+6)<<16>>16))&255));
+(s=(s+1));
+(c=((rd(s))&255));
+}}}
+function bigText(row,x,s){{let half=((((page-row)<<16>>16))&255);if((half>1?1:0))return;let c=((rd(s))&255);while(c){if((c>=48?1:0)){let g=((1+(((((c-48)<<16>>16))*5)<<16>>16)));for(let i=((0)&255);(i<5?1:0);(i=((i+1)&255))){let v=((rd((g+i)))&255);if(half)(v=((((v>>sh(4))<<16>>16))&255));
+let d=((0)&255);if(((v&1)<<16>>16))(d=((((d|3)<<16>>16))&255));
+if(((v&2)<<16>>16))(d=((((d|12)<<16>>16))&255));
+if(((v&4)<<16>>16))(d=((((d|48)<<16>>16))&255));
+if(((v&8)<<16>>16))(d=((((d|192)<<16>>16))&255));
+put(((((x+((i*2)<<16>>16))<<16>>16))<<16>>16),((d)&255));
+put(((((((x+((i*2)<<16>>16))<<16>>16)+1)<<16>>16))<<16>>16),((d)&255));
+}}(x=((((x+12)<<16>>16))&255));
+(s=(s+1));
+(c=((rd(s))&255));
+}}}
+function number(row,x,v,digits){{if((row!=page?1:0))return;while(digits){(digits=((digits-1)&255));
+letter(((((x+((digits*6)<<16>>16))<<16>>16))&255),((((48+((((v)&65535)%((10)&65535))&65535))&65535))&255));
+(v=((((Math.trunc(((v)&65535)/((10)&65535)))&65535))&65535));
+}}}
+function loadHigh(){{let v=((H.eer((80)))&65535);if((((v)&65535)==((65535)&65535)?1:0))(v=((0)&65535));
+return ((v)&65535);}}
+function saveHigh(v){{H.eew((80),v);
+}}
+function* bootLogo(){{playTune((1247));
+for(let t=((0)&255);(t<90?1:0);(t=((t+1)&255))){for((page=((0)&255));(page<8?1:0);(page=((page+1)&255))){if((page<5?1:0)){for(let i=((0)&255);(i<46?1:0);(i=((i+1)&255))){if((i<((t*3)<<16>>16)?1:0))put(((((41+i)<<16>>16))<<16>>16),((rd(((216+((page*46)<<16>>16))+i)))&255));
+}}if((t>16?1:0))text(((6)&255),((28)&255),(1256));
+sendStrip();
+}(yield* endFrame());
+if((((t>20?1:0)&&pressed)?1:0))return;}}}
+function* consoleInit(){{(R.CLKPR=(((1<<7))&255));
+(R.CLKPR=((0)&255));
+(R.DDRB=(((((((1<<1)|(1<<3))<<16>>16)|(1<<4))<<16>>16))&255));
+(R.PORTB=(((((1<<3)|(1<<4))<<16>>16))&255));
+(R.TCCR0A=(((1<<1))&255));
+(R.TCCR0B=((5)&255));
+(R.OCR0A=((255)&255));
+(R.TIMSK=((0)&255));
+for(let i=((0)&255);(i<6?1:0);(i=((i+1)&255)))(yield* endFrame());
+i2cStart();
+i2cByte(((120)&255));
+i2cByte(((0)&255));
+for(let i=((0)&255);(((i)&65535)<((25)&65535)?1:0);(i=((i+1)&255)))i2cByte(((rd((1222+i)))&255));
+i2cStop();
+(seed=((44257)&65535));
+(yield* bootLogo());
+}}
+const cells=new Uint8Array(112);
+const tankKind=new Uint8Array(5);
+const tankX=new Uint8Array(5);
+const tankY=new Uint8Array(5);
+const tankDir=new Uint8Array(5);
+const tankHp=new Uint8Array(5);
+const tankWait=new Uint8Array(5);
+const shotDir=new Uint8Array(6);
+const shotX=new Uint8Array(6);
+const shotY=new Uint8Array(6);
+const blastX=new Uint8Array(4);
+const blastY=new Uint8Array(4);
+const blastT=new Uint8Array(4);
+let want=0;
+let tap=0;
+let tapT=0;
+let both=0;
+let reload=0;
+let safe=0;
+let startX=0;
+let startY=0;
+let reactors=0;
+let buildT=0;
+let ticks=0;
+let lives=0;
+let level=0;
+let score=0;
+let high=0;
+function stepX(x,d){{if((d==0?1:0))(x=((x+1)&255));
+if((d==2?1:0))(x=((x-1)&255));
+return ((x)&255);}}
+function stepY(y,d){{if((d==1?1:0))(y=((y+1)&255));
+if((d==3?1:0))(y=((y-1)&255));
+return ((y)&255);}}
+function isOpen(cx,cy){{if((((cx>15?1:0)||(cy>6?1:0))?1:0))return ((0)&255);let c=((cells[ix(((((cy*16)<<16>>16)+cx)<<16>>16),112,'cells')])&255);return (((((c==0?1:0)||(c==6?1:0))?1:0))&255);}}
+function onGrid(i){{return (((((((((tankX[ix(i,5,'tankX')]|tankY[ix(i,5,'tankY')])<<16>>16))&7)<<16>>16))==0?1:0))&255);}}
+function gap(a,b){{if((a>b?1:0))return ((((a-b)<<16>>16))&255);return ((((b-a)<<16>>16))&255);}}
+function blast(x,y){{for(let i=((0)&255);(i<4?1:0);(i=((i+1)&255))){if((((blastT[ix(i,4,'blastT')]==0?1:0)||(i==((4-1)<<16>>16)?1:0))?1:0)){(blastX[ix(i,4,'blastX')]=((x)&255));
+(blastY[ix(i,4,'blastY')]=((y)&255));
+(blastT[ix(i,4,'blastT')]=((14)&255));
+return;}}}}
+function drive(i){{let d=((tankDir[ix(i,5,'tankDir')])&255);if(onGrid(((i)&255))){if((isOpen(((stepX(((((tankX[ix(i,5,'tankX')]>>sh(3))<<16>>16))&255),((d)&255)))&255),((stepY(((((tankY[ix(i,5,'tankY')]>>sh(3))<<16>>16))&255),((d)&255)))&255))?0:1))return ((0)&255);}let x=((stepX(((tankX[ix(i,5,'tankX')])&255),((d)&255)))&255);let y=((stepY(((tankY[ix(i,5,'tankY')])&255),((d)&255)))&255);for(let j=((0)&255);(j<5?1:0);(j=((j+1)&255))){if((((j!=i?1:0)&&tankKind[ix(j,5,'tankKind')])?1:0)){let before=((((gap(((tankX[ix(i,5,'tankX')])&255),((tankX[ix(j,5,'tankX')])&255))+gap(((tankY[ix(i,5,'tankY')])&255),((tankY[ix(j,5,'tankY')])&255)))<<16>>16))&255);let after=((((gap(((x)&255),((tankX[ix(j,5,'tankX')])&255))+gap(((y)&255),((tankY[ix(j,5,'tankY')])&255)))<<16>>16))&255);if((((((after<before?1:0)&&(gap(((x)&255),((tankX[ix(j,5,'tankX')])&255))<8?1:0))?1:0)&&(gap(((y)&255),((tankY[ix(j,5,'tankY')])&255))<8?1:0))?1:0))return ((0)&255);}}(tankX[ix(i,5,'tankX')]=((x)&255));
+(tankY[ix(i,5,'tankY')]=((y)&255));
+return ((1)&255);}}
+function shoot(s,i){{if(shotDir[ix(s,6,'shotDir')])return;(shotDir[ix(s,6,'shotDir')]=((((tankDir[ix(i,5,'tankDir')]+1)<<16>>16))&255));
+(shotX[ix(s,6,'shotX')]=((((tankX[ix(i,5,'tankX')]+4)<<16>>16))&255));
+(shotY[ix(s,6,'shotY')]=((((tankY[ix(i,5,'tankY')]+4)<<16>>16))&255));
+}}
+function hurtPlayer(){{if(safe)return;(tankHp[ix(0,5,'tankHp')]=((tankHp[ix(0,5,'tankHp')]-1)&255));
+(safe=((50)&255));
+sfx(((150)&255),((6)<<24>>24),((10)&255));
+if((tankHp[ix(0,5,'tankHp')]==0?1:0)){(tankKind[ix(0,5,'tankKind')]=((0)&255));
+blast(((tankX[ix(0,5,'tankX')])&255),((tankY[ix(0,5,'tankY')])&255));
+sfx(((90)&255),((8)<<24>>24),((20)&255));
+(lives=((lives-1)&255));
+(safe=((45)&255));
+}}}
+function hitReactor(c,x,y){{(cells[ix(c,112,'cells')]=((((cells[ix(c,112,'cells')]+8)<<16>>16))&255));
+sfx(((50)&255),((10)<<24>>24),((5)&255));
+if(((((cells[ix(c,112,'cells')]>>sh(3))<<16>>16))>((2+(((level>>sh(2))<<16>>16)))<<16>>16)?1:0)){(cells[ix(c,112,'cells')]=((0)&255));
+(reactors=((reactors-1)&255));
+(score=((((score+50)&65535))&65535));
+blast(((x)&255),((y)&255));
+sfx(((120)&255),((7)<<24>>24),((18)&255));
+}}}
+function flyShot(s){{let d=((((shotDir[ix(s,6,'shotDir')]-1)<<16>>16))&255);let x=((stepX(((shotX[ix(s,6,'shotX')])&255),((d)&255)))&255);let y=((stepY(((shotY[ix(s,6,'shotY')])&255),((d)&255)))&255);if((((x>127?1:0)||(y>55?1:0))?1:0))return ((0)&255);(shotX[ix(s,6,'shotX')]=((x)&255));
+(shotY[ix(s,6,'shotY')]=((y)&255));
+let c=(((((((((y>>sh(3))<<16>>16))*16)<<16>>16)+(((x>>sh(3))<<16>>16)))<<16>>16))&255);let k=((((cells[ix(c,112,'cells')]&7)<<16>>16))&255);if((k==1?1:0))return ((0)&255);if((k==2?1:0)){(cells[ix(c,112,'cells')]=((0)&255));
+if(((((rnd()&7)<<16>>16))==0?1:0))(cells[ix(c,112,'cells')]=((6)&255));
+if((s<2?1:0)){(score=((score+1)&65535));
+sfx(((180)&255),((9)<<24>>24),((3)&255));
+}return ((0)&255);}if((k==3?1:0)){if((s<2?1:0))hitReactor(((c)&255),((((x&248)<<16>>16))&255),((((y&248)<<16>>16))&255));
+return ((0)&255);}if(((((((x&7)<<16>>16))==4?1:0)&&((((y&7)<<16>>16))==4?1:0))?1:0)){if((k==4?1:0))(shotDir[ix(s,6,'shotDir')]=((((4-d)<<16>>16))&255));
+if((k==5?1:0))(shotDir[ix(s,6,'shotDir')]=(((((((d^1)<<16>>16))+1)<<16>>16))&255));
+}let from=((0)&255);let to=((1)&255);if((s<2?1:0)){(from=((1)&255));
+(to=((5)&255));
+}for(let i=((from)&255);(i<to?1:0);(i=((i+1)&255))){let dx=((((x-tankX[ix(i,5,'tankX')])<<16>>16))&255);let dy=((((y-tankY[ix(i,5,'tankY')])<<16>>16))&255);if(((((tankKind[ix(i,5,'tankKind')]&&(dx<8?1:0))?1:0)&&(dy<8?1:0))?1:0)){if((i==0?1:0)){hurtPlayer();
+}else {(tankHp[ix(i,5,'tankHp')]=((tankHp[ix(i,5,'tankHp')]-1)&255));
+sfx(((60)&255),((12)<<24>>24),((4)&255));
+if((tankHp[ix(i,5,'tankHp')]==0?1:0)){(score=((((score+((tankKind[ix(i,5,'tankKind')]*5)<<16>>16))&65535))&65535));
+(tankKind[ix(i,5,'tankKind')]=((0)&255));
+blast(((tankX[ix(i,5,'tankX')])&255),((tankY[ix(i,5,'tankY')])&255));
+sfx(((100)&255),((9)<<24>>24),((10)&255));
+}}return ((0)&255);}}return ((1)&255);}}
+function moveShots(){{for(let s=((0)&255);(s<6?1:0);(s=((s+1)&255))){let n=((2)&255);if((s<2?1:0))(n=((4)&255));
+while(((n&&shotDir[ix(s,6,'shotDir')])?1:0)){if((flyShot(((s)&255))?0:1))(shotDir[ix(s,6,'shotDir')]=((0)&255));
+(n=((n-1)&255));
+}}}}
+function turnTo(b){{if(((b&1)<<16>>16))(want=(((((((want+3)<<16>>16))&3)<<16>>16))&255));
+else (want=(((((((want+1)<<16>>16))&3)<<16>>16))&255));
+}}
+function movePlayer(){{if(safe)(safe=((safe-1)&255));
+if(reload)(reload=((reload-1)&255));
+if((tankKind[ix(0,5,'tankKind')]==0?1:0)){if((((safe==0?1:0)&&lives)?1:0)){(tankKind[ix(0,5,'tankKind')]=((1)&255));
+(tankHp[ix(0,5,'tankHp')]=((3)&255));
+(tankX[ix(0,5,'tankX')]=((startX)&255));
+(tankY[ix(0,5,'tankY')]=((startY)&255));
+(tankDir[ix(0,5,'tankDir')]=((0)&255));
+(want=((0)&255));
+(safe=((60)&255));
+}return;}if((held==0?1:0))(both=((0)&255));
+if((held==3?1:0)){(both=((1)&255));
+(tap=((0)&255));
+}else if((both?0:1)){if(pressed){if(tap)turnTo(((tap)&255));
+(tap=((pressed)&255));
+(tapT=((4)&255));
+}if(tap){(tapT=((tapT-1)&255));
+if((((tapT==0?1:0)||(held==0?1:0))?1:0)){turnTo(((tap)&255));
+(tap=((0)&255));
+}}}let d=((tankDir[ix(0,5,'tankDir')])&255);if((want!=d?1:0)){let past=(((((((tankX[ix(0,5,'tankX')]|tankY[ix(0,5,'tankY')])<<16>>16))&7)<<16>>16))&255);if((d>1?1:0))(past=(((((((8-past)<<16>>16))&7)<<16>>16))&255));
+if((past<4?1:0)){let back=(((((((d+2)<<16>>16))&3)<<16>>16))&255);while(past){(tankX[ix(0,5,'tankX')]=((stepX(((tankX[ix(0,5,'tankX')])&255),((back)&255)))&255));
+(tankY[ix(0,5,'tankY')]=((stepY(((tankY[ix(0,5,'tankY')])&255),((back)&255)))&255));
+(past=((past-1)&255));
+}}if(((onGrid(((0)&255))||(want==((((((d+2)<<16>>16))&3)<<16>>16))?1:0))?1:0))(tankDir[ix(0,5,'tankDir')]=((want)&255));
+}if((held==3?1:0)){if((reload==0?1:0)){let s=((0)&255);if(shotDir[ix(0,6,'shotDir')])(s=((1)&255));
+if((shotDir[ix(s,6,'shotDir')]==0?1:0)){shoot(((s)&255),((0)&255));
+(reload=((7)&255));
+sfx(((40)&255),((9)<<24>>24),((4)&255));
+}}}else if((both?0:1)){drive(((0)&255));
+}let c=((((((((((((tankY[ix(0,5,'tankY')]+4)<<16>>16))>>sh(3))<<16>>16))*16)<<16>>16)+((((((tankX[ix(0,5,'tankX')]+4)<<16>>16))>>sh(3))<<16>>16)))<<16>>16))&255);if((cells[ix(c,112,'cells')]==6?1:0)){(cells[ix(c,112,'cells')]=((0)&255));
+if((tankHp[ix(0,5,'tankHp')]<3?1:0))(tankHp[ix(0,5,'tankHp')]=((tankHp[ix(0,5,'tankHp')]+1)&255));
+(score=((((score+5)&65535))&65535));
+sfx(((80)&255),((((-6)<<16>>16))<<24>>24),((8)&255));
+}}}
+function towards(i){{if((gap(((tankX[ix(i,5,'tankX')])&255),((tankX[ix(0,5,'tankX')])&255))>gap(((tankY[ix(i,5,'tankY')])&255),((tankY[ix(0,5,'tankY')])&255))?1:0)){if((tankX[ix(i,5,'tankX')]<tankX[ix(0,5,'tankX')]?1:0))return ((0)&255);return ((2)&255);}if((tankY[ix(i,5,'tankY')]<tankY[ix(0,5,'tankY')]?1:0))return ((1)&255);return ((3)&255);}}
+function moveEnemies(){{for(let i=((1)&255);(i<5?1:0);(i=((i+1)&255))){let k=((tankKind[ix(i,5,'tankKind')])&255);if(k){if(tankWait[ix(i,5,'tankWait')])(tankWait[ix(i,5,'tankWait')]=((tankWait[ix(i,5,'tankWait')]-1)&255));
+let go=((((ticks&1)<<16>>16))&255);if((k!=3?1:0))(go=((((((ticks&3)<<16>>16))!=0?1:0))&255));
+if(go){if(onGrid(((i)&255))){let r=((((rnd()&15)<<16>>16))&255);let keen=((((3+(((level>>sh(2))<<16>>16)))<<16>>16))&255);if((k==4?1:0))(keen=((9)&255));
+if((r<keen?1:0))(tankDir[ix(i,5,'tankDir')]=((towards(((i)&255)))&255));
+else if((r>13?1:0))(tankDir[ix(i,5,'tankDir')]=((((rnd()&3)<<16>>16))&255));
+}if((drive(((i)&255))?0:1)){if(onGrid(((i)&255)))(tankDir[ix(i,5,'tankDir')]=((((rnd()&3)<<16>>16))&255));
+else (tankDir[ix(i,5,'tankDir')]=(((((((tankDir[ix(i,5,'tankDir')]+2)<<16>>16))&3)<<16>>16))&255));
+}}if((((tankWait[ix(i,5,'tankWait')]==0?1:0)&&tankKind[ix(0,5,'tankKind')])?1:0)){let lined=(((((gap(((tankX[ix(i,5,'tankX')])&255),((tankX[ix(0,5,'tankX')])&255))<7?1:0)||(gap(((tankY[ix(i,5,'tankY')])&255),((tankY[ix(0,5,'tankY')])&255))<7?1:0))?1:0))&255);if((((((lined&&(tankDir[ix(i,5,'tankDir')]==towards(((i)&255))?1:0))?1:0))||((((rnd()&63)<<16>>16))==0?1:0))?1:0)){shoot(((((i+1)<<16>>16))&255),((i)&255));
+(tankWait[ix(i,5,'tankWait')]=((((70-((level*3)<<16>>16))<<16>>16))&255));
+}}}}}}
+function buildTank(){{if(buildT){(buildT=((buildT-1)&255));
+return;}(buildT=((20)&255));
+let slot=((0)&255);let top=((((2+(((level>>sh(2))<<16>>16)))<<16>>16))&255);for(let i=((1)&255);(i<=top?1:0);(i=((i+1)&255))){if((tankKind[ix(i,5,'tankKind')]==0?1:0))(slot=((i)&255));
+}if((slot==0?1:0))return;let c=((((((rnd())<<16>>16)%((112)<<16>>16))<<16>>16))&255);for(let n=((0)&255);(n<112?1:0);(n=((n+1)&255))){if(((((cells[ix(c,112,'cells')]&7)<<16>>16))==3?1:0)){for(let d=((0)&255);(d<4?1:0);(d=((d+1)&255))){let cx=((stepX(((((c&15)<<16>>16))&255),((d)&255)))&255);let cy=((stepY(((((c>>sh(4))<<16>>16))&255),((d)&255)))&255);if(isOpen(((cx)&255),((cy)&255))){let x=((((cx*8)<<16>>16))&255);let y=((((cy*8)<<16>>16))&255);let clear=((1)&255);for(let i=((0)&255);(i<5?1:0);(i=((i+1)&255))){if(((((tankKind[ix(i,5,'tankKind')]&&(gap(((x)&255),((tankX[ix(i,5,'tankX')])&255))<12?1:0))?1:0)&&(gap(((y)&255),((tankY[ix(i,5,'tankY')])&255))<12?1:0))?1:0))(clear=((0)&255));
+}if(clear){let k=((2)&255);let r=((((((rnd())<<16>>16)%((10)<<16>>16))<<16>>16))&255);if((((level>1?1:0)&&(r<3?1:0))?1:0))(k=((3)&255));
+if((((level>3?1:0)&&(r>((9-(((level>>sh(1))<<16>>16)))<<16>>16)?1:0))?1:0))(k=((4)&255));
+(tankKind[ix(slot,5,'tankKind')]=((k)&255));
+(tankX[ix(slot,5,'tankX')]=((x)&255));
+(tankY[ix(slot,5,'tankY')]=((y)&255));
+(tankDir[ix(slot,5,'tankDir')]=((d)&255));
+(tankHp[ix(slot,5,'tankHp')]=((1)&255));
+if((k==3?1:0))(tankHp[ix(slot,5,'tankHp')]=((3)&255));
+(tankWait[ix(slot,5,'tankWait')]=((40)&255));
+(buildT=((((130-((level*7)<<16>>16))<<16>>16))&255));
+return;}}}}(c=((c+1)&255));
+if((c==112?1:0))(c=((0)&255));
+}}}
+function startLevel(){{(reactors=((0)&255));
+let p=((662+((level*56)<<16>>16)));for(let c=((0)&255);(c<112?1:0);(c=((c+1)&255))){let v=((rd((p+(((c>>sh(1))<<16>>16)))))&255);if(((c&1)<<16>>16))(v=((((v>>sh(4))<<16>>16))&255));
+(v=((((v&7)<<16>>16))&255));
+if((v==3?1:0))(reactors=((reactors+1)&255));
+if((v==7?1:0)){(startX=(((((((c&15)<<16>>16))*8)<<16>>16))&255));
+(startY=(((((((c>>sh(4))<<16>>16))*8)<<16>>16))&255));
+(v=((0)&255));
+}(cells[ix(c,112,'cells')]=((v)&255));
+}for(let i=((0)&255);(i<5?1:0);(i=((i+1)&255)))(tankKind[ix(i,5,'tankKind')]=((0)&255));
+for(let i=((0)&255);(i<6?1:0);(i=((i+1)&255)))(shotDir[ix(i,6,'shotDir')]=((0)&255));
+for(let i=((0)&255);(i<4?1:0);(i=((i+1)&255)))(blastT[ix(i,4,'blastT')]=((0)&255));
+(safe=((0)&255));
+(tap=((0)&255));
+(both=((0)&255));
+(reload=((0)&255));
+(buildT=((30)&255));
+(ticks=((0)&255));
+}}
+function* drawGame(){{for((page=((0)&255));(page<8?1:0);(page=((page+1)&255))){if((page==0?1:0)){letter(((0)&255),((76)&255));
+number(((0)&255),((7)&255),((((level+1)<<16>>16))&65535),((2)&255));
+letter(((26)&255),((58)&255));
+number(((0)&255),((33)&255),((lives)&65535),((1)&255));
+if(tankKind[ix(0,5,'tankKind')]){for(let i=((0)&255);(i<tankHp[ix(0,5,'tankHp')]?1:0);(i=((i+1)&255)))bar(((((46+((i*5)<<16>>16))<<16>>16))<<16>>16),((1)<<16>>16),((4)&255),((31)&255));
+}sprite(((68)<<16>>16),((0)<<16>>16),((590+16)),((8)&255),((0)&255));
+number(((0)&255),((79)&255),((reactors)&65535),((1)&255));
+number(((0)&255),((98)&255),((score)&65535),((5)&255));
+}else {let c=(((((((page-1)<<16>>16))*16)<<16>>16))&255);for(let x=((0)&255);(x<128?1:0);(x=((((x+8)<<16>>16))&255))){let v=((((cells[ix(c,112,'cells')]&7)<<16>>16))&255);if(v){let s=((590+(((((v-1)<<16>>16))*8)<<16>>16)));if((((v==3?1:0)&&(((ticks&16)<<16>>16)))?1:0))(s=((590+48)));
+sprite(((x)<<16>>16),((((page*8)<<16>>16))<<16>>16),(s),((8)&255),((0)&255));
+}(c=((c+1)&255));
+}for(let i=((0)&255);(i<5?1:0);(i=((i+1)&255))){let k=((tankKind[ix(i,5,'tankKind')])&255);if(((k&&(((((i==0?1:0)&&(((safe&2)<<16>>16)))?1:0))?0:1))?1:0)){sprite(((tankX[ix(i,5,'tankX')])<<16>>16),((((tankY[ix(i,5,'tankY')]+8)<<16>>16))<<16>>16),(((462+(((((k-1)<<16>>16))*32)<<16>>16))+((tankDir[ix(i,5,'tankDir')]*8)<<16>>16))),((8)&255),((0)&255));
+}}for(let i=((0)&255);(i<6?1:0);(i=((i+1)&255))){if(shotDir[ix(i,6,'shotDir')])bar(((((shotX[ix(i,6,'shotX')]-1)<<16>>16))<<16>>16),((((shotY[ix(i,6,'shotY')]+7)<<16>>16))<<16>>16),((2)&255),((3)&255));
+}for(let i=((0)&255);(i<4?1:0);(i=((i+1)&255))){if(blastT[ix(i,4,'blastT')]){let s=(646);if((blastT[ix(i,4,'blastT')]<8?1:0))(s=((s+8)));
+sprite(((blastX[ix(i,4,'blastX')])<<16>>16),((((blastY[ix(i,4,'blastY')]+8)<<16>>16))<<16>>16),(s),((8)&255),((0)&255));
+}}}sendStrip();
+}(yield* endFrame());
+}}
+function* levelScreen(){{playTune((1269));
+for(let t=((0)&255);(t<60?1:0);(t=((t+1)&255))){for((page=((0)&255));(page<8?1:0);(page=((page+1)&255))){bigText(((1)&255),((22)&255),(1298));
+number(((2)&255),((82)&255),((((level+1)<<16>>16))&65535),((2)&255));
+text(((5)&255),((22)&255),(1303));
+number(((5)&255),((58)&255),((reactors)&65535),((1)&255));
+text(((5)&255),((70)&255),(1309));
+sendStrip();
+}(yield* endFrame());
+}}}
+function* playLevel(){{startLevel();
+(yield* levelScreen());
+let after=((0)&255);while((after<45?1:0)){(ticks=((ticks+1)&255));
+movePlayer();
+if(reactors){moveEnemies();
+buildTank();
+}else {if((after==0?1:0))playTune((1278));
+(safe=((60)&255));
+let i=((((after>>sh(3))<<16>>16))&255);if(((((i&&(i<5?1:0))?1:0)&&tankKind[ix(i,5,'tankKind')])?1:0)){(tankKind[ix(i,5,'tankKind')]=((0)&255));
+blast(((tankX[ix(i,5,'tankX')])&255),((tankY[ix(i,5,'tankY')])&255));
+(score=((((score+5)&65535))&65535));
+}(after=((after+1)&255));
+}moveShots();
+for(let i=((0)&255);(i<4?1:0);(i=((i+1)&255))){if(blastT[ix(i,4,'blastT')])(blastT[ix(i,4,'blastT')]=((blastT[ix(i,4,'blastT')]-1)&255));
+}(yield* drawGame());
+if((((lives==0?1:0)&&(safe==0?1:0))?1:0))return ((0)&255);}(score=((((score+((tankHp[ix(0,5,'tankHp')]*10)<<16>>16))&65535))&65535));
+return ((1)&255);}}
+function* gameOver(won){{let record=((0)&255);if((((score)&65535)>((high)&65535)?1:0)){(high=((score)&65535));
+saveHigh(((high)&65535));
+(record=((1)&255));
+}if(won)playTune((1278));
+else playTune((1289));
+let t=((0)&255);while((((t<30?1:0)||(pressed?0:1))?1:0)){if((t<255?1:0))(t=((t+1)&255));
+for((page=((0)&255));(page<8?1:0);(page=((page+1)&255))){if(won){bigText(((0)&255),((22)&255),(1318));
+text(((3)&255),((13)&255),(1326));
+}else {bigText(((0)&255),((10)&255),(1344));
+text(((3)&255),((25)&255),(1354));
+number(((3)&255),((91)&255),((((level+1)<<16>>16))&65535),((2)&255));
+}text(((4)&255),((25)&255),(1359));
+number(((4)&255),((73)&255),((score)&65535),((5)&255));
+text(((5)&255),((25)&255),(1365));
+number(((5)&255),((73)&255),((high)&65535),((5)&255));
+if(((record&&(((frame&8)<<16>>16)))?1:0))text(((7)&255),((34)&255),(1370));
+sendStrip();
+}(yield* endFrame());
+}}}
+function* titleScreen(){{while(1){for((page=((0)&255));(page<8?1:0);(page=((page+1)&255))){bigPicture(((8)<<16>>16),((0)<<16>>16),(446));
+bigText(((0)&255),((52)&255),(1381));
+bigText(((2)&255),((52)&255),(1387));
+text(((5)&255),((34)&255),(1394));
+number(((5)&255),((64)&255),((high)&65535),((5)&255));
+if(level){text(((7)&255),((1)&255),(1399));
+number(((7)&255),((40)&255),((((level+1)<<16>>16))&65535),((2)&255));
+text(((7)&255),((85)&255),(1406));
+}else if(((frame&16)<<16>>16)){text(((7)&255),((31)&255),(1412));
+}sendStrip();
+}(yield* endFrame());
+(seed=((((seed+77)&65535))&65535));
+if((((seed)&65535)==((0)&65535)?1:0))(seed=((1)&65535));
+if(pressed){if(((pressed&2)<<16>>16))(level=((0)&255));
+return;}}}}
+function* main(){{(yield* consoleInit());
+(high=((loadHigh())&65535));
+while(1){(yield* titleScreen());
+(score=((0)&65535));
+(lives=((4)&255));
+let won=((0)&255);while((((won?0:1)&&(yield* playLevel()))?1:0)){if((level==9?1:0))(won=((1)&255));
+else (level=((level+1)&255));
+}(yield* gameOver(((won)&255)));
+if(won)(level=((0)&255));
+}}}
+;return{main,get:()=>({buf,page,frame,held,pressed,seed,sndPeriod,sndTime,sndSlide,tune,cells,tankKind,tankX,tankY,tankDir,tankHp,tankWait,shotDir,shotX,shotY,blastX,blastY,blastT,want,tap,tapT,both,reload,safe,startX,startY,reactors,buildT,ticks,lives,level,score,high}),set:(k,v)=>{if(k=='page')page=v;if(k=='frame')frame=v;if(k=='held')held=v;if(k=='pressed')pressed=v;if(k=='seed')seed=v;if(k=='sndPeriod')sndPeriod=v;if(k=='sndTime')sndTime=v;if(k=='sndSlide')sndSlide=v;if(k=='tune')tune=v;if(k=='want')want=v;if(k=='tap')tap=v;if(k=='tapT')tapT=v;if(k=='both')both=v;if(k=='reload')reload=v;if(k=='safe')safe=v;if(k=='startX')startX=v;if(k=='startY')startY=v;if(k=='reactors')reactors=v;if(k=='buildT')buildT=v;if(k=='ticks')ticks=v;if(k=='lives')lives=v;if(k=='level')level=v;if(k=='score')score=v;if(k=='high')high=v;}}},
+Comet_Hauler:function(R,H){const ROM$=[0,62,81,73,69,62,0,66,127,64,0,66,97,81,73,70,33,65,69,75,49,24,20,18,127,16,39,69,69,69,57,60,74,73,73,48,1,113,9,5,3,54,73,73,73,54,6,73,73,41,30,0,54,54,0,0,14,31,62,31,14,8,28,62,127,0,8,8,8,8,8,0,127,62,28,8,0,0,95,0,0,42,28,127,28,42,126,17,17,17,126,127,73,73,73,54,62,65,65,65,34,127,65,65,34,28,127,73,73,73,65,127,9,9,9,1,62,65,73,73,122,127,8,8,8,127,0,65,127,65,0,32,64,65,63,1,127,8,20,34,65,127,64,64,64,64,127,2,12,2,127,127,4,8,16,127,62,65,65,65,62,127,9,9,9,6,62,65,81,33,94,127,9,25,41,70,70,73,73,73,49,1,1,127,1,1,63,64,64,64,63,31,32,64,32,31,63,64,56,64,63,99,20,8,20,99,7,8,112,8,7,97,81,73,69,67,0,0,0,0,0,0,0,192,224,248,254,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,254,248,224,192,0,0,0,0,0,0,0,0,0,128,224,248,252,255,255,255,255,255,255,63,15,3,129,224,240,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,240,224,128,0,0,28,126,255,255,255,255,255,63,31,7,1,0,0,0,6,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,199,255,255,255,255,255,255,255,255,126,28,0,0,1,7,7,3,192,224,248,254,255,255,252,240,224,128,0,0,0,0,0,0,0,0,0,0,0,0,0,0,128,224,248,252,255,255,255,255,255,255,63,15,3,1,0,0,0,0,0,0,0,0,0,1,7,31,127,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,63,31,7,1,0,0,0,0,0,0,0,0,0,0,120,204,134,50,123,0,0,0,0,56,69,215,125,195,255,126,60,36,36,24,24,30,51,45,45,51,30,12,0,8,28,28,54,54,127,127,28,8,28,28,20,54,62,62,28,24,90,60,231,231,60,90,24,16,115,63,38,100,252,206,8,36,102,219,255,255,255,126,60,60,102,195,255,255,255,126,60,231,129,189,165,165,189,129,231,231,129,189,129,129,189,129,231,60,94,247,253,187,255,110,60,60,126,238,255,91,127,124,40,36,65,26,164,37,88,130,36,129,24,66,0,0,66,24,129,3,7,142,222,252,120,112,224,192,192,99,119,62,60,29,14,128,254,255,195,219,195,219,195,63,255,224,63,33,237,237,33,0,0,0,192,240,184,174,171,60,36,231,63,110,238,62,254,7,14,252,15,110,108,14,15,96,48,153,207,125,63,253,255,255,1,253,133,181,181,133,133,243,114,46,62,250,250,122,250,0,2,4,6,9,12,13,12,9,7,6,4,3,2,2,4,7,10,13,14,14,11,8,5,3,1,0,0,3,5,4,2,174,213,128,168,63,211,0,64,141,20,32,2,161,200,218,18,129,207,217,241,219,64,164,166,175,118,4,79,4,59,4,46,10,0,65,82,77,79,85,82,32,71,82,65,68,69,0,105,3,79,3,63,3,52,3,63,6,0,188,5,178,5,188,5,141,10,0,63,4,52,4,39,4,52,4,31,12,0,63,6,84,6,105,6,158,16,0,82,79,85,84,69,0,71,65,84,69,75,69,69,80,69,82,32,65,72,69,65,68,0,72,65,85,76,32,84,72,69,32,67,65,82,71,79,0,67,65,82,71,79,32,83,65,70,69,32,64,0,80,79,68,83,0,80,65,89,0,66,79,78,85,83,32,83,72,73,80,32,58,0,86,73,67,84,79,82,89,0,65,76,76,32,67,65,82,71,79,32,73,83,32,72,79,77,69,0,71,65,77,69,32,79,86,69,82,0,82,79,85,84,69,0,83,67,79,82,69,0,66,69,83,84,0,78,69,87,32,82,69,67,79,82,68,0,67,79,77,69,84,0,72,65,85,76,69,82,0,66,69,83,84,0,60,32,82,79,85,84,69,0,78,69,87,32,62,0,80,82,69,83,83,32,83,84,65,82,84,0];const rd=a=>{if(!(a>0&&a<ROM$.length))throw new Error('flash read '+a);return ROM$[a]};
+const ix=(i,n,s)=>{if(!(i>=0&&i<n))throw new Error('index '+s+'['+i+']');return i};const sh=n=>{if(!(n>=0&&n<16))throw new Error('shift '+n);return n};
+const buf=new Uint8Array(128);
+let page=0;
+let frame=0;
+let held=0;
+let pressed=0;
+let seed=0;
+let sndPeriod=0;
+let sndTime=0;
+let sndSlide=0;
+let tune=0;
+function i2cStart(){{(R.PORTB=((((R.PORTB|(1<<3))<<16>>16))&255));
+(R.PORTB=((((R.PORTB|(1<<4))<<16>>16))&255));
+0;
+(R.PORTB=((((R.PORTB&((~(1<<3))<<16>>16))<<16>>16))&255));
+0;
+(R.PORTB=((((R.PORTB&((~(1<<4))<<16>>16))<<16>>16))&255));
+}}
+function i2cStop(){{(R.PORTB=((((R.PORTB&((~(1<<3))<<16>>16))<<16>>16))&255));
+(R.PORTB=((((R.PORTB|(1<<4))<<16>>16))&255));
+0;
+(R.PORTB=((((R.PORTB|(1<<3))<<16>>16))&255));
+}}
+function i2cByte(b){return;{for(let i=((8)&255);i;(i=((i-1)&255))){if(((b&128)<<16>>16))(R.PORTB=((((R.PORTB|(1<<3))<<16>>16))&255));
+else (R.PORTB=((((R.PORTB&((~(1<<3))<<16>>16))<<16>>16))&255));
+(R.PORTB=((((R.PORTB|(1<<4))<<16>>16))&255));
+0;
+(R.PORTB=((((R.PORTB&((~(1<<4))<<16>>16))<<16>>16))&255));
+(b=((((b<<sh(1))<<16>>16))&255));
+}(R.PORTB=((((R.PORTB&((~(1<<3))<<16>>16))<<16>>16))&255));
+(R.PORTB=((((R.PORTB|(1<<4))<<16>>16))&255));
+0;
+(R.PORTB=((((R.PORTB&((~(1<<4))<<16>>16))<<16>>16))&255));
+}}
+function sendStrip(){H.strip(page,buf);buf.fill(0);return;{i2cStart();
+i2cByte(((120)&255));
+i2cByte(((0)&255));
+i2cByte(((((176+page)<<16>>16))&255));
+i2cByte(((0)&255));
+i2cByte(((16)&255));
+i2cStop();
+i2cStart();
+i2cByte(((120)&255));
+i2cByte(((64)&255));
+for(let i=((0)&255);(i<128?1:0);(i=((i+1)&255))){i2cByte(((buf[ix(i,128,'buf')])&255));
+(buf[ix(i,128,'buf')]=((0)&255));
+}i2cStop();
+}}
+function sfx(period,slide,time){{(tune=(0));
+(sndPeriod=((period)&255));
+(sndSlide=((slide)<<24>>24));
+(sndTime=((time)&255));
+}}
+function playTune(t){{(tune=(t));
+(sndTime=((0)&255));
+}}
+function soundStep(){{if((((sndTime==0?1:0)&&tune)?1:0)){let p=((rd(tune))&255);if(p){(sndPeriod=((p)&255));
+(sndSlide=((0)<<24>>24));
+(sndTime=((rd((tune+1)))&255));
+(tune=((tune+2)));
+}else {(tune=(0));
+}}if(sndTime){(R.OCR1A=((sndPeriod)&255));
+(R.OCR1C=((sndPeriod)&255));
+(R.TCCR1=((151)&255));
+(sndPeriod=((((sndPeriod+sndSlide)<<16>>16))&255));
+(sndTime=((sndTime-1)&255));
+}else {(R.TCCR1=((0)&255));
+}}}
+function* endFrame(){yield;{while(((((R.TIFR&(1<<4))<<16>>16))?0:1)){}(R.TIFR=(((1<<4))&255));
+(frame=((frame+1)&255));
+soundStep();
+let now=((0)&255);let pins=((R.PINB)&255);if(((pins&(1<<0))<<16>>16))(now=((((now|1)<<16>>16))&255));
+if(((pins&(1<<2))<<16>>16))(now=((((now|2)<<16>>16))&255));
+(pressed=((((now&((~held)<<16>>16))<<16>>16))&255));
+(held=((now)&255));
+}}
+function rnd(){{(seed=((((seed^((seed<<sh(7))&65535))&65535))&65535));
+(seed=((((seed^((seed>>sh(9))&65535))&65535))&65535));
+(seed=((((seed^((seed<<sh(8))&65535))&65535))&65535));
+return ((seed)&255);}}
+function put(x,bits){{if((((x>=0?1:0)&&(x<128?1:0))?1:0))(buf[ix(x,128,'buf')]=((((buf[ix(x,128,'buf')]|bits)<<16>>16))&255));
+}}
+function sprite(x,y,s,w,tall){{let top=((((((page*8)<<16>>16)-y)<<16>>16))<<16>>16);if((((top<=((-8)<<16>>16)?1:0)||(top>=16?1:0))?1:0))return;for(let i=((0)&255);(i<w?1:0);(i=((i+1)&255))){let v=((rd((s+i)))&65535);if(tall)(v=((((v|((((rd(((s+w)+i)))&65535)<<sh(8))&65535))&65535))&65535));
+if((top<0?1:0))(v=((((v<<sh(((-top)<<16>>16)))&65535))&65535));
+else (v=((((v>>sh(top))&65535))&65535));
+put(((((x+i)<<16>>16))<<16>>16),((v)&255));
+}}}
+function bar(x,y,w,bits){{let top=((((((page*8)<<16>>16)-y)<<16>>16))<<16>>16);if((((top<=((-8)<<16>>16)?1:0)||(top>=8?1:0))?1:0))return;let v=((bits)&255);if((top<0?1:0))(v=((((v<<sh(((-top)<<16>>16)))<<16>>16))&255));
+else (v=((((v>>sh(top))<<16>>16))&255));
+for(let i=((0)&255);(i<w?1:0);(i=((i+1)&255)))put(((((x+i)<<16>>16))<<16>>16),((v)&255));
+}}
+function bigPicture(x,y,s){{let top=((((((page*8)<<16>>16)-y)<<16>>16))<<16>>16);if((((top<=((-8)<<16>>16)?1:0)||(top>=32?1:0))?1:0))return;for(let i=((0)&255);(i<16?1:0);(i=((i+1)&255))){let c=((i)&255);if((c>7?1:0))(c=((((15-c)<<16>>16))&255));
+let v=((((rd((s+c))|((((rd(((s+8)+c)))&65535)<<sh(8))&65535))&65535))&65535);let bits=((0)&255);for(let b=((0)&255);(b<8?1:0);(b=((b+1)&255))){let r=((((top+b)<<16>>16))<<24>>24);if((((r>=0?1:0)&&(r<32?1:0))?1:0)){if((((((v>>sh((((r>>sh(1))<<16>>16))))&65535))&1)&65535))(bits=((((bits|((1<<sh(b))<<16>>16))<<16>>16))&255));
+}}put(((((x+((i*2)<<16>>16))<<16>>16))<<16>>16),((bits)&255));
+put(((((((x+((i*2)<<16>>16))<<16>>16)+1)<<16>>16))<<16>>16),((bits)&255));
+}}}
+function letter(x,c){{if((c<48?1:0))return;let g=((1+(((((c-48)<<16>>16))*5)<<16>>16)));for(let i=((0)&255);(i<5?1:0);(i=((i+1)&255)))put(((((x+i)<<16>>16))<<16>>16),((rd((g+i)))&255));
+}}
+function text(row,x,s){{if((row!=page?1:0))return;let c=((rd(s))&255);while(c){letter(((x)&255),((c)&255));
+(x=((((x+6)<<16>>16))&255));
+(s=(s+1));
+(c=((rd(s))&255));
+}}}
+function bigText(row,x,s){{let half=((((page-row)<<16>>16))&255);if((half>1?1:0))return;let c=((rd(s))&255);while(c){if((c>=48?1:0)){let g=((1+(((((c-48)<<16>>16))*5)<<16>>16)));for(let i=((0)&255);(i<5?1:0);(i=((i+1)&255))){let v=((rd((g+i)))&255);if(half)(v=((((v>>sh(4))<<16>>16))&255));
+let d=((0)&255);if(((v&1)<<16>>16))(d=((((d|3)<<16>>16))&255));
+if(((v&2)<<16>>16))(d=((((d|12)<<16>>16))&255));
+if(((v&4)<<16>>16))(d=((((d|48)<<16>>16))&255));
+if(((v&8)<<16>>16))(d=((((d|192)<<16>>16))&255));
+put(((((x+((i*2)<<16>>16))<<16>>16))<<16>>16),((d)&255));
+put(((((((x+((i*2)<<16>>16))<<16>>16)+1)<<16>>16))<<16>>16),((d)&255));
+}}(x=((((x+12)<<16>>16))&255));
+(s=(s+1));
+(c=((rd(s))&255));
+}}}
+function number(row,x,v,digits){{if((row!=page?1:0))return;while(digits){(digits=((digits-1)&255));
+letter(((((x+((digits*6)<<16>>16))<<16>>16))&255),((((48+((((v)&65535)%((10)&65535))&65535))&65535))&255));
+(v=((((Math.trunc(((v)&65535)/((10)&65535)))&65535))&65535));
+}}}
+function loadHigh(){{let v=((H.eer((96)))&65535);if((((v)&65535)==((65535)&65535)?1:0))(v=((0)&65535));
+return ((v)&65535);}}
+function saveHigh(v){{H.eew((96),v);
+}}
+function* bootLogo(){{playTune((711));
+for(let t=((0)&255);(t<90?1:0);(t=((t+1)&255))){for((page=((0)&255));(page<8?1:0);(page=((page+1)&255))){if((page<5?1:0)){for(let i=((0)&255);(i<46?1:0);(i=((i+1)&255))){if((i<((t*3)<<16>>16)?1:0))put(((((41+i)<<16>>16))<<16>>16),((rd(((216+((page*46)<<16>>16))+i)))&255));
+}}if((t>16?1:0))text(((6)&255),((28)&255),(720));
+sendStrip();
+}(yield* endFrame());
+if((((t>20?1:0)&&pressed)?1:0))return;}}}
+function* consoleInit(){{(R.CLKPR=(((1<<7))&255));
+(R.CLKPR=((0)&255));
+(R.DDRB=(((((((1<<1)|(1<<3))<<16>>16)|(1<<4))<<16>>16))&255));
+(R.PORTB=(((((1<<3)|(1<<4))<<16>>16))&255));
+(R.TCCR0A=(((1<<1))&255));
+(R.TCCR0B=((5)&255));
+(R.OCR0A=((255)&255));
+(R.TIMSK=((0)&255));
+for(let i=((0)&255);(i<6?1:0);(i=((i+1)&255)))(yield* endFrame());
+i2cStart();
+i2cByte(((120)&255));
+i2cByte(((0)&255));
+for(let i=((0)&255);(((i)&65535)<((25)&65535)?1:0);(i=((i+1)&255)))i2cByte(((rd((686+i)))&255));
+i2cStop();
+(seed=((44257)&65535));
+(yield* bootLogo());
+}}
+const foeKind=new Uint8Array(6);
+const foeX=new Uint8Array(6);
+const foeY=new Uint8Array(6);
+const foeHp=new Uint8Array(6);
+const foeT=new Uint8Array(6);
+const shotX=new Uint8Array(8);
+const shotY=new Uint8Array(8);
+const bulX=new Uint8Array(6);
+const bulY=new Uint8Array(6);
+const bulV=new Int8Array(6);
+const trail=new Uint8Array(32);
+let trailAt=0;
+let shipY=0;
+let run=0;
+let pods=0;
+let looseX=0;
+let looseY=0;
+let looseT=0;
+let reload=0;
+let safe=0;
+let spawnT=0;
+let ticks=0;
+let scroll=0;
+let bossHp=0;
+let bossX=0;
+let bossY=0;
+let bossDown=0;
+let bossHit=0;
+let bossT=0;
+let lives=0;
+let level=0;
+let score=0;
+let high=0;
+function floorAt(x){{if((level<2?1:0))return ((0)&255);let h=((rd((654+((((((((((((scroll+x)&65535))>>sh(3))&65535))+level)&65535))&31)&65535)))))&255);if((level<5?1:0))(h=((((h>>sh(1))<<16>>16))&255));
+return ((h)&255);}}
+function roofAt(x){{if((level<4?1:0))return ((0)&255);let h=((rd((654+((((((((((((((scroll+x)&65535))>>sh(3))&65535))+11)&65535)+((level*3)<<16>>16))&65535))&31)&65535)))))&255);if((level<8?1:0))(h=((((h>>sh(1))<<16>>16))&255));
+return ((h)&255);}}
+function inRock(x,y){{return (((((y<((8+roofAt(((x)&255)))<<16>>16)?1:0)||(y>((63-floorAt(((x)&255)))<<16>>16)?1:0))?1:0))&255);}}
+function gap(a,b){{if((a>b?1:0))return ((((a-b)<<16>>16))&255);return ((((b-a)<<16>>16))&255);}}
+function podY(n){{return ((trail[ix((((((((trailAt-6)<<16>>16)-((n*6)<<16>>16))<<16>>16))&31)<<16>>16),32,'trail')])&255);}}
+function hurt(){{if(safe)return;if(pods){(pods=((pods-1)&255));
+(safe=((45)&255));
+sfx(((110)&255),((7)<<24>>24),((12)&255));
+}else {(lives=((lives-1)&255));
+(safe=((80)&255));
+sfx(((90)&255),((7)<<24>>24),((24)&255));
+}}}
+function fire(x,y){{for(let i=((0)&255);(i<8?1:0);(i=((i+1)&255))){if((shotX[ix(i,8,'shotX')]==0?1:0)){(shotX[ix(i,8,'shotX')]=((x)&255));
+(shotY[ix(i,8,'shotY')]=((y)&255));
+return;}}}}
+function moveShip(){{(ticks=((ticks+1)&255));
+(scroll=((scroll+1)&65535));
+if(safe)(safe=((safe-1)&255));
+if(reload)(reload=((reload-1)&255));
+if((held==3?1:0)){(run=((0)&255));
+if((reload==0?1:0)){(reload=((8)&255));
+fire(((((34+8)<<16>>16))&255),((((shipY+3)<<16>>16))&255));
+for(let i=((0)&255);(i<pods?1:0);(i=((i+1)&255)))fire(((((((34-2)<<16>>16)-((i*10)<<16>>16))<<16>>16))&255),((((podY(((i)&255))+3)<<16>>16))&255));
+sfx(((35)&255),((7)<<24>>24),((4)&255));
+}}else if(held){if((run<4?1:0))(run=((run+1)&255));
+let v=((1)&255);if((run==4?1:0))(v=((2)&255));
+if((held==1?1:0)){if((shipY>((8+v)<<16>>16)?1:0))(shipY=((((shipY-v)<<16>>16))&255));
+else (shipY=((8)&255));
+}else {(shipY=((((shipY+v)<<16>>16))&255));
+if((shipY>56?1:0))(shipY=((56)&255));
+}}else {(run=((0)&255));
+}(trailAt=(((((((trailAt+1)<<16>>16))&31)<<16>>16))&255));
+(trail[ix(trailAt,32,'trail')]=((shipY)&255));
+let r=((((8+roofAt(((((34+4)<<16>>16))&255)))<<16>>16))&255);let f=((((56-floorAt(((((34+4)<<16>>16))&255)))<<16>>16))&255);if((((shipY+1)<<16>>16)<r?1:0)){(shipY=((r)&255));
+hurt();
+}if((shipY>((f+1)<<16>>16)?1:0)){(shipY=((f)&255));
+hurt();
+}if(looseX){(looseX=((looseX-1)&255));
+if((((gap(((looseX)&255),((((34+8)<<16>>16))&255))<9?1:0)&&(gap(((looseY)&255),((shipY)&255))<9?1:0))?1:0)){(looseX=((0)&255));
+if((pods<3?1:0))(pods=((pods+1)&255));
+else (score=((((score+20)&65535))&65535));
+(score=((((score+5)&65535))&65535));
+sfx(((90)&255),((((-7)<<16>>16))<<24>>24),((8)&255));
+}}else {(looseT=((looseT-1)&255));
+if((looseT==0?1:0)){(looseX=((136)&255));
+(looseY=((((24+(((rnd()&15)<<16>>16)))<<16>>16))&255));
+(looseT=((220)&255));
+}}}}
+function shootAt(x,y,v){{for(let i=((0)&255);(i<6?1:0);(i=((i+1)&255))){if((bulX[ix(i,6,'bulX')]==0?1:0)){(bulX[ix(i,6,'bulX')]=((x)&255));
+(bulY[ix(i,6,'bulY')]=((y)&255));
+(bulV[ix(i,6,'bulV')]=((v)<<24>>24));
+return;}}}}
+function aim(y){{if((y>((shipY+12)<<16>>16)?1:0))return ((((-1)<<16>>16))<<24>>24);if((((y+12)<<16>>16)<shipY?1:0))return ((1)<<24>>24);return ((0)<<24>>24);}}
+function addFoe(){{if(spawnT){(spawnT=((spawnT-1)&255));
+return;}(spawnT=((((46-((level*2)<<16>>16))<<16>>16))&255));
+for(let i=((0)&255);(i<6?1:0);(i=((i+1)&255))){if((foeKind[ix(i,6,'foeKind')]==0?1:0)){let top=((((level+2)<<16>>16))&255);if((top>5?1:0))(top=((5)&255));
+let k=((((1+((((rnd())<<16>>16)%((top)<<16>>16))<<16>>16))<<16>>16))&255);(foeKind[ix(i,6,'foeKind')]=((k)&255));
+(foeX[ix(i,6,'foeX')]=((136)&255));
+(foeY[ix(i,6,'foeY')]=((((20+(((rnd()&31)<<16>>16)))<<16>>16))&255));
+(foeT[ix(i,6,'foeT')]=((((rnd()&63)<<16>>16))&255));
+(foeHp[ix(i,6,'foeHp')]=((1)&255));
+if((k==4?1:0))(foeHp[ix(i,6,'foeHp')]=((4)&255));
+if((k==5?1:0))(foeHp[ix(i,6,'foeHp')]=((2)&255));
+return;}}}}
+function moveFoes(){{for(let i=((0)&255);(i<6?1:0);(i=((i+1)&255))){let k=((foeKind[ix(i,6,'foeKind')])&255);if(k){(foeT[ix(i,6,'foeT')]=((foeT[ix(i,6,'foeT')]+1)&255));
+let v=((1)&255);if((k==6?1:0)){if((foeT[ix(i,6,'foeT')]>12?1:0))(foeKind[ix(i,6,'foeKind')]=((0)&255));
+}else {if((k==1?1:0)){if((level>4?1:0))(v=((((1+(((ticks&1)<<16>>16)))<<16>>16))&255));
+if(((foeT[ix(i,6,'foeT')]&32)<<16>>16))(foeY[ix(i,6,'foeY')]=((foeY[ix(i,6,'foeY')]+1)&255));
+else (foeY[ix(i,6,'foeY')]=((foeY[ix(i,6,'foeY')]-1)&255));
+}if((k==2?1:0)){(v=((((1+(((ticks&1)<<16>>16)))<<16>>16))&255));
+if(((((((ticks&3)<<16>>16))==0?1:0)&&(foeX[ix(i,6,'foeX')]>((34+20)<<16>>16)?1:0))?1:0)){if((foeY[ix(i,6,'foeY')]<shipY?1:0))(foeY[ix(i,6,'foeY')]=((foeY[ix(i,6,'foeY')]+1)&255));
+if((foeY[ix(i,6,'foeY')]>shipY?1:0))(foeY[ix(i,6,'foeY')]=((foeY[ix(i,6,'foeY')]-1)&255));
+}}if((((((k==3?1:0)&&((((foeT[ix(i,6,'foeT')]&63)<<16>>16))==40?1:0))?1:0)&&(foeX[ix(i,6,'foeX')]>70?1:0))?1:0)){shootAt(((((foeX[ix(i,6,'foeX')]-8)<<16>>16))&255),((((foeY[ix(i,6,'foeY')]+3)<<16>>16))&255),((aim(((foeY[ix(i,6,'foeY')])&255)))<<24>>24));
+}if((k==4?1:0))(v=((((ticks&1)<<16>>16))&255));
+if((k==5?1:0))(v=((2)&255));
+if((((gap(((foeX[ix(i,6,'foeX')])&255),((((34+8)<<16>>16))&255))<7?1:0)&&(gap(((foeY[ix(i,6,'foeY')])&255),((shipY)&255))<7?1:0))?1:0)){hurt();
+(foeKind[ix(i,6,'foeKind')]=((6)&255));
+(foeT[ix(i,6,'foeT')]=((0)&255));
+}}if((foeX[ix(i,6,'foeX')]<=v?1:0))(foeKind[ix(i,6,'foeKind')]=((0)&255));
+else (foeX[ix(i,6,'foeX')]=((((foeX[ix(i,6,'foeX')]-v)<<16>>16))&255));
+}}for(let i=((0)&255);(i<6?1:0);(i=((i+1)&255))){if(bulX[ix(i,6,'bulX')]){if((bulX[ix(i,6,'bulX')]<3?1:0)){(bulX[ix(i,6,'bulX')]=((0)&255));
+}else {(bulX[ix(i,6,'bulX')]=((((bulX[ix(i,6,'bulX')]-2)<<16>>16))&255));
+if(((ticks&1)<<16>>16))(bulY[ix(i,6,'bulY')]=((((bulY[ix(i,6,'bulY')]+bulV[ix(i,6,'bulV')])<<16>>16))&255));
+if(inRock(((bulX[ix(i,6,'bulX')])&255),((bulY[ix(i,6,'bulY')])&255))){(bulX[ix(i,6,'bulX')]=((0)&255));
+}else if((((((((bulX[ix(i,6,'bulX')]>34?1:0)&&(bulX[ix(i,6,'bulX')]<((34+8)<<16>>16)?1:0))?1:0)&&(bulY[ix(i,6,'bulY')]>shipY?1:0))?1:0)&&(bulY[ix(i,6,'bulY')]<((shipY+7)<<16>>16)?1:0))?1:0)){(bulX[ix(i,6,'bulX')]=((0)&255));
+hurt();
+}}}}for(let s=((0)&255);(s<8?1:0);(s=((s+1)&255))){if(shotX[ix(s,8,'shotX')]){(shotX[ix(s,8,'shotX')]=((((shotX[ix(s,8,'shotX')]+5)<<16>>16))&255));
+let x=((shotX[ix(s,8,'shotX')])&255);let y=((shotY[ix(s,8,'shotY')])&255);if((((x>124?1:0)||inRock(((x)&255),((y)&255)))?1:0)){(shotX[ix(s,8,'shotX')]=((0)&255));
+}else if(((((((bossHp&&(((x+4)<<16>>16)>bossX?1:0))?1:0)&&(y>=bossY?1:0))?1:0)&&(y<((bossY+32)<<16>>16)?1:0))?1:0)){(shotX[ix(s,8,'shotX')]=((0)&255));
+(bossHp=((bossHp-1)&255));
+(bossHit=((4)&255));
+(score=((score+1)&65535));
+sfx(((70)&255),((9)<<24>>24),((3)&255));
+}else {for(let i=((0)&255);(i<6?1:0);(i=((i+1)&255))){let k=((foeKind[ix(i,6,'foeKind')])&255);let dy=((((y-foeY[ix(i,6,'foeY')])<<16>>16))&255);if(((((((((((shotX[ix(s,8,'shotX')]&&k)?1:0)&&(k<6?1:0))?1:0)&&(dy<8?1:0))?1:0)&&(((x+12)<<16>>16)>foeX[ix(i,6,'foeX')]?1:0))?1:0)&&(x<foeX[ix(i,6,'foeX')]?1:0))?1:0)){(shotX[ix(s,8,'shotX')]=((0)&255));
+(foeHp[ix(i,6,'foeHp')]=((foeHp[ix(i,6,'foeHp')]-1)&255));
+sfx(((80)&255),((12)<<24>>24),((3)&255));
+if((foeHp[ix(i,6,'foeHp')]==0?1:0)){(foeKind[ix(i,6,'foeKind')]=((6)&255));
+(foeT[ix(i,6,'foeT')]=((0)&255));
+(score=((((score+((k*2)<<16>>16))&65535))&65535));
+sfx(((110)&255),((10)<<24>>24),((8)&255));
+}}}}}}}}
+function moveBoss(n){{if(bossHit)(bossHit=((bossHit-1)&255));
+if((bossX>94?1:0)){(bossX=((bossX-1)&255));
+return;}(bossT=((bossT+1)&255));
+let v=((1)&255);if((n<2?1:0))(v=((((bossT&1)<<16>>16))&255));
+if(bossDown){(bossY=((((bossY+v)<<16>>16))&255));
+if((bossY>30?1:0))(bossDown=((0)&255));
+}else {(bossY=((((bossY-v)<<16>>16))&255));
+if((bossY<10?1:0))(bossDown=((1)&255));
+}let mid=((((bossY+15)<<16>>16))&255);let beat=((((bossT&63)<<16>>16))&255);if((((n==0?1:0)&&(beat==20?1:0))?1:0))shootAt(((94)&255),((mid)&255),((aim(((mid)&255)))<<24>>24));
+if((((n==1?1:0)&&(beat==20?1:0))?1:0)){shootAt(((94)&255),((mid)&255),((1)<<24>>24));
+shootAt(((94)&255),((mid)&255),((((-1)<<16>>16))<<24>>24));
+}if((((n==2?1:0)&&((((((beat==10?1:0)||(beat==20?1:0))?1:0)||(beat==30?1:0))?1:0)))?1:0))shootAt(((94)&255),((mid)&255),((0)<<24>>24));
+if((((n==3?1:0)&&(beat==16?1:0))?1:0)){shootAt(((94)&255),((mid)&255),((0)<<24>>24));
+shootAt(((94)&255),((mid)&255),((1)<<24>>24));
+shootAt(((94)&255),((mid)&255),((((-1)<<16>>16))<<24>>24));
+}if((n==4?1:0)){if((((beat==10?1:0)||(beat==42?1:0))?1:0)){shootAt(((94)&255),((((bossY+4)<<16>>16))&255),((aim(((bossY)&255)))<<24>>24));
+shootAt(((94)&255),((((bossY+28)<<16>>16))&255),((aim(((((bossY+28)<<16>>16))&255)))<<24>>24));
+}if((beat==26?1:0))shootAt(((94)&255),((mid)&255),((0)<<24>>24));
+}}}
+function* drawGame(){{for((page=((0)&255));(page<8?1:0);(page=((page+1)&255))){if((page==0?1:0)){for(let i=((0)&255);(i<lives?1:0);(i=((i+1)&255)))letter(((((i*6)<<16>>16))&255),((58)&255));
+if(bossHp){bar(((40)<<16>>16),((2)<<16>>16),((bossHp)&255),((15)&255));
+}else {letter(((44)&255),((82)&255));
+number(((0)&255),((50)&255),((((level+1)<<16>>16))&65535),((2)&255));
+}number(((0)&255),((98)&255),((score)&65535),((5)&255));
+}else {for(let i=((0)&255);(i<12?1:0);(i=((i+1)&255))){let y=((((((i*19)<<16>>16)+5)<<16>>16))&255);(y=((((y&63)<<16>>16))&255));
+if(((((y>>sh(3))<<16>>16))==page?1:0)){let x=((((((i*37)<<16>>16)-(((scroll>>sh(1))&65535)))&65535))&255);if(((i&1)<<16>>16))(x=((((((i*37)<<16>>16)-(((scroll>>sh(2))&65535)))&65535))&255));
+(buf[ix(((x&127)<<16>>16),128,'buf')]=((((buf[ix(((x&127)<<16>>16),128,'buf')]|((1<<sh((((y&7)<<16>>16))))<<16>>16))<<16>>16))&255));
+}}if((level>1?1:0)){for(let x=((0)&255);(x<128?1:0);(x=((x+1)&255))){let top=((((page*8)<<16>>16))&255);let f=((((64-floorAt(((x)&255)))<<16>>16))&255);let r=((((8+roofAt(((x)&255)))<<16>>16))&255);let v=((0)&255);if((f<((top+8)<<16>>16)?1:0)){(v=((255)&255));
+if((f>top?1:0))(v=((((v<<sh(((f-top)<<16>>16)))<<16>>16))&255));
+}if((r>top?1:0)){if((r>=((top+8)<<16>>16)?1:0))(v=((255)&255));
+else (v=((((v|((255>>sh((((((top+8)<<16>>16)-r)<<16>>16))))<<16>>16))<<16>>16))&255));
+}if((((((((((x+scroll)&65535))&7)&65535)))&65535)==((3)&65535)?1:0))(v=((((v&187)<<16>>16))&255));
+if(v)(buf[ix(x,128,'buf')]=((v)&255));
+}}if(((lives&&((((safe&2)<<16>>16))?0:1))?1:0)){sprite(((34)<<16>>16),((shipY)<<16>>16),(462),((8)&255),((0)&255));
+if(((ticks&2)<<16>>16))bar(((((34-2)<<16>>16))<<16>>16),((((shipY+3)<<16>>16))<<16>>16),((2)&255),((3)&255));
+}for(let i=((0)&255);(i<pods?1:0);(i=((i+1)&255)))sprite(((((((34-10)<<16>>16)-((i*10)<<16>>16))<<16>>16))<<16>>16),((podY(((i)&255)))<<16>>16),(470),((8)&255),((0)&255));
+if(looseX){sprite(((((((looseX)<<16>>16)-8)<<16>>16))<<16>>16),((looseY)<<16>>16),(470),((8)&255),((0)&255));
+if(((ticks&8)<<16>>16))bar(((((((looseX)<<16>>16)-6)<<16>>16))<<16>>16),((((looseY-3)<<16>>16))<<16>>16),((3)&255),((1)&255));
+}for(let i=((0)&255);(i<6?1:0);(i=((i+1)&255))){let k=((foeKind[ix(i,6,'foeKind')])&255);if(k){let s=((478+(((((k-1)<<16>>16))*16)<<16>>16)));let t=((ticks)&255);if((k==6?1:0))(t=((((foeT[ix(i,6,'foeT')]+2)<<16>>16))&255));
+if(((t&8)<<16>>16))(s=((s+8)));
+sprite(((((((foeX[ix(i,6,'foeX')])<<16>>16)-8)<<16>>16))<<16>>16),((foeY[ix(i,6,'foeY')])<<16>>16),(s),((8)&255),((0)&255));
+}}for(let i=((0)&255);(i<8?1:0);(i=((i+1)&255))){if(shotX[ix(i,8,'shotX')])bar(((shotX[ix(i,8,'shotX')])<<16>>16),((shotY[ix(i,8,'shotY')])<<16>>16),((4)&255),((1)&255));
+}for(let i=((0)&255);(i<6?1:0);(i=((i+1)&255))){if(bulX[ix(i,6,'bulX')])bar(((bulX[ix(i,6,'bulX')])<<16>>16),((bulY[ix(i,6,'bulY')])<<16>>16),((2)&255),((3)&255));
+}if(((bossHp&&((((bossHit&1)<<16>>16))?0:1))?1:0))bigPicture(((bossX)<<16>>16),((bossY)<<16>>16),((574+(((((level>>sh(1))<<16>>16))*16)<<16>>16))));
+}sendStrip();
+}(yield* endFrame());
+}}
+function* levelScreen(){{playTune((733));
+for(let t=((0)&255);(t<60?1:0);(t=((t+1)&255))){for((page=((0)&255));(page<8?1:0);(page=((page+1)&255))){bigText(((1)&255),((22)&255),(773));
+number(((2)&255),((88)&255),((((level+1)<<16>>16))&65535),((2)&255));
+if(((level&1)<<16>>16))text(((5)&255),((16)&255),(779));
+else text(((5)&255),((22)&255),(796));
+sendStrip();
+}(yield* endFrame());
+}}}
+function clearField(){{for(let i=((0)&255);(i<6?1:0);(i=((i+1)&255)))(foeKind[ix(i,6,'foeKind')]=((0)&255));
+for(let i=((0)&255);(i<8?1:0);(i=((i+1)&255)))(shotX[ix(i,8,'shotX')]=((0)&255));
+for(let i=((0)&255);(i<6?1:0);(i=((i+1)&255)))(bulX[ix(i,6,'bulX')]=((0)&255));
+}}
+function* playLevel(){{(yield* levelScreen());
+clearField();
+(shipY=((32)&255));
+for(let i=((0)&255);(i<32?1:0);(i=((i+1)&255)))(trail[ix(i,32,'trail')]=((32)&255));
+(pods=((1)&255));
+(looseX=((0)&255));
+(looseT=((100)&255));
+(safe=((60)&255));
+(spawnT=((30)&255));
+(scroll=((0)&65535));
+(bossHp=((0)&255));
+let goal=((((1000+((level*60)<<16>>16))<<16>>16))&65535);while((((scroll)&65535)<((goal)&65535)?1:0)){moveShip();
+if((((((scroll+130)&65535))&65535)<((goal)&65535)?1:0))addFoe();
+moveFoes();
+(yield* drawGame());
+if((lives==0?1:0))return ((0)&255);}if(((level&1)<<16>>16)){playTune((744));
+(bossHp=((((24+((level*2)<<16>>16))<<16>>16))&255));
+(bossX=((128)&255));
+(bossY=((16)&255));
+(bossDown=((1)&255));
+(bossT=((0)&255));
+while(bossHp){moveShip();
+moveFoes();
+if(bossHp)moveBoss(((((level>>sh(1))<<16>>16))&255));
+(yield* drawGame());
+if((lives==0?1:0))return ((0)&255);}for(let i=((0)&255);(i<4?1:0);(i=((i+1)&255))){(foeKind[ix(i,6,'foeKind')]=((6)&255));
+(foeX[ix(i,6,'foeX')]=((((((bossX+8)<<16>>16)+(((((i&1)<<16>>16))*16)<<16>>16))<<16>>16))&255));
+(foeY[ix(i,6,'foeY')]=((((((bossY+4)<<16>>16)+(((((i>>sh(1))<<16>>16))*14)<<16>>16))<<16>>16))&255));
+(foeT[ix(i,6,'foeT')]=((((i*2)<<16>>16))&255));
+}(score=((((score+50)&65535))&65535));
+}playTune((753));
+let paid=((pods)&255);(score=((((score+((paid*25)<<16>>16))&65535))&65535));
+if((((paid==3?1:0)&&(lives<5?1:0))?1:0))(lives=((lives+1)&255));
+for(let i=((0)&255);(i<6?1:0);(i=((i+1)&255)))(bulX[ix(i,6,'bulX')]=((0)&255));
+for(let t=((0)&255);(t<75?1:0);(t=((t+1)&255))){(ticks=((ticks+1)&255));
+moveFoes();
+for((page=((0)&255));(page<8?1:0);(page=((page+1)&255))){text(((2)&255),((28)&255),(811));
+text(((4)&255),((34)&255),(824));
+number(((4)&255),((64)&255),((paid)&65535),((1)&255));
+text(((4)&255),((76)&255),(829));
+number(((4)&255),((100)&255),((((paid*25)<<16>>16))&65535),((2)&255));
+if((((paid==3?1:0)&&(((t&8)<<16>>16)))?1:0))text(((6)&255),((25)&255),(833));
+sendStrip();
+}(yield* endFrame());
+}return ((1)&255);}}
+function* gameOver(won){{let record=((0)&255);if((((score)&65535)>((high)&65535)?1:0)){(high=((score)&65535));
+saveHigh(((high)&65535));
+(record=((1)&255));
+}if(won)playTune((753));
+else playTune((764));
+let t=((0)&255);while((((t<30?1:0)||(pressed?0:1))?1:0)){if((t<255?1:0))(t=((t+1)&255));
+for((page=((0)&255));(page<8?1:0);(page=((page+1)&255))){if(won){bigText(((0)&255),((22)&255),(846));
+text(((3)&255),((19)&255),(854));
+}else {bigText(((0)&255),((10)&255),(872));
+text(((3)&255),((25)&255),(882));
+number(((3)&255),((91)&255),((((level+1)<<16>>16))&65535),((2)&255));
+}text(((4)&255),((25)&255),(888));
+number(((4)&255),((73)&255),((score)&65535),((5)&255));
+text(((5)&255),((25)&255),(894));
+number(((5)&255),((73)&255),((high)&65535),((5)&255));
+if(((record&&(((frame&8)<<16>>16)))?1:0))text(((7)&255),((34)&255),(899));
+sendStrip();
+}(yield* endFrame());
+}}}
+function* titleScreen(){{while(1){for((page=((0)&255));(page<8?1:0);(page=((page+1)&255))){bigPicture(((8)<<16>>16),((0)<<16>>16),(446));
+bigText(((0)&255),((52)&255),(910));
+bigText(((2)&255),((52)&255),(916));
+text(((5)&255),((34)&255),(923));
+number(((5)&255),((64)&255),((high)&65535),((5)&255));
+if(level){text(((7)&255),((1)&255),(928));
+number(((7)&255),((46)&255),((((level+1)<<16>>16))&65535),((2)&255));
+text(((7)&255),((91)&255),(936));
+}else if(((frame&16)<<16>>16)){text(((7)&255),((31)&255),(942));
+}sendStrip();
+}(yield* endFrame());
+(seed=((((seed+77)&65535))&65535));
+if((((seed)&65535)==((0)&65535)?1:0))(seed=((1)&65535));
+if(pressed){if(((pressed&2)<<16>>16))(level=((0)&255));
+return;}}}}
+function* main(){{(yield* consoleInit());
+(high=((loadHigh())&65535));
+while(1){(yield* titleScreen());
+(score=((0)&65535));
+(lives=((3)&255));
+let won=((0)&255);while((((won?0:1)&&(yield* playLevel()))?1:0)){if((level==9?1:0))(won=((1)&255));
+else (level=((level+1)&255));
+}(yield* gameOver(((won)&255)));
+if(won)(level=((0)&255));
+}}}
+;return{main,get:()=>({buf,page,frame,held,pressed,seed,sndPeriod,sndTime,sndSlide,tune,foeKind,foeX,foeY,foeHp,foeT,shotX,shotY,bulX,bulY,bulV,trail,trailAt,shipY,run,pods,looseX,looseY,looseT,reload,safe,spawnT,ticks,scroll,bossHp,bossX,bossY,bossDown,bossHit,bossT,lives,level,score,high}),set:(k,v)=>{if(k=='page')page=v;if(k=='frame')frame=v;if(k=='held')held=v;if(k=='pressed')pressed=v;if(k=='seed')seed=v;if(k=='sndPeriod')sndPeriod=v;if(k=='sndTime')sndTime=v;if(k=='sndSlide')sndSlide=v;if(k=='tune')tune=v;if(k=='trailAt')trailAt=v;if(k=='shipY')shipY=v;if(k=='run')run=v;if(k=='pods')pods=v;if(k=='looseX')looseX=v;if(k=='looseY')looseY=v;if(k=='looseT')looseT=v;if(k=='reload')reload=v;if(k=='safe')safe=v;if(k=='spawnT')spawnT=v;if(k=='ticks')ticks=v;if(k=='scroll')scroll=v;if(k=='bossHp')bossHp=v;if(k=='bossX')bossX=v;if(k=='bossY')bossY=v;if(k=='bossDown')bossDown=v;if(k=='bossHit')bossHit=v;if(k=='bossT')bossT=v;if(k=='lives')lives=v;if(k=='level')level=v;if(k=='score')score=v;if(k=='high')high=v;}}},
+Nova_Trooper:function(R,H){const ROM$=[0,62,81,73,69,62,0,66,127,64,0,66,97,81,73,70,33,65,69,75,49,24,20,18,127,16,39,69,69,69,57,60,74,73,73,48,1,113,9,5,3,54,73,73,73,54,6,73,73,41,30,0,54,54,0,0,14,31,62,31,14,8,28,62,127,0,8,8,8,8,8,0,127,62,28,8,0,0,95,0,0,42,28,127,28,42,126,17,17,17,126,127,73,73,73,54,62,65,65,65,34,127,65,65,34,28,127,73,73,73,65,127,9,9,9,1,62,65,73,73,122,127,8,8,8,127,0,65,127,65,0,32,64,65,63,1,127,8,20,34,65,127,64,64,64,64,127,2,12,2,127,127,4,8,16,127,62,65,65,65,62,127,9,9,9,6,62,65,81,33,94,127,9,25,41,70,70,73,73,73,49,1,1,127,1,1,63,64,64,64,63,31,32,64,32,31,63,64,56,64,63,99,20,8,20,99,7,8,112,8,7,97,81,73,69,67,0,0,0,0,0,0,0,192,224,248,254,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,254,248,224,192,0,0,0,0,0,0,0,0,0,128,224,248,252,255,255,255,255,255,255,63,15,3,129,224,240,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,240,224,128,0,0,28,126,255,255,255,255,255,63,31,7,1,0,0,0,6,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,199,255,255,255,255,255,255,255,255,126,28,0,0,1,7,7,3,192,224,248,254,255,255,252,240,224,128,0,0,0,0,0,0,0,0,0,0,0,0,0,0,128,224,248,252,255,255,255,255,255,255,63,15,3,1,0,0,0,0,0,0,0,0,0,1,7,31,127,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,63,31,7,1,0,0,0,0,0,0,0,240,252,14,103,103,7,7,7,129,199,238,236,252,60,252,252,128,222,243,243,243,243,158,12,227,127,31,14,31,63,97,64,128,222,243,243,243,243,158,12,3,15,255,126,127,79,1,0,128,222,243,243,243,243,158,12,99,63,31,14,15,63,57,0,0,156,182,255,254,182,156,0,199,240,31,15,31,255,192,7,0,156,182,255,254,182,156,0,7,0,255,255,223,15,0,7,49,122,235,126,126,235,122,49,196,228,244,254,254,254,248,192,130,93,54,126,126,54,93,130,132,108,124,63,63,124,108,132,14,31,63,126,126,63,31,14,137,90,36,3,192,36,90,145,0,0,0,124,76,204,254,255,30,31,129,255,255,255,63,51,30,187,241,208,206,224,224,232,55,159,79,60,29,223,60,61,224,248,28,14,230,243,123,59,7,31,56,112,103,207,222,220,224,248,236,190,250,255,239,253,128,200,156,152,176,254,255,255,192,224,96,238,251,251,239,239,31,159,216,227,255,255,255,30,0,0,224,48,56,252,254,255,0,184,237,7,115,223,7,51,0,88,112,123,254,204,206,255,108,158,159,111,111,159,159,111,3,2,250,156,12,14,158,254,0,128,129,67,95,39,63,36,240,252,46,155,79,79,139,15,7,31,58,108,121,249,232,248,0,15,238,220,158,191,254,253,207,254,249,243,118,249,253,57,1,3,1,5,1,3,9,1,255,129,189,165,189,129,255,0,3,7,3,11,3,7,35,3,15,9,9,15,249,153,153,249,174,213,128,168,63,211,0,64,141,20,32,2,161,200,218,18,129,207,217,241,219,64,164,166,175,118,4,79,4,59,4,46,10,0,65,82,77,79,85,82,32,71,82,65,68,69,0,118,3,94,3,118,3,79,7,0,158,5,200,5,158,5,200,5,126,8,0,79,3,70,3,59,3,52,3,46,10,0,94,6,118,6,141,6,188,16,0,118,4,94,4,79,4,59,8,79,4,59,4,46,18,0,0,0,50,2,0,45,1,4,42,0,1,38,2,1,34,1,3,48,3,0,34,4,2,36,3,3,38,4,5,30,82,85,83,84,32,66,79,84,32,32,32,0,77,79,79,78,32,67,82,65,66,32,32,0,69,89,69,32,79,82,66,32,32,32,32,0,83,80,79,82,69,32,80,79,68,32,32,0,82,79,67,75,32,71,79,76,69,77,32,0,83,84,65,82,32,83,81,85,73,68,32,0,83,65,87,32,84,65,78,75,32,32,32,0,83,75,85,76,76,32,68,82,79,78,69,0,86,79,73,68,32,87,79,82,77,32,32,0,78,69,66,85,76,65,32,75,73,78,71,0,0,76,69,86,69,76,0,84,65,82,71,69,84,58,0,86,73,67,84,79,82,89,0,84,72,69,32,71,65,76,65,88,89,32,73,83,32,83,65,70,69,0,71,65,77,69,32,79,86,69,82,0,83,67,79,82,69,0,66,69,83,84,0,78,79,86,65,0,84,82,79,79,80,69,82,0,66,69,83,84,0,60,67,79,78,84,73,78,85,69,32,65,84,32,76,69,86,69,76,0,62,78,69,87,32,71,65,77,69,0,80,82,69,83,83,32,83,84,65,82,84,0];const rd=a=>{if(!(a>0&&a<ROM$.length))throw new Error('flash read '+a);return ROM$[a]};
+const ix=(i,n,s)=>{if(!(i>=0&&i<n))throw new Error('index '+s+'['+i+']');return i};const sh=n=>{if(!(n>=0&&n<16))throw new Error('shift '+n);return n};
+const buf=new Uint8Array(128);
+let page=0;
+let frame=0;
+let held=0;
+let pressed=0;
+let seed=0;
+let sndPeriod=0;
+let sndTime=0;
+let sndSlide=0;
+let tune=0;
+function i2cStart(){{(R.PORTB=((((R.PORTB|(1<<3))<<16>>16))&255));
+(R.PORTB=((((R.PORTB|(1<<4))<<16>>16))&255));
+0;
+(R.PORTB=((((R.PORTB&((~(1<<3))<<16>>16))<<16>>16))&255));
+0;
+(R.PORTB=((((R.PORTB&((~(1<<4))<<16>>16))<<16>>16))&255));
+}}
+function i2cStop(){{(R.PORTB=((((R.PORTB&((~(1<<3))<<16>>16))<<16>>16))&255));
+(R.PORTB=((((R.PORTB|(1<<4))<<16>>16))&255));
+0;
+(R.PORTB=((((R.PORTB|(1<<3))<<16>>16))&255));
+}}
+function i2cByte(b){return;{for(let i=((8)&255);i;(i=((i-1)&255))){if(((b&128)<<16>>16))(R.PORTB=((((R.PORTB|(1<<3))<<16>>16))&255));
+else (R.PORTB=((((R.PORTB&((~(1<<3))<<16>>16))<<16>>16))&255));
+(R.PORTB=((((R.PORTB|(1<<4))<<16>>16))&255));
+0;
+(R.PORTB=((((R.PORTB&((~(1<<4))<<16>>16))<<16>>16))&255));
+(b=((((b<<sh(1))<<16>>16))&255));
+}(R.PORTB=((((R.PORTB&((~(1<<3))<<16>>16))<<16>>16))&255));
+(R.PORTB=((((R.PORTB|(1<<4))<<16>>16))&255));
+0;
+(R.PORTB=((((R.PORTB&((~(1<<4))<<16>>16))<<16>>16))&255));
+}}
+function sendStrip(){H.strip(page,buf);buf.fill(0);return;{i2cStart();
+i2cByte(((120)&255));
+i2cByte(((0)&255));
+i2cByte(((((176+page)<<16>>16))&255));
+i2cByte(((0)&255));
+i2cByte(((16)&255));
+i2cStop();
+i2cStart();
+i2cByte(((120)&255));
+i2cByte(((64)&255));
+for(let i=((0)&255);(i<128?1:0);(i=((i+1)&255))){i2cByte(((buf[ix(i,128,'buf')])&255));
+(buf[ix(i,128,'buf')]=((0)&255));
+}i2cStop();
+}}
+function sfx(period,slide,time){{(tune=(0));
+(sndPeriod=((period)&255));
+(sndSlide=((slide)<<24>>24));
+(sndTime=((time)&255));
+}}
+function playTune(t){{(tune=(t));
+(sndTime=((0)&255));
+}}
+function soundStep(){{if((((sndTime==0?1:0)&&tune)?1:0)){let p=((rd(tune))&255);if(p){(sndPeriod=((p)&255));
+(sndSlide=((0)<<24>>24));
+(sndTime=((rd((tune+1)))&255));
+(tune=((tune+2)));
+}else {(tune=(0));
+}}if(sndTime){(R.OCR1A=((sndPeriod)&255));
+(R.OCR1C=((sndPeriod)&255));
+(R.TCCR1=((151)&255));
+(sndPeriod=((((sndPeriod+sndSlide)<<16>>16))&255));
+(sndTime=((sndTime-1)&255));
+}else {(R.TCCR1=((0)&255));
+}}}
+function* endFrame(){yield;{while(((((R.TIFR&(1<<4))<<16>>16))?0:1)){}(R.TIFR=(((1<<4))&255));
+(frame=((frame+1)&255));
+soundStep();
+let now=((0)&255);let pins=((R.PINB)&255);if(((pins&(1<<0))<<16>>16))(now=((((now|1)<<16>>16))&255));
+if(((pins&(1<<2))<<16>>16))(now=((((now|2)<<16>>16))&255));
+(pressed=((((now&((~held)<<16>>16))<<16>>16))&255));
+(held=((now)&255));
+}}
+function rnd(){{(seed=((((seed^((seed<<sh(7))&65535))&65535))&65535));
+(seed=((((seed^((seed>>sh(9))&65535))&65535))&65535));
+(seed=((((seed^((seed<<sh(8))&65535))&65535))&65535));
+return ((seed)&255);}}
+function put(x,bits){{if((((x>=0?1:0)&&(x<128?1:0))?1:0))(buf[ix(x,128,'buf')]=((((buf[ix(x,128,'buf')]|bits)<<16>>16))&255));
+}}
+function sprite(x,y,s,w,tall){{let top=((((((page*8)<<16>>16)-y)<<16>>16))<<16>>16);if((((top<=((-8)<<16>>16)?1:0)||(top>=16?1:0))?1:0))return;for(let i=((0)&255);(i<w?1:0);(i=((i+1)&255))){let v=((rd((s+i)))&65535);if(tall)(v=((((v|((((rd(((s+w)+i)))&65535)<<sh(8))&65535))&65535))&65535));
+if((top<0?1:0))(v=((((v<<sh(((-top)<<16>>16)))&65535))&65535));
+else (v=((((v>>sh(top))&65535))&65535));
+put(((((x+i)<<16>>16))<<16>>16),((v)&255));
+}}}
+function bar(x,y,w,bits){{let top=((((((page*8)<<16>>16)-y)<<16>>16))<<16>>16);if((((top<=((-8)<<16>>16)?1:0)||(top>=8?1:0))?1:0))return;let v=((bits)&255);if((top<0?1:0))(v=((((v<<sh(((-top)<<16>>16)))<<16>>16))&255));
+else (v=((((v>>sh(top))<<16>>16))&255));
+for(let i=((0)&255);(i<w?1:0);(i=((i+1)&255)))put(((((x+i)<<16>>16))<<16>>16),((v)&255));
+}}
+function bigPicture(x,y,s){{let top=((((((page*8)<<16>>16)-y)<<16>>16))<<16>>16);if((((top<=((-8)<<16>>16)?1:0)||(top>=32?1:0))?1:0))return;for(let i=((0)&255);(i<16?1:0);(i=((i+1)&255))){let c=((i)&255);if((c>7?1:0))(c=((((15-c)<<16>>16))&255));
+let v=((((rd((s+c))|((((rd(((s+8)+c)))&65535)<<sh(8))&65535))&65535))&65535);let bits=((0)&255);for(let b=((0)&255);(b<8?1:0);(b=((b+1)&255))){let r=((((top+b)<<16>>16))<<24>>24);if((((r>=0?1:0)&&(r<32?1:0))?1:0)){if((((((v>>sh((((r>>sh(1))<<16>>16))))&65535))&1)&65535))(bits=((((bits|((1<<sh(b))<<16>>16))<<16>>16))&255));
+}}put(((((x+((i*2)<<16>>16))<<16>>16))<<16>>16),((bits)&255));
+put(((((((x+((i*2)<<16>>16))<<16>>16)+1)<<16>>16))<<16>>16),((bits)&255));
+}}}
+function letter(x,c){{if((c<48?1:0))return;let g=((1+(((((c-48)<<16>>16))*5)<<16>>16)));for(let i=((0)&255);(i<5?1:0);(i=((i+1)&255)))put(((((x+i)<<16>>16))<<16>>16),((rd((g+i)))&255));
+}}
+function text(row,x,s){{if((row!=page?1:0))return;let c=((rd(s))&255);while(c){letter(((x)&255),((c)&255));
+(x=((((x+6)<<16>>16))&255));
+(s=(s+1));
+(c=((rd(s))&255));
+}}}
+function bigText(row,x,s){{let half=((((page-row)<<16>>16))&255);if((half>1?1:0))return;let c=((rd(s))&255);while(c){if((c>=48?1:0)){let g=((1+(((((c-48)<<16>>16))*5)<<16>>16)));for(let i=((0)&255);(i<5?1:0);(i=((i+1)&255))){let v=((rd((g+i)))&255);if(half)(v=((((v>>sh(4))<<16>>16))&255));
+let d=((0)&255);if(((v&1)<<16>>16))(d=((((d|3)<<16>>16))&255));
+if(((v&2)<<16>>16))(d=((((d|12)<<16>>16))&255));
+if(((v&4)<<16>>16))(d=((((d|48)<<16>>16))&255));
+if(((v&8)<<16>>16))(d=((((d|192)<<16>>16))&255));
+put(((((x+((i*2)<<16>>16))<<16>>16))<<16>>16),((d)&255));
+put(((((((x+((i*2)<<16>>16))<<16>>16)+1)<<16>>16))<<16>>16),((d)&255));
+}}(x=((((x+12)<<16>>16))&255));
+(s=(s+1));
+(c=((rd(s))&255));
+}}}
+function number(row,x,v,digits){{if((row!=page?1:0))return;while(digits){(digits=((digits-1)&255));
+letter(((((x+((digits*6)<<16>>16))<<16>>16))&255),((((48+((((v)&65535)%((10)&65535))&65535))&65535))&255));
+(v=((((Math.trunc(((v)&65535)/((10)&65535)))&65535))&65535));
+}}}
+function loadHigh(){{let v=((H.eer((16)))&65535);if((((v)&65535)==((65535)&65535)?1:0))(v=((0)&65535));
+return ((v)&65535);}}
+function saveHigh(v){{H.eew((16),v);
+}}
+function* bootLogo(){{playTune((807));
+for(let t=((0)&255);(t<90?1:0);(t=((t+1)&255))){for((page=((0)&255));(page<8?1:0);(page=((page+1)&255))){if((page<5?1:0)){for(let i=((0)&255);(i<46?1:0);(i=((i+1)&255))){if((i<((t*3)<<16>>16)?1:0))put(((((41+i)<<16>>16))<<16>>16),((rd(((216+((page*46)<<16>>16))+i)))&255));
+}}if((t>16?1:0))text(((6)&255),((28)&255),(816));
+sendStrip();
+}(yield* endFrame());
+if((((t>20?1:0)&&pressed)?1:0))return;}}}
+function* consoleInit(){{(R.CLKPR=(((1<<7))&255));
+(R.CLKPR=((0)&255));
+(R.DDRB=(((((((1<<1)|(1<<3))<<16>>16)|(1<<4))<<16>>16))&255));
+(R.PORTB=(((((1<<3)|(1<<4))<<16>>16))&255));
+(R.TCCR0A=(((1<<1))&255));
+(R.TCCR0B=((5)&255));
+(R.OCR0A=((255)&255));
+(R.TIMSK=((0)&255));
+for(let i=((0)&255);(i<6?1:0);(i=((i+1)&255)))(yield* endFrame());
+i2cStart();
+i2cByte(((120)&255));
+i2cByte(((0)&255));
+for(let i=((0)&255);(((i)&65535)<((25)&65535)?1:0);(i=((i+1)&255)))i2cByte(((rd((782+i)))&255));
+i2cStop();
+(seed=((44257)&65535));
+(yield* bootLogo());
+}}
+let level=0;
+let lives=0;
+let power=0;
+let safe=0;
+let reload=0;
+let jumps=0;
+let heroY=0;
+let heroV=0;
+let score=0;
+let high=0;
+let dist=0;
+let goal=0;
+let spawnWait=0;
+let spawnCount=0;
+const foeX=new Int16Array(4);
+const foeY=new Int16Array(4);
+const foeType=new Uint8Array(4);
+const foeHp=new Uint8Array(4);
+const shotX=new Uint8Array(8);
+const shotY=new Uint8Array(8);
+const shotV=new Int8Array(8);
+const bulX=new Int16Array(6);
+const bulY=new Int16Array(6);
+const bulDX=new Int8Array(6);
+const bulDY=new Int8Array(6);
+const bulKind=new Uint8Array(6);
+let bossHp=0;
+let bossHit=0;
+let bossTime=0;
+let bossX=0;
+let bossY=0;
+function hole(wx){{if((((((wx)&65535)<((200)&65535)?1:0)||(((wx)&65535)>=((goal)&65535)?1:0))?1:0))return ((0)&255);let t=((((wx>>sh(3))&65535))&255);let width=((2)&255);if((level>4?1:0))(width=((3)&255));
+if(((((t&15)<<16>>16))>=width?1:0))return ((0)&255);let k=((((((((((t>>sh(4))<<16>>16))+level)<<16>>16))&3)<<16>>16))&255);if((level<3?1:0))return (((k==1?1:0))&255);return (((k!=0?1:0))&255);}}
+function hurt(){{if(safe)return;if(lives)(lives=((lives-1)&255));
+(safe=((60)&255));
+(power=((0)&255));
+sfx(((60)&255),((12)<<24>>24),((10)&255));
+}}
+function enemyFire(x,y,dx,dy,kind){{for(let i=((0)&255);(i<6?1:0);(i=((i+1)&255))){if((bulDX[ix(i,6,'bulDX')]==0?1:0)){(bulX[ix(i,6,'bulX')]=((x)<<16>>16));
+(bulY[ix(i,6,'bulY')]=((y)<<16>>16));
+(bulDX[ix(i,6,'bulDX')]=((dx)<<24>>24));
+(bulDY[ix(i,6,'bulDY')]=((dy)<<24>>24));
+(bulKind[ix(i,6,'bulKind')]=((kind)&255));
+return;}}}}
+function shoot(v){{for(let i=((0)&255);(i<8?1:0);(i=((i+1)&255))){if((shotX[ix(i,8,'shotX')]==0?1:0)){(shotX[ix(i,8,'shotX')]=((((18+9)<<16>>16))&255));
+(shotY[ix(i,8,'shotY')]=(((((((heroY>>sh(4))<<16>>16))+7)<<16>>16))&255));
+(shotV[ix(i,8,'shotV')]=((v)<<24>>24));
+return;}}}}
+function clearField(){{for(let i=((0)&255);(i<4?1:0);(i=((i+1)&255)))(foeType[ix(i,4,'foeType')]=((0)&255));
+for(let i=((0)&255);(i<8?1:0);(i=((i+1)&255)))(shotX[ix(i,8,'shotX')]=((0)&255));
+for(let i=((0)&255);(i<6?1:0);(i=((i+1)&255)))(bulDX[ix(i,6,'bulDX')]=((0)<<24>>24));
+}}
+function moveHero(){{if(safe)(safe=((safe-1)&255));
+if(reload)(reload=((reload-1)&255));
+if((((((pressed&1)<<16>>16))&&(jumps<2?1:0))?1:0)){(heroV=((((-72)<<16>>16))<<16>>16));
+if(jumps)(heroV=((((-60)<<16>>16))<<16>>16));
+(jumps=((jumps+1)&255));
+sfx(((90)&255),((((-6)<<16>>16))<<24>>24),((5)&255));
+}if(((((((held&1)<<16>>16))?0:1)&&(heroV<((-24)<<16>>16)?1:0))?1:0))(heroV=((((-24)<<16>>16))<<16>>16));
+(heroV=((((heroV+6)<<16>>16))<<16>>16));
+if((heroV>90?1:0))(heroV=((90)<<16>>16));
+(heroY=((((heroY+heroV)<<16>>16))<<16>>16));
+if((((((heroV>=0?1:0)&&(heroY>=640?1:0))?1:0)&&(heroY<((640+112)<<16>>16)?1:0))?1:0)){if(((safe||(hole(((((((dist+18)&65535)+4)&65535))&65535))?0:1))?1:0)){(heroY=((640)<<16>>16));
+(heroV=((0)<<16>>16));
+(jumps=((0)&255));
+}}if((heroY>1024?1:0)){(safe=((0)&255));
+hurt();
+(heroY=((0)<<16>>16));
+(heroV=((0)<<16>>16));
+(jumps=((0)&255));
+}if((((((held&2)<<16>>16))&&(reload==0?1:0))?1:0)){(reload=((7)&255));
+shoot(((0)<<24>>24));
+if(power){shoot(((1)<<24>>24));
+shoot(((((-1)<<16>>16))<<24>>24));
+}if((((sndTime==0?1:0)&&(tune==0?1:0))?1:0))sfx(((30)&255),((9)<<24>>24),((3)&255));
+}}}
+function spawn(){{if(spawnWait){(spawnWait=((spawnWait-1)&255));
+return;}(spawnWait=((((((62-((level*4)<<16>>16))<<16>>16)+(((rnd()&31)<<16>>16)))<<16>>16))&255));
+for(let i=((0)&255);(i<4?1:0);(i=((i+1)&255))){if((foeType[ix(i,4,'foeType')]==0?1:0)){let kinds=((((level+1)<<16>>16))&255);if((kinds>4?1:0))(kinds=((4)&255));
+let t=((((1+((((rnd())<<16>>16)%((kinds)<<16>>16))<<16>>16))<<16>>16))&255);(spawnCount=((spawnCount+1)&255));
+if(((((spawnCount&7)<<16>>16))==4?1:0))(t=((5)&255));
+if(((((spawnCount&15)<<16>>16))==9?1:0))(t=((6)&255));
+if((((t==3?1:0)&&hole(((((dist+132)&65535))&65535)))?1:0))(t=((2)&255));
+(foeType[ix(i,4,'foeType')]=((t)&255));
+(foeX[ix(i,4,'foeX')]=((128)<<16>>16));
+(foeHp[ix(i,4,'foeHp')]=((1)&255));
+(foeY[ix(i,4,'foeY')]=((48)<<16>>16));
+if((t==1?1:0))(foeY[ix(i,4,'foeY')]=((40)<<16>>16));
+if((t==3?1:0))(foeHp[ix(i,4,'foeHp')]=((3)&255));
+return;}}}}
+function moveFoes(scroll){{let hy=((((heroY>>sh(4))<<16>>16))<<16>>16);for(let i=((0)&255);(i<4?1:0);(i=((i+1)&255))){let t=((foeType[ix(i,4,'foeType')])&255);if((t==0?1:0))continue;(foeX[ix(i,4,'foeX')]=((((foeX[ix(i,4,'foeX')]-scroll)<<16>>16))<<16>>16));
+let f=((((frame+((i*16)<<16>>16))<<16>>16))&255);let tall=((8)&255);if((t==1?1:0)){(tall=((16)&255));
+(foeX[ix(i,4,'foeX')]=((((foeX[ix(i,4,'foeX')]-((f&1)<<16>>16))<<16>>16))<<16>>16));
+if((((foeY[ix(i,4,'foeY')]>40?1:0)||hole(((((((dist+foeX[ix(i,4,'foeX')])&65535)+4)&65535))&65535)))?1:0))(foeY[ix(i,4,'foeY')]=((((foeY[ix(i,4,'foeY')]+3)<<16>>16))<<16>>16));
+}else if((t==2?1:0)){(foeX[ix(i,4,'foeX')]=((foeX[ix(i,4,'foeX')]-1)<<16>>16));
+let p=((((f&63)<<16>>16))&255);if((p>31?1:0))(p=((((63-p)<<16>>16))&255));
+(foeY[ix(i,4,'foeY')]=((((14+(((p>>sh(1))<<16>>16)))<<16>>16))<<16>>16));
+if(((((f&63)<<16>>16))==20?1:0))enemyFire(((foeX[ix(i,4,'foeX')])<<16>>16),((((foeY[ix(i,4,'foeY')]+6)<<16>>16))<<16>>16),((((-2)<<16>>16))<<24>>24),((1)<<24>>24),((0)&255));
+}else if((t==3?1:0)){if(((((((f&63)<<16>>16))==20?1:0)&&(foeX[ix(i,4,'foeX')]>50?1:0))?1:0))enemyFire(((foeX[ix(i,4,'foeX')])<<16>>16),((51)<<16>>16),((((-3)<<16>>16))<<24>>24),((0)<<24>>24),((0)&255));
+}else if((t==4?1:0)){(foeX[ix(i,4,'foeX')]=((foeX[ix(i,4,'foeX')]-1)<<16>>16));
+let p=((((f&31)<<16>>16))&255);(foeY[ix(i,4,'foeY')]=((((48-((Math.trunc(((((p*(((31-p)<<16>>16)))<<16>>16))<<16>>16)/((10)<<16>>16)))<<16>>16))<<16>>16))<<16>>16));
+}else if((t==7?1:0)){(foeHp[ix(i,4,'foeHp')]=((foeHp[ix(i,4,'foeHp')]-1)&255));
+if((foeHp[ix(i,4,'foeHp')]==0?1:0))(foeType[ix(i,4,'foeType')]=((0)&255));
+continue;}else {(foeY[ix(i,4,'foeY')]=((32)<<16>>16));
+}if((((foeX[ix(i,4,'foeX')]<((-8)<<16>>16)?1:0)||(foeY[ix(i,4,'foeY')]>64?1:0))?1:0)){(foeType[ix(i,4,'foeType')]=((0)&255));
+continue;}if((((((((foeX[ix(i,4,'foeX')]<((18+7)<<16>>16)?1:0)&&(foeX[ix(i,4,'foeX')]>((18-7)<<16>>16)?1:0))?1:0)&&(foeY[ix(i,4,'foeY')]<((hy+15)<<16>>16)?1:0))?1:0)&&(((foeY[ix(i,4,'foeY')]+tall)<<16>>16)>((hy+2)<<16>>16)?1:0))?1:0)){if((t==5?1:0)){(power=((1)&255));
+(foeType[ix(i,4,'foeType')]=((0)&255));
+sfx(((100)&255),((((-8)<<16>>16))<<24>>24),((10)&255));
+}else if((t==6?1:0)){if((lives<5?1:0))(lives=((lives+1)&255));
+(foeType[ix(i,4,'foeType')]=((0)&255));
+sfx(((100)&255),((((-8)<<16>>16))<<24>>24),((10)&255));
+}else {hurt();
+}continue;}if((t>4?1:0))continue;for(let k=((0)&255);(k<8?1:0);(k=((k+1)&255))){if(((((((((shotX[ix(k,8,'shotX')]&&(((shotX[ix(k,8,'shotX')]+4)<<16>>16)>foeX[ix(i,4,'foeX')]?1:0))?1:0)&&(shotX[ix(k,8,'shotX')]<((foeX[ix(i,4,'foeX')]+8)<<16>>16)?1:0))?1:0)&&(((shotY[ix(k,8,'shotY')]+1)<<16>>16)>=foeY[ix(i,4,'foeY')]?1:0))?1:0)&&(shotY[ix(k,8,'shotY')]<((foeY[ix(i,4,'foeY')]+tall)<<16>>16)?1:0))?1:0)){(shotX[ix(k,8,'shotX')]=((0)&255));
+(foeHp[ix(i,4,'foeHp')]=((foeHp[ix(i,4,'foeHp')]-1)&255));
+if((foeHp[ix(i,4,'foeHp')]==0?1:0)){(foeType[ix(i,4,'foeType')]=((7)&255));
+(foeHp[ix(i,4,'foeHp')]=((7)&255));
+if((t==1?1:0))(foeY[ix(i,4,'foeY')]=((((foeY[ix(i,4,'foeY')]+4)<<16>>16))<<16>>16));
+(score=((((score+10)&65535))&65535));
+sfx(((120)&255),((15)<<24>>24),((6)&255));
+break;}}}}}}
+function moveShots(){{for(let i=((0)&255);(i<8?1:0);(i=((i+1)&255))){if(shotX[ix(i,8,'shotX')]){(shotX[ix(i,8,'shotX')]=((((shotX[ix(i,8,'shotX')]+5)<<16>>16))&255));
+(shotY[ix(i,8,'shotY')]=((((shotY[ix(i,8,'shotY')]+shotV[ix(i,8,'shotV')])<<16>>16))&255));
+if((((((shotX[ix(i,8,'shotX')]>125?1:0)||(shotY[ix(i,8,'shotY')]<8?1:0))?1:0)||(shotY[ix(i,8,'shotY')]>55?1:0))?1:0))(shotX[ix(i,8,'shotX')]=((0)&255));
+}}}}
+function moveBullets(){{let hy=((((heroY>>sh(4))<<16>>16))<<16>>16);for(let i=((0)&255);(i<6?1:0);(i=((i+1)&255))){if((bulDX[ix(i,6,'bulDX')]==0?1:0))continue;(bulX[ix(i,6,'bulX')]=((((bulX[ix(i,6,'bulX')]+bulDX[ix(i,6,'bulDX')])<<16>>16))<<16>>16));
+(bulY[ix(i,6,'bulY')]=((((bulY[ix(i,6,'bulY')]+bulDY[ix(i,6,'bulDY')])<<16>>16))<<16>>16));
+if((((bulKind[ix(i,6,'bulKind')]==1?1:0)&&((((frame&3)<<16>>16))==0?1:0))?1:0))(bulDY[ix(i,6,'bulDY')]=((bulDY[ix(i,6,'bulDY')]+1)<<24>>24));
+if((bulKind[ix(i,6,'bulKind')]==2?1:0)){(bulDY[ix(i,6,'bulDY')]=((0)<<24>>24));
+if((((((frame&1)<<16>>16))&&(bulX[ix(i,6,'bulX')]>48?1:0))?1:0)){if((bulY[ix(i,6,'bulY')]<((hy+7)<<16>>16)?1:0))(bulDY[ix(i,6,'bulDY')]=((1)<<24>>24));
+if((bulY[ix(i,6,'bulY')]>((hy+7)<<16>>16)?1:0))(bulDY[ix(i,6,'bulDY')]=((((-1)<<16>>16))<<24>>24));
+}}if((((((bulX[ix(i,6,'bulX')]<((-3)<<16>>16)?1:0)||(bulY[ix(i,6,'bulY')]>54?1:0))?1:0)||(bulY[ix(i,6,'bulY')]<4?1:0))?1:0)){(bulDX[ix(i,6,'bulDX')]=((0)<<24>>24));
+continue;}if((((((((bulX[ix(i,6,'bulX')]<((18+7)<<16>>16)?1:0)&&(((bulX[ix(i,6,'bulX')]+2)<<16>>16)>18?1:0))?1:0)&&(bulY[ix(i,6,'bulY')]<((hy+15)<<16>>16)?1:0))?1:0)&&(((bulY[ix(i,6,'bulY')]+2)<<16>>16)>((hy+1)<<16>>16)?1:0))?1:0)){(bulDX[ix(i,6,'bulDX')]=((0)<<24>>24));
+hurt();
+}}}}
+function moveBoss(){{let info=((884+((level*3)<<16>>16)));let move=((rd(info))&255);let gun=((rd((info+1)))&255);if(bossHit)(bossHit=((bossHit-1)&255));
+if((bossX>94?1:0)){(bossX=((bossX-1)<<16>>16));
+return;}let p=((((frame&63)<<16>>16))&255);let tri=((p)&255);if((tri>31?1:0))(tri=((((63-tri)<<16>>16))&255));
+if((move==0?1:0)){(bossX=((((94-(((tri>>sh(1))<<16>>16)))<<16>>16))<<16>>16));
+}else if((move==1?1:0)){(bossY=((((8+(((tri>>sh(1))<<16>>16)))<<16>>16))<<16>>16));
+}else if((move==2?1:0)){(p=((((frame&31)<<16>>16))&255));
+(bossY=((((24-((Math.trunc(((((p*(((31-p)<<16>>16)))<<16>>16))<<16>>16)/((15)<<16>>16)))<<16>>16))<<16>>16))<<16>>16));
+}else if((move==3?1:0)){(bossX=((94)<<16>>16));
+if(((frame&64)<<16>>16))(bossX=((((((94-tri)<<16>>16)-(((tri>>sh(1))<<16>>16)))<<16>>16))<<16>>16));
+}else {if((p==0?1:0))(bossY=((((8+(((((rnd()&1)<<16>>16))*16)<<16>>16))<<16>>16))<<16>>16));
+}(bossTime=((bossTime+1)&255));
+if((bossTime>=rd((info+2))?1:0)){(bossTime=((0)&255));
+sfx(((140)&255),((((-10)<<16>>16))<<24>>24),((4)&255));
+if((gun==5?1:0))(gun=((((((rnd())<<16>>16)%((5)<<16>>16))<<16>>16))&255));
+if((gun==0?1:0)){enemyFire(((bossX)<<16>>16),((47)<<16>>16),((((-3)<<16>>16))<<24>>24),((0)<<24>>24),((0)&255));
+}else if((gun==1?1:0)){enemyFire(((bossX)<<16>>16),((((bossY+8)<<16>>16))<<16>>16),((((((-2)<<16>>16)-(((rnd()&1)<<16>>16)))<<16>>16))<<24>>24),((((-2)<<16>>16))<<24>>24),((1)&255));
+}else if((gun==2?1:0)){enemyFire(((bossX)<<16>>16),((49)<<16>>16),((((-3)<<16>>16))<<24>>24),((0)<<24>>24),((0)&255));
+enemyFire(((bossX)<<16>>16),((14)<<16>>16),((((-3)<<16>>16))<<24>>24),((0)<<24>>24),((0)&255));
+}else if((gun==3?1:0)){enemyFire(((bossX)<<16>>16),((((bossY+14)<<16>>16))<<16>>16),((((-2)<<16>>16))<<24>>24),((0)<<24>>24),((2)&255));
+}else {enemyFire(((bossX)<<16>>16),(((((((heroY>>sh(4))<<16>>16))+8)<<16>>16))<<16>>16),((((-3)<<16>>16))<<24>>24),((0)<<24>>24),((0)&255));
+}}for(let k=((0)&255);(k<8?1:0);(k=((k+1)&255))){if(((((((shotX[ix(k,8,'shotX')]&&(shotX[ix(k,8,'shotX')]>bossX?1:0))?1:0)&&(shotY[ix(k,8,'shotY')]>=bossY?1:0))?1:0)&&(shotY[ix(k,8,'shotY')]<((bossY+32)<<16>>16)?1:0))?1:0)){(shotX[ix(k,8,'shotX')]=((0)&255));
+(bossHit=((3)&255));
+if(bossHp)(bossHp=((bossHp-1)&255));
+}}}}
+function* drawGame(boss){{let hy=((((heroY>>sh(4))<<16>>16))<<16>>16);for((page=((0)&255));(page<8?1:0);(page=((page+1)&255))){if((page==0?1:0)){for(let i=((0)&255);(i<lives?1:0);(i=((i+1)&255)))letter(((((i*6)<<16>>16))&255),((59)&255));
+if(boss){bar(((36)<<16>>16),((2)<<16>>16),((bossHp)&255),((15)&255));
+}else {letter(((40)&255),((76)&255));
+number(((0)&255),((46)&255),((((level+1)<<16>>16))&65535),((2)&255));
+if(power)letter(((64)&255),((64)&255));
+}number(((0)&255),((98)&255),((score)&65535),((5)&255));
+}else {for(let i=((1)&255);(i<7?1:0);(i=((i+1)&255))){if((page==i?1:0))put((((((((((i*45)<<16>>16)-(((dist>>sh(2))&65535)))&65535))&127)&65535))<<16>>16),((((1<<sh(i))<<16>>16))&255));
+}}if((page==7?1:0)){let g=((750+(((((level&3)<<16>>16))*8)<<16>>16)));for(let x=((0)&255);(x<128?1:0);(x=((x+1)&255))){if((hole(((((dist+x)&65535))&65535))?0:1))(buf[ix(x,128,'buf')]=((rd((g+((((((dist+x)&65535))&7)&65535)))))&255));
+}}if(((lives&&((((safe&2)<<16>>16))?0:1))?1:0)){let s=(462);if((heroY!=640?1:0))(s=((462+32)));
+else if(((frame&4)<<16>>16))(s=((462+16)));
+sprite(((18)<<16>>16),((hy)<<16>>16),(s),((8)&255),((1)&255));
+bar(((((18+7)<<16>>16))<<16>>16),((((hy+7)<<16>>16))<<16>>16),((4)&255),((3)&255));
+}for(let i=((0)&255);(i<4?1:0);(i=((i+1)&255))){let t=((foeType[ix(i,4,'foeType')])&255);if((t==1?1:0)){let s=(510);if(((frame&4)<<16>>16))(s=((510+16)));
+sprite(((foeX[ix(i,4,'foeX')])<<16>>16),((foeY[ix(i,4,'foeY')])<<16>>16),(s),((8)&255),((1)&255));
+}else if(t){sprite(((foeX[ix(i,4,'foeX')])<<16>>16),((foeY[ix(i,4,'foeY')])<<16>>16),((542+(((((t-2)<<16>>16))*8)<<16>>16))),((8)&255),((0)&255));
+}}for(let i=((0)&255);(i<8?1:0);(i=((i+1)&255))){if(shotX[ix(i,8,'shotX')])bar(((shotX[ix(i,8,'shotX')])<<16>>16),((shotY[ix(i,8,'shotY')])<<16>>16),((4)&255),((1)&255));
+}for(let i=((0)&255);(i<6?1:0);(i=((i+1)&255))){if(bulDX[ix(i,6,'bulDX')])bar(((bulX[ix(i,6,'bulX')])<<16>>16),((bulY[ix(i,6,'bulY')])<<16>>16),((3)&255),((7)&255));
+}if(((boss&&((((bossHit&1)<<16>>16))?0:1))?1:0))bigPicture(((bossX)<<16>>16),((bossY)<<16>>16),((590+((level*16)<<16>>16))));
+sendStrip();
+}(yield* endFrame());
+}}
+function* levelIntro(){{playTune((829));
+for(let t=((0)&255);(t<75?1:0);(t=((t+1)&255))){for((page=((0)&255));(page<8?1:0);(page=((page+1)&255))){bigText(((0)&255),((16)&255),(1035));
+if((page<2?1:0)){number(((0)&255),((88)&255),((((level+1)<<16>>16))&65535),((2)&255));
+}bigPicture(((4)<<16>>16),((24)<<16>>16),((590+((level*16)<<16>>16))));
+text(((4)&255),((44)&255),(1041));
+text(((6)&255),((44)&255),((914+((level*12)<<16>>16))));
+sendStrip();
+}(yield* endFrame());
+}}}
+function* playLevel(){{clearField();
+(dist=((0)&65535));
+(goal=((((700+((level*50)<<16>>16))<<16>>16))&65535));
+(heroY=((640)<<16>>16));
+(heroV=((0)<<16>>16));
+(jumps=((0)&255));
+(safe=((30)&255));
+(spawnWait=((20)&255));
+while((((dist)&65535)<((goal)&65535)?1:0)){let scroll=((1)&255);if((level>5?1:0))(scroll=((2)&255));
+else if((level>2?1:0))(scroll=((((1+(((frame&1)<<16>>16)))<<16>>16))&255));
+(dist=((((dist+scroll)&65535))&65535));
+moveHero();
+spawn();
+moveFoes(((scroll)&255));
+moveShots();
+moveBullets();
+(yield* drawGame(((0)&255)));
+if((lives==0?1:0))return ((0)&255);}playTune((838));
+(bossHp=((((16+((level*5)<<16>>16))<<16>>16))&255));
+(bossX=((130)<<16>>16));
+(bossY=((24)<<16>>16));
+(bossTime=((0)&255));
+while(bossHp){moveHero();
+moveFoes(((0)&255));
+moveShots();
+moveBullets();
+moveBoss();
+(yield* drawGame(((1)&255)));
+if((lives==0?1:0))return ((0)&255);}clearField();
+(score=((((score+((100*(((level+1)<<16>>16)))<<16>>16))&65535))&65535));
+for(let t=((0)&255);(t<45?1:0);(t=((t+1)&255))){(bossHit=((t)&255));
+(foeType[ix(((t&3)<<16>>16),4,'foeType')]=((7)&255));
+(foeX[ix(((t&3)<<16>>16),4,'foeX')]=((((((bossX+(((rnd()&31)<<16>>16)))<<16>>16)-4)<<16>>16))<<16>>16));
+(foeY[ix(((t&3)<<16>>16),4,'foeY')]=((((((bossY+(((rnd()&31)<<16>>16)))<<16>>16)-4)<<16>>16))<<16>>16));
+if(((((t&7)<<16>>16))==0?1:0))sfx(((((80+t)<<16>>16))&255),((14)<<24>>24),((7)&255));
+(safe=((0)&255));
+moveHero();
+(yield* drawGame(((1)&255)));
+}clearField();
+playTune((849));
+for(let t=((0)&255);(t<30?1:0);(t=((t+1)&255))){moveHero();
+moveShots();
+(yield* drawGame(((0)&255)));
+}if((lives<5?1:0))(lives=((lives+1)&255));
+return ((1)&255);}}
+function* endScreen(won){{if((((score)&65535)>((high)&65535)?1:0)){(high=((score)&65535));
+saveHigh(((high)&65535));
+}if(won)playTune((869));
+else playTune((860));
+let t=((0)&255);while((((t<40?1:0)||(pressed?0:1))?1:0)){if((t<255?1:0))(t=((t+1)&255));
+for((page=((0)&255));(page<8?1:0);(page=((page+1)&255))){if(won){bigText(((0)&255),((22)&255),(1049));
+text(((3)&255),((10)&255),(1057));
+}else {bigText(((0)&255),((10)&255),(1076));
+}text(((5)&255),((25)&255),(1086));
+number(((5)&255),((73)&255),((score)&65535),((5)&255));
+text(((6)&255),((25)&255),(1092));
+number(((6)&255),((73)&255),((high)&65535),((5)&255));
+sendStrip();
+}(yield* endFrame());
+}}}
+function* titleScreen(){{while(1){for((page=((0)&255));(page<8?1:0);(page=((page+1)&255))){bigPicture(((3)<<16>>16),((0)<<16>>16),(446));
+bigText(((0)&255),((41)&255),(1097));
+bigText(((2)&255),((41)&255),(1102));
+text(((5)&255),((34)&255),(1110));
+number(((5)&255),((64)&255),((high)&65535),((5)&255));
+if(level){text(((6)&255),((0)&255),(1115));
+number(((6)&255),((114)&255),((((level+1)<<16>>16))&65535),((2)&255));
+text(((7)&255),((0)&255),(1134));
+}else if(((frame&16)<<16>>16)){text(((7)&255),((31)&255),(1144));
+}sendStrip();
+}(yield* endFrame());
+(seed=((((seed+77)&65535))&65535));
+if((((seed)&65535)==((0)&65535)?1:0))(seed=((1)&65535));
+if(((pressed&1)<<16>>16))return ((level)&255);if(((pressed&2)<<16>>16))return ((0)&255);}}}
+function* main(){{(yield* consoleInit());
+(high=((loadHigh())&65535));
+while(1){(level=(((yield* titleScreen()))&255));
+(lives=((4)&255));
+(power=((0)&255));
+(score=((0)&65535));
+(spawnCount=((0)&255));
+let alive=((1)&255);while(((alive&&(level<10?1:0))?1:0)){(yield* levelIntro());
+(alive=(((yield* playLevel()))&255));
+if(alive)(level=((level+1)&255));
+}(yield* endScreen(((alive)&255)));
+if(alive)(level=((0)&255));
+}}}
+;return{main,get:()=>({buf,page,frame,held,pressed,seed,sndPeriod,sndTime,sndSlide,tune,level,lives,power,safe,reload,jumps,heroY,heroV,score,high,dist,goal,spawnWait,spawnCount,foeX,foeY,foeType,foeHp,shotX,shotY,shotV,bulX,bulY,bulDX,bulDY,bulKind,bossHp,bossHit,bossTime,bossX,bossY}),set:(k,v)=>{if(k=='page')page=v;if(k=='frame')frame=v;if(k=='held')held=v;if(k=='pressed')pressed=v;if(k=='seed')seed=v;if(k=='sndPeriod')sndPeriod=v;if(k=='sndTime')sndTime=v;if(k=='sndSlide')sndSlide=v;if(k=='tune')tune=v;if(k=='level')level=v;if(k=='lives')lives=v;if(k=='power')power=v;if(k=='safe')safe=v;if(k=='reload')reload=v;if(k=='jumps')jumps=v;if(k=='heroY')heroY=v;if(k=='heroV')heroV=v;if(k=='score')score=v;if(k=='high')high=v;if(k=='dist')dist=v;if(k=='goal')goal=v;if(k=='spawnWait')spawnWait=v;if(k=='spawnCount')spawnCount=v;if(k=='bossHp')bossHp=v;if(k=='bossHit')bossHit=v;if(k=='bossTime')bossTime=v;if(k=='bossX')bossX=v;if(k=='bossY')bossY=v;}}},
+Nebula_Patrol:function(R,H){const ROM$=[0,62,81,73,69,62,0,66,127,64,0,66,97,81,73,70,33,65,69,75,49,24,20,18,127,16,39,69,69,69,57,60,74,73,73,48,1,113,9,5,3,54,73,73,73,54,6,73,73,41,30,0,54,54,0,0,14,31,62,31,14,8,28,62,127,0,8,8,8,8,8,0,127,62,28,8,0,0,95,0,0,42,28,127,28,42,126,17,17,17,126,127,73,73,73,54,62,65,65,65,34,127,65,65,34,28,127,73,73,73,65,127,9,9,9,1,62,65,73,73,122,127,8,8,8,127,0,65,127,65,0,32,64,65,63,1,127,8,20,34,65,127,64,64,64,64,127,2,12,2,127,127,4,8,16,127,62,65,65,65,62,127,9,9,9,6,62,65,81,33,94,127,9,25,41,70,70,73,73,73,49,1,1,127,1,1,63,64,64,64,63,31,32,64,32,31,63,64,56,64,63,99,20,8,20,99,7,8,112,8,7,97,81,73,69,67,0,0,0,0,0,0,0,192,224,248,254,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,254,248,224,192,0,0,0,0,0,0,0,0,0,128,224,248,252,255,255,255,255,255,255,63,15,3,129,224,240,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,240,224,128,0,0,28,126,255,255,255,255,255,63,31,7,1,0,0,0,6,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,199,255,255,255,255,255,255,255,255,126,28,0,0,1,7,7,3,192,224,248,254,255,255,252,240,224,128,0,0,0,0,0,0,0,0,0,0,0,0,0,0,128,224,248,252,255,255,255,255,255,255,63,15,3,1,0,0,0,0,0,0,0,0,0,1,7,31,127,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,63,31,7,1,0,0,0,0,0,0,0,128,0,0,0,0,240,156,159,127,62,28,12,31,255,127,63,240,96,252,55,55,252,96,240,7,111,62,28,28,62,111,7,28,158,120,60,60,120,158,28,28,12,22,191,127,22,12,28,6,12,22,127,191,22,12,6,76,190,27,127,191,27,126,140,140,126,27,191,127,27,190,76,3,14,60,246,246,60,14,3,6,14,60,247,247,60,14,2,60,126,119,255,187,254,126,44,28,126,254,183,255,126,116,60,137,90,36,3,192,36,90,145,0,36,90,36,36,90,36,0,255,129,157,185,185,157,129,255,255,129,189,129,129,189,129,255,255,129,153,189,189,153,129,255,48,120,254,247,103,94,124,127,102,63,31,11,232,59,27,120,3,207,254,124,56,112,240,248,0,7,15,62,101,126,231,255,134,204,248,48,24,140,206,207,97,51,31,12,24,49,115,243,174,213,128,168,63,211,0,64,141,20,32,2,161,200,218,18,129,207,217,241,219,64,164,166,175,118,4,79,4,59,4,46,10,0,65,82,77,79,85,82,32,71,82,65,68,69,0,141,3,118,3,94,3,70,8,0,188,6,177,6,188,6,177,6,141,9,0,94,6,105,6,126,6,211,16,0,141,4,118,4,94,4,70,8,94,4,70,4,59,18,0,83,69,67,84,79,82,0,87,69,76,76,0,68,79,78,69,0,84,72,69,32,78,69,66,85,76,65,32,73,83,32,83,65,70,69,0,71,65,77,69,32,79,86,69,82,0,83,67,79,82,69,0,66,69,83,84,0,78,69,66,85,76,65,0,80,65,84,82,79,76,0,66,69,83,84,0,80,82,69,83,83,32,83,84,65,82,84,0];const rd=a=>{if(!(a>0&&a<ROM$.length))throw new Error('flash read '+a);return ROM$[a]};
+const ix=(i,n,s)=>{if(!(i>=0&&i<n))throw new Error('index '+s+'['+i+']');return i};const sh=n=>{if(!(n>=0&&n<16))throw new Error('shift '+n);return n};
+const buf=new Uint8Array(128);
+let page=0;
+let frame=0;
+let held=0;
+let pressed=0;
+let seed=0;
+let sndPeriod=0;
+let sndTime=0;
+let sndSlide=0;
+let tune=0;
+function i2cStart(){{(R.PORTB=((((R.PORTB|(1<<3))<<16>>16))&255));
+(R.PORTB=((((R.PORTB|(1<<4))<<16>>16))&255));
+0;
+(R.PORTB=((((R.PORTB&((~(1<<3))<<16>>16))<<16>>16))&255));
+0;
+(R.PORTB=((((R.PORTB&((~(1<<4))<<16>>16))<<16>>16))&255));
+}}
+function i2cStop(){{(R.PORTB=((((R.PORTB&((~(1<<3))<<16>>16))<<16>>16))&255));
+(R.PORTB=((((R.PORTB|(1<<4))<<16>>16))&255));
+0;
+(R.PORTB=((((R.PORTB|(1<<3))<<16>>16))&255));
+}}
+function i2cByte(b){return;{for(let i=((8)&255);i;(i=((i-1)&255))){if(((b&128)<<16>>16))(R.PORTB=((((R.PORTB|(1<<3))<<16>>16))&255));
+else (R.PORTB=((((R.PORTB&((~(1<<3))<<16>>16))<<16>>16))&255));
+(R.PORTB=((((R.PORTB|(1<<4))<<16>>16))&255));
+0;
+(R.PORTB=((((R.PORTB&((~(1<<4))<<16>>16))<<16>>16))&255));
+(b=((((b<<sh(1))<<16>>16))&255));
+}(R.PORTB=((((R.PORTB&((~(1<<3))<<16>>16))<<16>>16))&255));
+(R.PORTB=((((R.PORTB|(1<<4))<<16>>16))&255));
+0;
+(R.PORTB=((((R.PORTB&((~(1<<4))<<16>>16))<<16>>16))&255));
+}}
+function sendStrip(){H.strip(page,buf);buf.fill(0);return;{i2cStart();
+i2cByte(((120)&255));
+i2cByte(((0)&255));
+i2cByte(((((176+page)<<16>>16))&255));
+i2cByte(((0)&255));
+i2cByte(((16)&255));
+i2cStop();
+i2cStart();
+i2cByte(((120)&255));
+i2cByte(((64)&255));
+for(let i=((0)&255);(i<128?1:0);(i=((i+1)&255))){i2cByte(((buf[ix(i,128,'buf')])&255));
+(buf[ix(i,128,'buf')]=((0)&255));
+}i2cStop();
+}}
+function sfx(period,slide,time){{(tune=(0));
+(sndPeriod=((period)&255));
+(sndSlide=((slide)<<24>>24));
+(sndTime=((time)&255));
+}}
+function playTune(t){{(tune=(t));
+(sndTime=((0)&255));
+}}
+function soundStep(){{if((((sndTime==0?1:0)&&tune)?1:0)){let p=((rd(tune))&255);if(p){(sndPeriod=((p)&255));
+(sndSlide=((0)<<24>>24));
+(sndTime=((rd((tune+1)))&255));
+(tune=((tune+2)));
+}else {(tune=(0));
+}}if(sndTime){(R.OCR1A=((sndPeriod)&255));
+(R.OCR1C=((sndPeriod)&255));
+(R.TCCR1=((151)&255));
+(sndPeriod=((((sndPeriod+sndSlide)<<16>>16))&255));
+(sndTime=((sndTime-1)&255));
+}else {(R.TCCR1=((0)&255));
+}}}
+function* endFrame(){yield;{while(((((R.TIFR&(1<<4))<<16>>16))?0:1)){}(R.TIFR=(((1<<4))&255));
+(frame=((frame+1)&255));
+soundStep();
+let now=((0)&255);let pins=((R.PINB)&255);if(((pins&(1<<0))<<16>>16))(now=((((now|1)<<16>>16))&255));
+if(((pins&(1<<2))<<16>>16))(now=((((now|2)<<16>>16))&255));
+(pressed=((((now&((~held)<<16>>16))<<16>>16))&255));
+(held=((now)&255));
+}}
+function rnd(){{(seed=((((seed^((seed<<sh(7))&65535))&65535))&65535));
+(seed=((((seed^((seed>>sh(9))&65535))&65535))&65535));
+(seed=((((seed^((seed<<sh(8))&65535))&65535))&65535));
+return ((seed)&255);}}
+function put(x,bits){{if((((x>=0?1:0)&&(x<128?1:0))?1:0))(buf[ix(x,128,'buf')]=((((buf[ix(x,128,'buf')]|bits)<<16>>16))&255));
+}}
+function sprite(x,y,s,w,tall){{let top=((((((page*8)<<16>>16)-y)<<16>>16))<<16>>16);if((((top<=((-8)<<16>>16)?1:0)||(top>=16?1:0))?1:0))return;for(let i=((0)&255);(i<w?1:0);(i=((i+1)&255))){let v=((rd((s+i)))&65535);if(tall)(v=((((v|((((rd(((s+w)+i)))&65535)<<sh(8))&65535))&65535))&65535));
+if((top<0?1:0))(v=((((v<<sh(((-top)<<16>>16)))&65535))&65535));
+else (v=((((v>>sh(top))&65535))&65535));
+put(((((x+i)<<16>>16))<<16>>16),((v)&255));
+}}}
+function bar(x,y,w,bits){{let top=((((((page*8)<<16>>16)-y)<<16>>16))<<16>>16);if((((top<=((-8)<<16>>16)?1:0)||(top>=8?1:0))?1:0))return;let v=((bits)&255);if((top<0?1:0))(v=((((v<<sh(((-top)<<16>>16)))<<16>>16))&255));
+else (v=((((v>>sh(top))<<16>>16))&255));
+for(let i=((0)&255);(i<w?1:0);(i=((i+1)&255)))put(((((x+i)<<16>>16))<<16>>16),((v)&255));
+}}
+function bigPicture(x,y,s){{let top=((((((page*8)<<16>>16)-y)<<16>>16))<<16>>16);if((((top<=((-8)<<16>>16)?1:0)||(top>=32?1:0))?1:0))return;for(let i=((0)&255);(i<16?1:0);(i=((i+1)&255))){let c=((i)&255);if((c>7?1:0))(c=((((15-c)<<16>>16))&255));
+let v=((((rd((s+c))|((((rd(((s+8)+c)))&65535)<<sh(8))&65535))&65535))&65535);let bits=((0)&255);for(let b=((0)&255);(b<8?1:0);(b=((b+1)&255))){let r=((((top+b)<<16>>16))<<24>>24);if((((r>=0?1:0)&&(r<32?1:0))?1:0)){if((((((v>>sh((((r>>sh(1))<<16>>16))))&65535))&1)&65535))(bits=((((bits|((1<<sh(b))<<16>>16))<<16>>16))&255));
+}}put(((((x+((i*2)<<16>>16))<<16>>16))<<16>>16),((bits)&255));
+put(((((((x+((i*2)<<16>>16))<<16>>16)+1)<<16>>16))<<16>>16),((bits)&255));
+}}}
+function letter(x,c){{if((c<48?1:0))return;let g=((1+(((((c-48)<<16>>16))*5)<<16>>16)));for(let i=((0)&255);(i<5?1:0);(i=((i+1)&255)))put(((((x+i)<<16>>16))<<16>>16),((rd((g+i)))&255));
+}}
+function text(row,x,s){{if((row!=page?1:0))return;let c=((rd(s))&255);while(c){letter(((x)&255),((c)&255));
+(x=((((x+6)<<16>>16))&255));
+(s=(s+1));
+(c=((rd(s))&255));
+}}}
+function bigText(row,x,s){{let half=((((page-row)<<16>>16))&255);if((half>1?1:0))return;let c=((rd(s))&255);while(c){if((c>=48?1:0)){let g=((1+(((((c-48)<<16>>16))*5)<<16>>16)));for(let i=((0)&255);(i<5?1:0);(i=((i+1)&255))){let v=((rd((g+i)))&255);if(half)(v=((((v>>sh(4))<<16>>16))&255));
+let d=((0)&255);if(((v&1)<<16>>16))(d=((((d|3)<<16>>16))&255));
+if(((v&2)<<16>>16))(d=((((d|12)<<16>>16))&255));
+if(((v&4)<<16>>16))(d=((((d|48)<<16>>16))&255));
+if(((v&8)<<16>>16))(d=((((d|192)<<16>>16))&255));
+put(((((x+((i*2)<<16>>16))<<16>>16))<<16>>16),((d)&255));
+put(((((((x+((i*2)<<16>>16))<<16>>16)+1)<<16>>16))<<16>>16),((d)&255));
+}}(x=((((x+12)<<16>>16))&255));
+(s=(s+1));
+(c=((rd(s))&255));
+}}}
+function number(row,x,v,digits){{if((row!=page?1:0))return;while(digits){(digits=((digits-1)&255));
+letter(((((x+((digits*6)<<16>>16))<<16>>16))&255),((((48+((((v)&65535)%((10)&65535))&65535))&65535))&255));
+(v=((((Math.trunc(((v)&65535)/((10)&65535)))&65535))&65535));
+}}}
+function loadHigh(){{let v=((H.eer((48)))&65535);if((((v)&65535)==((65535)&65535)?1:0))(v=((0)&65535));
+return ((v)&65535);}}
+function saveHigh(v){{H.eew((48),v);
+}}
+function* bootLogo(){{playTune((663));
+for(let t=((0)&255);(t<90?1:0);(t=((t+1)&255))){for((page=((0)&255));(page<8?1:0);(page=((page+1)&255))){if((page<5?1:0)){for(let i=((0)&255);(i<46?1:0);(i=((i+1)&255))){if((i<((t*3)<<16>>16)?1:0))put(((((41+i)<<16>>16))<<16>>16),((rd(((216+((page*46)<<16>>16))+i)))&255));
+}}if((t>16?1:0))text(((6)&255),((28)&255),(672));
+sendStrip();
+}(yield* endFrame());
+if((((t>20?1:0)&&pressed)?1:0))return;}}}
+function* consoleInit(){{(R.CLKPR=(((1<<7))&255));
+(R.CLKPR=((0)&255));
+(R.DDRB=(((((((1<<1)|(1<<3))<<16>>16)|(1<<4))<<16>>16))&255));
+(R.PORTB=(((((1<<3)|(1<<4))<<16>>16))&255));
+(R.TCCR0A=(((1<<1))&255));
+(R.TCCR0B=((5)&255));
+(R.OCR0A=((255)&255));
+(R.TIMSK=((0)&255));
+for(let i=((0)&255);(i<6?1:0);(i=((i+1)&255)))(yield* endFrame());
+i2cStart();
+i2cByte(((120)&255));
+i2cByte(((0)&255));
+for(let i=((0)&255);(((i)&65535)<((25)&65535)?1:0);(i=((i+1)&255)))i2cByte(((rd((638+i)))&255));
+i2cStop();
+(seed=((44257)&65535));
+(yield* bootLogo());
+}}
+let level=0;
+let lives=0;
+let pulses=0;
+let flash=0;
+let twin=0;
+let safe=0;
+let reload=0;
+let run=0;
+let shipX=0;
+let ticks=0;
+let score=0;
+let high=0;
+let toSpawn=0;
+let spawnWait=0;
+let kills=0;
+const foeX=new Int16Array(7);
+const foeY=new Int16Array(7);
+const foeType=new Uint8Array(7);
+const foeHp=new Uint8Array(7);
+const foeT=new Uint8Array(7);
+const foeHome=new Uint8Array(7);
+const shotX=new Uint8Array(8);
+const shotY=new Uint8Array(8);
+const bulX=new Int16Array(6);
+const bulY=new Uint8Array(6);
+const bulDX=new Int8Array(6);
+let giftX=0;
+let giftY=0;
+let giftKind=0;
+let bossHp=0;
+let bossHit=0;
+let bossX=0;
+let bossY=0;
+function swing(t){{(t=((((t&63)<<16>>16))&255));
+if((t>31?1:0))(t=((((63-t)<<16>>16))&255));
+return ((t)&255);}}
+function enemyFire(x,y,dx){{for(let i=((0)&255);(i<6?1:0);(i=((i+1)&255))){if((bulY[ix(i,6,'bulY')]==0?1:0)){(bulX[ix(i,6,'bulX')]=((x)<<16>>16));
+(bulY[ix(i,6,'bulY')]=((y)&255));
+(bulDX[ix(i,6,'bulDX')]=((dx)<<24>>24));
+return;}}}}
+function shoot(x){{for(let i=((0)&255);(i<8?1:0);(i=((i+1)&255))){if((shotY[ix(i,8,'shotY')]==0?1:0)){(shotX[ix(i,8,'shotX')]=((x)&255));
+(shotY[ix(i,8,'shotY')]=((((55-3)<<16>>16))&255));
+return;}}}}
+function clearField(){{for(let i=((0)&255);(i<7?1:0);(i=((i+1)&255)))(foeType[ix(i,7,'foeType')]=((0)&255));
+for(let i=((0)&255);(i<8?1:0);(i=((i+1)&255)))(shotY[ix(i,8,'shotY')]=((0)&255));
+for(let i=((0)&255);(i<6?1:0);(i=((i+1)&255)))(bulY[ix(i,6,'bulY')]=((0)&255));
+(giftY=((0)&255));
+}}
+function killFoe(i){{(foeType[ix(i,7,'foeType')]=((6)&255));
+(foeT[ix(i,7,'foeT')]=((8)&255));
+(score=((((score+10)&65535))&65535));
+(kills=((kills+1)&255));
+sfx(((110)&255),((14)<<24>>24),((6)&255));
+if((((((((kills)<<16>>16)%((12)<<16>>16))<<16>>16)==0?1:0)&&(giftY==0?1:0))?1:0)){(giftX=((0)&255));
+if((foeX[ix(i,7,'foeX')]>0?1:0))(giftX=((foeX[ix(i,7,'foeX')])&255));
+if((foeX[ix(i,7,'foeX')]>120?1:0))(giftX=((120)&255));
+(giftY=((10)&255));
+(giftKind=(((((((((Math.trunc(((kills)<<16>>16)/((12)<<16>>16)))<<16>>16)))<<16>>16)%((3)<<16>>16))<<16>>16))&255));
+}}}
+function hurt(){{if(safe)return;if(pulses){(pulses=((pulses-1)&255));
+(safe=((45)&255));
+(flash=((12)&255));
+for(let i=((0)&255);(i<6?1:0);(i=((i+1)&255)))(bulY[ix(i,6,'bulY')]=((0)&255));
+for(let i=((0)&255);(i<7?1:0);(i=((i+1)&255))){if(((foeType[ix(i,7,'foeType')]&&(foeType[ix(i,7,'foeType')]!=6?1:0))?1:0))killFoe(((i)&255));
+}sfx(((20)&255),((14)<<24>>24),((12)&255));
+return;}if(lives)(lives=((lives-1)&255));
+(safe=((60)&255));
+(twin=((0)&255));
+sfx(((60)&255),((12)<<24>>24),((10)&255));
+}}
+function moveShip(){{(ticks=((ticks+1)&255));
+if(safe)(safe=((safe-1)&255));
+if(reload)(reload=((reload-1)&255));
+if(flash)(flash=((flash-1)&255));
+if((held==(((1|2)<<16>>16))?1:0)){(run=((0)&255));
+if((reload==0?1:0)){(reload=((6)&255));
+if(twin){shoot(((shipX)&255));
+shoot(((((shipX+7)<<16>>16))&255));
+}else {shoot(((((shipX+4)<<16>>16))&255));
+}if((tune==0?1:0))sfx(((35)&255),((7)<<24>>24),((3)&255));
+}}else if(held){let step=((2)&255);if((run<3?1:0)){(run=((run+1)&255));
+(step=((1)&255));
+}if((held==1?1:0)){if((shipX>1?1:0))(shipX=((((shipX-step)<<16>>16))&255));
+}else if((shipX<118?1:0)){(shipX=((((shipX+step)<<16>>16))&255));
+}}else {(run=((0)&255));
+}for(let i=((0)&255);(i<8?1:0);(i=((i+1)&255))){if(shotY[ix(i,8,'shotY')]){if((shotY[ix(i,8,'shotY')]>12?1:0))(shotY[ix(i,8,'shotY')]=((((shotY[ix(i,8,'shotY')]-4)<<16>>16))&255));
+else (shotY[ix(i,8,'shotY')]=((0)&255));
+}}for(let i=((0)&255);(i<6?1:0);(i=((i+1)&255))){if((bulY[ix(i,6,'bulY')]==0?1:0))continue;(bulY[ix(i,6,'bulY')]=((((bulY[ix(i,6,'bulY')]+((1+(((ticks&1)<<16>>16)))<<16>>16))<<16>>16))&255));
+if(((((ticks&1)<<16>>16))==0?1:0))(bulX[ix(i,6,'bulX')]=((((bulX[ix(i,6,'bulX')]+bulDX[ix(i,6,'bulDX')])<<16>>16))<<16>>16));
+if((((((bulY[ix(i,6,'bulY')]>63?1:0)||(bulX[ix(i,6,'bulX')]<0?1:0))?1:0)||(bulX[ix(i,6,'bulX')]>127?1:0))?1:0)){(bulY[ix(i,6,'bulY')]=((0)&255));
+continue;}if((((((bulY[ix(i,6,'bulY')]>=55?1:0)&&(bulX[ix(i,6,'bulX')]>=shipX?1:0))?1:0)&&(bulX[ix(i,6,'bulX')]<((shipX+8)<<16>>16)?1:0))?1:0)){(bulY[ix(i,6,'bulY')]=((0)&255));
+hurt();
+}}if(giftY){(giftY=((giftY+1)&255));
+if((giftY>63?1:0)){(giftY=((0)&255));
+}else if((((((giftY>((55-7)<<16>>16)?1:0)&&(((giftX+7)<<16>>16)>shipX?1:0))?1:0)&&(giftX<((shipX+8)<<16>>16)?1:0))?1:0)){(giftY=((0)&255));
+sfx(((100)&255),((((-8)<<16>>16))<<24>>24),((10)&255));
+if((giftKind==1?1:0))(twin=((1)&255));
+else if((giftKind==2?1:0)){if((pulses<3?1:0))(pulses=((pulses+1)&255));
+}else if((lives<5?1:0))(lives=((lives+1)&255));
+}}}}
+function enter(i){{(foeT[ix(i,7,'foeT')]=((0)&255));
+(foeHome[ix(i,7,'foeHome')]=((((8+((((rnd())<<16>>16)%((80)<<16>>16))<<16>>16))<<16>>16))&255));
+(foeX[ix(i,7,'foeX')]=((foeHome[ix(i,7,'foeHome')])<<16>>16));
+(foeY[ix(i,7,'foeY')]=((0)<<16>>16));
+}}
+function spawn(){{if(spawnWait){(spawnWait=((spawnWait-1)&255));
+return;}if((toSpawn==0?1:0))return;for(let i=((0)&255);(i<7?1:0);(i=((i+1)&255))){if((foeType[ix(i,7,'foeType')]==0?1:0)){let kinds=((((level+1)<<16>>16))&255);if((kinds>5?1:0))(kinds=((5)&255));
+let t=((((1+((((rnd())<<16>>16)%((kinds)<<16>>16))<<16>>16))<<16>>16))&255);(foeType[ix(i,7,'foeType')]=((t)&255));
+(foeHp[ix(i,7,'foeHp')]=((1)&255));
+if((level>5?1:0))(foeHp[ix(i,7,'foeHp')]=((2)&255));
+if((t==5?1:0))(foeHp[ix(i,7,'foeHp')]=((3)&255));
+enter(((i)&255));
+(toSpawn=((toSpawn-1)&255));
+(spawnWait=((((34-((level*2)<<16>>16))<<16>>16))&255));
+return;}}}}
+function moveFoes(){{let left=((0)&255);for(let i=((0)&255);(i<7?1:0);(i=((i+1)&255))){let t=((foeType[ix(i,7,'foeType')])&255);if((t==0?1:0))continue;(left=((left+1)&255));
+if((t==6?1:0)){(foeT[ix(i,7,'foeT')]=((foeT[ix(i,7,'foeT')]-1)&255));
+if((foeT[ix(i,7,'foeT')]==0?1:0))(foeType[ix(i,7,'foeType')]=((0)&255));
+continue;}(foeT[ix(i,7,'foeT')]=((foeT[ix(i,7,'foeT')]+1)&255));
+let p=((foeT[ix(i,7,'foeT')])&255);if((t==1?1:0)){(foeX[ix(i,7,'foeX')]=((((foeHome[ix(i,7,'foeHome')]+swing(((p)&255)))<<16>>16))<<16>>16));
+(foeY[ix(i,7,'foeY')]=((((p>>sh(1))<<16>>16))<<16>>16));
+}else if((t==2?1:0)){let u=((p)<<16>>16);(foeY[ix(i,7,'foeY')]=((((9+((Math.trunc(((((u*(((136-u)<<16>>16)))<<16>>16))<<16>>16)/((143)<<16>>16)))<<16>>16))<<16>>16))<<16>>16));
+(u=((((u-8)<<16>>16))<<16>>16));
+if(((i&1)<<16>>16))(u=((((120-u)<<16>>16))<<16>>16));
+(foeX[ix(i,7,'foeX')]=((u)<<16>>16));
+if((p>136?1:0)){enter(((i)&255));
+continue;}}else if((t==3?1:0)){if((p>250?1:0)){(foeT[ix(i,7,'foeT')]=((250)&255));
+(foeY[ix(i,7,'foeY')]=((foeY[ix(i,7,'foeY')]+1)<<16>>16));
+}else {(foeX[ix(i,7,'foeX')]=((((foeHome[ix(i,7,'foeHome')]+swing(((p)&255)))<<16>>16))<<16>>16));
+(foeY[ix(i,7,'foeY')]=((p)<<16>>16));
+if((p>9?1:0)){let w=((swing(((((p-10)<<16>>16))&255)))&255);(foeY[ix(i,7,'foeY')]=((((((10+w)<<16>>16)-(((w>>sh(2))<<16>>16)))<<16>>16))<<16>>16));
+(foeY[ix(i,7,'foeY')]=((((foeY[ix(i,7,'foeY')]+((p>>sh(3))<<16>>16))<<16>>16))<<16>>16));
+}}if(((((p&63)<<16>>16))==40?1:0))enemyFire(((((foeX[ix(i,7,'foeX')]+4)<<16>>16))<<16>>16),((((foeY[ix(i,7,'foeY')]+8)<<16>>16))<<16>>16),((0)<<24>>24));
+}else if((t==4?1:0)){if((p<45?1:0)){(foeY[ix(i,7,'foeY')]=((p)<<16>>16));
+if((p>9?1:0))(foeY[ix(i,7,'foeY')]=((((10+((((((p>>sh(2))<<16>>16))&1)<<16>>16)))<<16>>16))<<16>>16));
+}else {(foeY[ix(i,7,'foeY')]=((((foeY[ix(i,7,'foeY')]+2)<<16>>16))<<16>>16));
+if((foeX[ix(i,7,'foeX')]<shipX?1:0))(foeX[ix(i,7,'foeX')]=((foeX[ix(i,7,'foeX')]+1)<<16>>16));
+if((foeX[ix(i,7,'foeX')]>shipX?1:0))(foeX[ix(i,7,'foeX')]=((foeX[ix(i,7,'foeX')]-1)<<16>>16));
+}}else {(foeY[ix(i,7,'foeY')]=((((foeY[ix(i,7,'foeY')]+1)<<16>>16))<<16>>16));
+if((level>6?1:0))(foeY[ix(i,7,'foeY')]=((((foeY[ix(i,7,'foeY')]+((p&1)<<16>>16))<<16>>16))<<16>>16));
+}if((foeY[ix(i,7,'foeY')]>64?1:0)){enter(((i)&255));
+continue;}if((((((((t<5?1:0)&&(level>1?1:0))?1:0)&&((((p&63)<<16>>16))==25?1:0))?1:0)&&((((rnd()&3)<<16>>16))==0?1:0))?1:0)){enemyFire(((((foeX[ix(i,7,'foeX')]+4)<<16>>16))<<16>>16),((((foeY[ix(i,7,'foeY')]+8)<<16>>16))<<16>>16),((0)<<24>>24));
+}if((((((((foeY[ix(i,7,'foeY')]+7)<<16>>16)>55?1:0)&&(((foeX[ix(i,7,'foeX')]+7)<<16>>16)>shipX?1:0))?1:0)&&(foeX[ix(i,7,'foeX')]<((shipX+7)<<16>>16)?1:0))?1:0)){hurt();
+if((foeType[ix(i,7,'foeType')]!=6?1:0))killFoe(((i)&255));
+continue;}for(let k=((0)&255);(k<8?1:0);(k=((k+1)&255))){if(((((((((shotY[ix(k,8,'shotY')]&&(shotX[ix(k,8,'shotX')]>=foeX[ix(i,7,'foeX')]?1:0))?1:0)&&(shotX[ix(k,8,'shotX')]<((foeX[ix(i,7,'foeX')]+8)<<16>>16)?1:0))?1:0)&&(shotY[ix(k,8,'shotY')]>=foeY[ix(i,7,'foeY')]?1:0))?1:0)&&(shotY[ix(k,8,'shotY')]<((foeY[ix(i,7,'foeY')]+9)<<16>>16)?1:0))?1:0)){(shotY[ix(k,8,'shotY')]=((0)&255));
+(foeHp[ix(i,7,'foeHp')]=((foeHp[ix(i,7,'foeHp')]-1)&255));
+if((foeHp[ix(i,7,'foeHp')]==0?1:0)){killFoe(((i)&255));
+break;}}}}return ((left)&255);}}
+function moveBoss(which){{if(bossHit)(bossHit=((bossHit-1)&255));
+if((bossY<8?1:0)){(bossY=((bossY+1)<<16>>16));
+return;}let t=((ticks)&255);if((which<2?1:0)){let to=((((32+((swing(((t)&255))*2)<<16>>16))<<16>>16))<<16>>16);if(which){(to=((((swing(((((t>>sh(1))<<16>>16))&255))*3)<<16>>16))<<16>>16));
+(bossY=((((8+(((swing(((t)&255))>>sh(2))<<16>>16)))<<16>>16))<<16>>16));
+}for(let n=((0)&255);(n<2?1:0);(n=((n+1)&255))){if((bossX<to?1:0))(bossX=((bossX+1)<<16>>16));
+if((bossX>to?1:0))(bossX=((bossX-1)<<16>>16));
+}}else {let want=((((shipX-12)<<16>>16))<<16>>16);if((want<0?1:0))(want=((0)<<16>>16));
+if((want>95?1:0))(want=((95)<<16>>16));
+if(((t&1)<<16>>16)){if((bossX<want?1:0))(bossX=((bossX+1)<<16>>16));
+if((bossX>want?1:0))(bossX=((bossX-1)<<16>>16));
+}}let gap=((31)&255);if((which!=1?1:0))(gap=((63)&255));
+if(((((t&gap)<<16>>16))==0?1:0)){sfx(((140)&255),((((-10)<<16>>16))<<24>>24),((4)&255));
+enemyFire(((((bossX+16)<<16>>16))<<16>>16),((((bossY+32)<<16>>16))<<16>>16),((0)<<24>>24));
+if(which){enemyFire(((((bossX+6)<<16>>16))<<16>>16),((((bossY+30)<<16>>16))<<16>>16),((((-1)<<16>>16))<<24>>24));
+enemyFire(((((bossX+26)<<16>>16))<<16>>16),((((bossY+30)<<16>>16))<<16>>16),((1)<<24>>24));
+}}for(let k=((0)&255);(k<8?1:0);(k=((k+1)&255))){if(((((((shotY[ix(k,8,'shotY')]&&(shotY[ix(k,8,'shotY')]<((bossY+28)<<16>>16)?1:0))?1:0)&&(shotX[ix(k,8,'shotX')]>=bossX?1:0))?1:0)&&(shotX[ix(k,8,'shotX')]<((bossX+32)<<16>>16)?1:0))?1:0)){(shotY[ix(k,8,'shotY')]=((0)&255));
+(bossHit=((3)&255));
+if(bossHp)(bossHp=((bossHp-1)&255));
+}}}}
+function* drawGame(boss){{for((page=((0)&255));(page<8?1:0);(page=((page+1)&255))){if((page==0?1:0)){for(let i=((0)&255);(i<lives?1:0);(i=((i+1)&255)))letter(((((i*6)<<16>>16))&255),((59)&255));
+for(let i=((0)&255);(i<pulses?1:0);(i=((i+1)&255)))letter(((((34+((i*6)<<16>>16))<<16>>16))&255),((64)&255));
+if(boss){bar(((56)<<16>>16),((2)<<16>>16),((((bossHp>>sh(1))<<16>>16))&255),((15)&255));
+}else {letter(((62)&255),((83)&255));
+number(((0)&255),((68)&255),((((level+1)<<16>>16))&65535),((2)&255));
+}number(((0)&255),((98)&255),((score)&65535),((5)&255));
+}else {for(let i=((0)&255);(i<12?1:0);(i=((i+1)&255))){let sy=((((((i*23)<<16>>16)+(((ticks>>sh(1))<<16>>16)))<<16>>16))&255);if(((i&1)<<16>>16))(sy=((((((i*23)<<16>>16)+ticks)<<16>>16))&255));
+(sy=((((sy&63)<<16>>16))&255));
+if(((((sy>>sh(3))<<16>>16))==page?1:0))put((((((((i*53)<<16>>16))&127)<<16>>16))<<16>>16),((((1<<sh((((sy&7)<<16>>16))))<<16>>16))&255));
+}}if(((lives&&((((safe&2)<<16>>16))?0:1))?1:0)){sprite(((shipX)<<16>>16),((55)<<16>>16),(462),((8)&255),((0)&255));
+if(((ticks&2)<<16>>16))bar(((((shipX+3)<<16>>16))<<16>>16),((((55+8)<<16>>16))<<16>>16),((2)&255),((1)&255));
+}for(let i=((0)&255);(i<7?1:0);(i=((i+1)&255))){let t=((foeType[ix(i,7,'foeType')])&255);if(((t&&page)?1:0)){let s=((470+(((((t-1)<<16>>16))*16)<<16>>16)));if(((ticks&8)<<16>>16))(s=((s+8)));
+sprite(((foeX[ix(i,7,'foeX')])<<16>>16),((foeY[ix(i,7,'foeY')])<<16>>16),(s),((8)&255),((0)&255));
+}}for(let i=((0)&255);(i<8?1:0);(i=((i+1)&255))){if(shotY[ix(i,8,'shotY')])bar(((shotX[ix(i,8,'shotX')])<<16>>16),((shotY[ix(i,8,'shotY')])<<16>>16),((1)&255),((15)&255));
+}for(let i=((0)&255);(i<6?1:0);(i=((i+1)&255))){if(bulY[ix(i,6,'bulY')])bar(((((bulX[ix(i,6,'bulX')]-1)<<16>>16))<<16>>16),((bulY[ix(i,6,'bulY')])<<16>>16),((2)&255),((3)&255));
+}if(((giftY&&(((ticks&4)<<16>>16)))?1:0))sprite(((giftX)<<16>>16),((giftY)<<16>>16),((566+((giftKind*8)<<16>>16))),((8)&255),((0)&255));
+if(((boss&&((((bossHit&1)<<16>>16))?0:1))?1:0))bigPicture(((bossX)<<16>>16),((bossY)<<16>>16),((590+(((((boss-1)<<16>>16))*16)<<16>>16))));
+if(((((flash&&page)?1:0)&&(page==(((((flash>>sh(1))<<16>>16))+1)<<16>>16)?1:0))?1:0)){for(let x=((0)&255);(x<128?1:0);(x=((x+1)&255)))(buf[ix(x,128,'buf')]=((((buf[ix(x,128,'buf')]|60)<<16>>16))&255));
+}sendStrip();
+}(yield* endFrame());
+}}
+function* sectorIntro(){{playTune((685));
+for(let t=((0)&255);(t<50?1:0);(t=((t+1)&255))){for((page=((0)&255));(page<8?1:0);(page=((page+1)&255))){bigText(((2)&255),((28)&255),(729));
+number(((5)&255),((58)&255),((((level+1)<<16>>16))&65535),((2)&255));
+sendStrip();
+}(yield* endFrame());
+}}}
+function* playSector(){{clearField();
+(bossHp=((0)&255));
+(flash=((0)&255));
+(safe=((30)&255));
+(run=((0)&255));
+(spawnWait=((10)&255));
+(toSpawn=((((10+((level*2)<<16>>16))<<16>>16))&255));
+let left=((1)&255);while(((toSpawn||left)?1:0)){moveShip();
+spawn();
+(left=((moveFoes())&255));
+(yield* drawGame(((0)&255)));
+if((lives==0?1:0))return ((0)&255);}let boss=((0)&255);if((level==2?1:0))(boss=((1)&255));
+if((level==5?1:0))(boss=((2)&255));
+if((level==9?1:0))(boss=((3)&255));
+if(boss){playTune((694));
+(bossHp=((((20+((boss*10)<<16>>16))<<16>>16))&255));
+(bossX=((48)<<16>>16));
+(bossY=((((-32)<<16>>16))<<16>>16));
+(ticks=((16)&255));
+while(bossHp){moveShip();
+moveFoes();
+moveBoss(((((boss-1)<<16>>16))&255));
+(yield* drawGame(((boss)&255)));
+if((lives==0?1:0))return ((0)&255);}clearField();
+(score=((((score+((200*boss)<<16>>16))&65535))&65535));
+for(let t=((0)&255);(t<45?1:0);(t=((t+1)&255))){(bossHit=((t)&255));
+(foeType[ix(((t&3)<<16>>16),7,'foeType')]=((6)&255));
+(foeX[ix(((t&3)<<16>>16),7,'foeX')]=((((((bossX+(((rnd()&31)<<16>>16)))<<16>>16)-4)<<16>>16))<<16>>16));
+(foeY[ix(((t&3)<<16>>16),7,'foeY')]=((((((bossY+(((rnd()&31)<<16>>16)))<<16>>16)-4)<<16>>16))<<16>>16));
+if(((((t&7)<<16>>16))==0?1:0))sfx(((((80+t)<<16>>16))&255),((14)<<24>>24),((7)&255));
+(ticks=((ticks+1)&255));
+(yield* drawGame(((boss)&255)));
+}clearField();
+}(score=((((score+50)&65535))&65535));
+return ((1)&255);}}
+function* endScreen(won){{if((((score)&65535)>((high)&65535)?1:0)){(high=((score)&65535));
+saveHigh(((high)&65535));
+}if(won)playTune((714));
+else playTune((705));
+let t=((0)&255);while((((t<40?1:0)||(pressed?0:1))?1:0)){if((t<255?1:0))(t=((t+1)&255));
+for((page=((0)&255));(page<8?1:0);(page=((page+1)&255))){if(won){bigText(((0)&255),((22)&255),(736));
+bigText(((0)&255),((76)&255),(741));
+text(((3)&255),((19)&255),(746));
+}else {bigText(((0)&255),((10)&255),(765));
+}text(((5)&255),((25)&255),(775));
+number(((5)&255),((73)&255),((score)&65535),((5)&255));
+text(((6)&255),((25)&255),(781));
+number(((6)&255),((73)&255),((high)&65535),((5)&255));
+sendStrip();
+}(yield* endFrame());
+}}}
+function* titleScreen(){{while(1){for((page=((0)&255));(page<8?1:0);(page=((page+1)&255))){bigPicture(((5)<<16>>16),((0)<<16>>16),(446));
+bigText(((0)&255),((46)&255),(786));
+bigText(((2)&255),((46)&255),(793));
+text(((5)&255),((34)&255),(800));
+number(((5)&255),((64)&255),((high)&65535),((5)&255));
+if(((frame&16)<<16>>16))text(((7)&255),((31)&255),(805));
+sendStrip();
+}(yield* endFrame());
+(seed=((((seed+77)&65535))&65535));
+if((((seed)&65535)==((0)&65535)?1:0))(seed=((1)&65535));
+if(pressed)return;}}}
+function* main(){{(yield* consoleInit());
+(high=((loadHigh())&65535));
+while(1){(yield* titleScreen());
+(level=((0)&255));
+(lives=((4)&255));
+(pulses=((2)&255));
+(twin=((0)&255));
+(score=((0)&65535));
+(kills=((0)&255));
+(shipX=((60)&255));
+let alive=((1)&255);while(((alive&&(level<10?1:0))?1:0)){(yield* sectorIntro());
+(alive=(((yield* playSector()))&255));
+if(alive)(level=((level+1)&255));
+}(yield* endScreen(((alive)&255)));
+}}}
+;return{main,get:()=>({buf,page,frame,held,pressed,seed,sndPeriod,sndTime,sndSlide,tune,level,lives,pulses,flash,twin,safe,reload,run,shipX,ticks,score,high,toSpawn,spawnWait,kills,foeX,foeY,foeType,foeHp,foeT,foeHome,shotX,shotY,bulX,bulY,bulDX,giftX,giftY,giftKind,bossHp,bossHit,bossX,bossY}),set:(k,v)=>{if(k=='page')page=v;if(k=='frame')frame=v;if(k=='held')held=v;if(k=='pressed')pressed=v;if(k=='seed')seed=v;if(k=='sndPeriod')sndPeriod=v;if(k=='sndTime')sndTime=v;if(k=='sndSlide')sndSlide=v;if(k=='tune')tune=v;if(k=='level')level=v;if(k=='lives')lives=v;if(k=='pulses')pulses=v;if(k=='flash')flash=v;if(k=='twin')twin=v;if(k=='safe')safe=v;if(k=='reload')reload=v;if(k=='run')run=v;if(k=='shipX')shipX=v;if(k=='ticks')ticks=v;if(k=='score')score=v;if(k=='high')high=v;if(k=='toSpawn')toSpawn=v;if(k=='spawnWait')spawnWait=v;if(k=='kills')kills=v;if(k=='giftX')giftX=v;if(k=='giftY')giftY=v;if(k=='giftKind')giftKind=v;if(k=='bossHp')bossHp=v;if(k=='bossHit')bossHit=v;if(k=='bossX')bossX=v;if(k=='bossY')bossY=v;}}},
+Tinker_Trek:function(R,H){const ROM$=[0,62,81,73,69,62,0,66,127,64,0,66,97,81,73,70,33,65,69,75,49,24,20,18,127,16,39,69,69,69,57,60,74,73,73,48,1,113,9,5,3,54,73,73,73,54,6,73,73,41,30,0,54,54,0,0,14,31,62,31,14,8,28,62,127,0,8,8,8,8,8,0,127,62,28,8,0,0,95,0,0,42,28,127,28,42,126,17,17,17,126,127,73,73,73,54,62,65,65,65,34,127,65,65,34,28,127,73,73,73,65,127,9,9,9,1,62,65,73,73,122,127,8,8,8,127,0,65,127,65,0,32,64,65,63,1,127,8,20,34,65,127,64,64,64,64,127,2,12,2,127,127,4,8,16,127,62,65,65,65,62,127,9,9,9,6,62,65,81,33,94,127,9,25,41,70,70,73,73,73,49,1,1,127,1,1,63,64,64,64,63,31,32,64,32,31,63,64,56,64,63,99,20,8,20,99,7,8,112,8,7,97,81,73,69,67,0,0,0,0,0,0,0,192,224,248,254,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,254,248,224,192,0,0,0,0,0,0,0,0,0,128,224,248,252,255,255,255,255,255,255,63,15,3,129,224,240,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,240,224,128,0,0,28,126,255,255,255,255,255,63,31,7,1,0,0,0,6,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,199,255,255,255,255,255,255,255,255,126,28,0,0,1,7,7,3,192,224,248,254,255,255,252,240,224,128,0,0,0,0,0,0,0,0,0,0,0,0,0,0,128,224,248,252,255,255,255,255,255,255,63,15,3,1,0,0,0,0,0,0,0,0,0,1,7,31,127,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,63,31,7,1,0,0,0,0,0,0,0,0,240,248,56,184,56,250,255,0,7,15,14,26,122,187,219,0,28,116,182,255,118,28,0,0,28,116,246,191,118,28,0,0,28,118,255,182,116,28,0,0,28,118,191,246,116,28,0,0,126,67,91,67,126,0,0,0,126,91,91,91,126,0,0,176,122,108,248,248,108,122,176,48,248,110,248,248,110,248,48,144,212,248,254,248,212,176,16,144,212,248,254,248,212,176,16,153,126,66,219,219,66,126,153,36,126,66,219,219,66,126,36,14,31,63,126,63,31,14,0,4,30,62,124,62,30,4,0,132,172,212,212,212,212,172,132,132,172,212,212,212,212,172,132,0,0,27,15,15,27,0,0,8,20,14,1,1,14,20,8,20,2,8,0,0,8,2,20,7,5,253,5,133,197,229,181,149,133,5,5,5,253,5,7,192,224,255,192,192,196,198,195,193,192,192,192,192,255,160,192,8,24,56,127,127,56,24,8,255,1,85,1,85,1,85,1,255,0,68,0,17,0,68,0,3,15,59,15,3,31,55,15,0,16,0,2,0,64,8,0,255,129,165,153,153,165,129,255,255,129,165,153,153,165,129,255,31,17,17,31,241,17,17,241,31,17,17,31,241,17,17,241,128,128,128,128,128,128,128,128,128,128,128,0,0,128,128,128,128,128,0,0,0,128,128,128,128,128,128,192,192,224,224,128,128,128,128,128,128,128,128,128,128,128,144,144,144,144,128,128,128,128,128,128,128,128,128,128,128,128,192,192,224,224,240,240,128,128,0,32,32,0,128,128,128,0,32,32,0,64,64,128,128,128,128,128,128,128,128,128,128,128,128,128,132,132,132,128,128,128,128,128,128,248,128,128,128,144,144,144,144,144,144,144,128,128,128,224,224,128,128,128,128,128,128,128,128,128,128,128,128,64,64,0,16,16,0,128,128,128,128,0,0,128,128,128,128,128,128,128,128,128,128,128,128,128,192,0,0,224,0,128,128,132,132,132,144,144,144,128,128,128,128,128,128,128,128,128,13,48,0,0,0,0,11,32,0,0,0,0,11,24,0,0,0,0,13,32,0,0,0,0,19,48,0,0,0,0,11,24,19,48,0,0,26,48,12,32,29,48,14,24,0,0,0,0,11,32,0,0,0,0,12,24,0,0,0,0,35,16,14,48,0,0,50,48,13,8,0,0,50,48,0,0,0,0,19,48,12,24,0,0,9,48,30,48,0,0,33,16,11,48,37,16,13,24,0,0,0,0,35,8,14,48,0,0,18,48,12,32,21,48,13,24,0,0,0,0,42,8,0,0,0,0,0,0,0,0,0,0,0,4,1,0,3,4,2,5,1,7,0,4,1,21,0,6,1,4,8,5,3,2,11,4,20,6,7,21,0,10,4,1,9,6,13,5,10,12,2,4,3,21,0,18,14,8,10,19,11,2,6,15,5,1,16,21,0,17,4,13,9,12,6,18,10,16,20,14,1,21,0,19,15,2,13,8,17,18,11,6,7,16,10,21,0,12,18,16,17,6,14,15,9,13,20,19,2,21,0,15,19,10,17,9,18,12,6,16,13,8,14,21,0,17,16,15,18,19,20,11,6,17,9,10,12,21,0,14,19,17,15,16,18,13,12,9,17,6,15,21,174,213,128,168,63,211,0,64,141,20,32,2,161,200,218,18,129,207,217,241,219,64,164,166,175,118,4,79,4,59,4,46,10,0,65,82,77,79,85,82,32,71,82,65,68,69,0,105,3,141,3,105,3,88,3,70,7,0,105,3,83,3,70,3,52,4,62,3,52,9,0,88,6,94,6,105,6,118,6,211,16,0,105,4,88,4,70,4,52,8,62,4,52,4,41,18,0,76,69,86,69,76,0,65,76,76,32,72,79,77,69,0,70,85,76,76,89,32,67,72,65,82,71,69,68,0,71,65,77,69,32,79,86,69,82,0,83,67,79,82,69,0,66,69,83,84,0,84,73,78,75,69,82,0,84,82,69,75,0,66,69,83,84,0,60,67,79,78,84,73,78,85,69,32,65,84,32,76,69,86,69,76,0,62,78,69,87,32,71,65,77,69,0,80,82,69,83,83,32,83,84,65,82,84,0];const rd=a=>{if(!(a>0&&a<ROM$.length))throw new Error('flash read '+a);return ROM$[a]};
+const ix=(i,n,s)=>{if(!(i>=0&&i<n))throw new Error('index '+s+'['+i+']');return i};const sh=n=>{if(!(n>=0&&n<16))throw new Error('shift '+n);return n};
+const buf=new Uint8Array(128);
+let page=0;
+let frame=0;
+let held=0;
+let pressed=0;
+let seed=0;
+let sndPeriod=0;
+let sndTime=0;
+let sndSlide=0;
+let tune=0;
+function i2cStart(){{(R.PORTB=((((R.PORTB|(1<<3))<<16>>16))&255));
+(R.PORTB=((((R.PORTB|(1<<4))<<16>>16))&255));
+0;
+(R.PORTB=((((R.PORTB&((~(1<<3))<<16>>16))<<16>>16))&255));
+0;
+(R.PORTB=((((R.PORTB&((~(1<<4))<<16>>16))<<16>>16))&255));
+}}
+function i2cStop(){{(R.PORTB=((((R.PORTB&((~(1<<3))<<16>>16))<<16>>16))&255));
+(R.PORTB=((((R.PORTB|(1<<4))<<16>>16))&255));
+0;
+(R.PORTB=((((R.PORTB|(1<<3))<<16>>16))&255));
+}}
+function i2cByte(b){return;{for(let i=((8)&255);i;(i=((i-1)&255))){if(((b&128)<<16>>16))(R.PORTB=((((R.PORTB|(1<<3))<<16>>16))&255));
+else (R.PORTB=((((R.PORTB&((~(1<<3))<<16>>16))<<16>>16))&255));
+(R.PORTB=((((R.PORTB|(1<<4))<<16>>16))&255));
+0;
+(R.PORTB=((((R.PORTB&((~(1<<4))<<16>>16))<<16>>16))&255));
+(b=((((b<<sh(1))<<16>>16))&255));
+}(R.PORTB=((((R.PORTB&((~(1<<3))<<16>>16))<<16>>16))&255));
+(R.PORTB=((((R.PORTB|(1<<4))<<16>>16))&255));
+0;
+(R.PORTB=((((R.PORTB&((~(1<<4))<<16>>16))<<16>>16))&255));
+}}
+function sendStrip(){H.strip(page,buf);buf.fill(0);return;{i2cStart();
+i2cByte(((120)&255));
+i2cByte(((0)&255));
+i2cByte(((((176+page)<<16>>16))&255));
+i2cByte(((0)&255));
+i2cByte(((16)&255));
+i2cStop();
+i2cStart();
+i2cByte(((120)&255));
+i2cByte(((64)&255));
+for(let i=((0)&255);(i<128?1:0);(i=((i+1)&255))){i2cByte(((buf[ix(i,128,'buf')])&255));
+(buf[ix(i,128,'buf')]=((0)&255));
+}i2cStop();
+}}
+function sfx(period,slide,time){{(tune=(0));
+(sndPeriod=((period)&255));
+(sndSlide=((slide)<<24>>24));
+(sndTime=((time)&255));
+}}
+function playTune(t){{(tune=(t));
+(sndTime=((0)&255));
+}}
+function soundStep(){{if((((sndTime==0?1:0)&&tune)?1:0)){let p=((rd(tune))&255);if(p){(sndPeriod=((p)&255));
+(sndSlide=((0)<<24>>24));
+(sndTime=((rd((tune+1)))&255));
+(tune=((tune+2)));
+}else {(tune=(0));
+}}if(sndTime){(R.OCR1A=((sndPeriod)&255));
+(R.OCR1C=((sndPeriod)&255));
+(R.TCCR1=((151)&255));
+(sndPeriod=((((sndPeriod+sndSlide)<<16>>16))&255));
+(sndTime=((sndTime-1)&255));
+}else {(R.TCCR1=((0)&255));
+}}}
+function* endFrame(){yield;{while(((((R.TIFR&(1<<4))<<16>>16))?0:1)){}(R.TIFR=(((1<<4))&255));
+(frame=((frame+1)&255));
+soundStep();
+let now=((0)&255);let pins=((R.PINB)&255);if(((pins&(1<<0))<<16>>16))(now=((((now|1)<<16>>16))&255));
+if(((pins&(1<<2))<<16>>16))(now=((((now|2)<<16>>16))&255));
+(pressed=((((now&((~held)<<16>>16))<<16>>16))&255));
+(held=((now)&255));
+}}
+function rnd(){{(seed=((((seed^((seed<<sh(7))&65535))&65535))&65535));
+(seed=((((seed^((seed>>sh(9))&65535))&65535))&65535));
+(seed=((((seed^((seed<<sh(8))&65535))&65535))&65535));
+return ((seed)&255);}}
+function put(x,bits){{if((((x>=0?1:0)&&(x<128?1:0))?1:0))(buf[ix(x,128,'buf')]=((((buf[ix(x,128,'buf')]|bits)<<16>>16))&255));
+}}
+function sprite(x,y,s,w,tall){{let top=((((((page*8)<<16>>16)-y)<<16>>16))<<16>>16);if((((top<=((-8)<<16>>16)?1:0)||(top>=16?1:0))?1:0))return;for(let i=((0)&255);(i<w?1:0);(i=((i+1)&255))){let v=((rd((s+i)))&65535);if(tall)(v=((((v|((((rd(((s+w)+i)))&65535)<<sh(8))&65535))&65535))&65535));
+if((top<0?1:0))(v=((((v<<sh(((-top)<<16>>16)))&65535))&65535));
+else (v=((((v>>sh(top))&65535))&65535));
+put(((((x+i)<<16>>16))<<16>>16),((v)&255));
+}}}
+function bar(x,y,w,bits){{let top=((((((page*8)<<16>>16)-y)<<16>>16))<<16>>16);if((((top<=((-8)<<16>>16)?1:0)||(top>=8?1:0))?1:0))return;let v=((bits)&255);if((top<0?1:0))(v=((((v<<sh(((-top)<<16>>16)))<<16>>16))&255));
+else (v=((((v>>sh(top))<<16>>16))&255));
+for(let i=((0)&255);(i<w?1:0);(i=((i+1)&255)))put(((((x+i)<<16>>16))<<16>>16),((v)&255));
+}}
+function bigPicture(x,y,s){{let top=((((((page*8)<<16>>16)-y)<<16>>16))<<16>>16);if((((top<=((-8)<<16>>16)?1:0)||(top>=32?1:0))?1:0))return;for(let i=((0)&255);(i<16?1:0);(i=((i+1)&255))){let c=((i)&255);if((c>7?1:0))(c=((((15-c)<<16>>16))&255));
+let v=((((rd((s+c))|((((rd(((s+8)+c)))&65535)<<sh(8))&65535))&65535))&65535);let bits=((0)&255);for(let b=((0)&255);(b<8?1:0);(b=((b+1)&255))){let r=((((top+b)<<16>>16))<<24>>24);if((((r>=0?1:0)&&(r<32?1:0))?1:0)){if((((((v>>sh((((r>>sh(1))<<16>>16))))&65535))&1)&65535))(bits=((((bits|((1<<sh(b))<<16>>16))<<16>>16))&255));
+}}put(((((x+((i*2)<<16>>16))<<16>>16))<<16>>16),((bits)&255));
+put(((((((x+((i*2)<<16>>16))<<16>>16)+1)<<16>>16))<<16>>16),((bits)&255));
+}}}
+function letter(x,c){{if((c<48?1:0))return;let g=((1+(((((c-48)<<16>>16))*5)<<16>>16)));for(let i=((0)&255);(i<5?1:0);(i=((i+1)&255)))put(((((x+i)<<16>>16))<<16>>16),((rd((g+i)))&255));
+}}
+function text(row,x,s){{if((row!=page?1:0))return;let c=((rd(s))&255);while(c){letter(((x)&255),((c)&255));
+(x=((((x+6)<<16>>16))&255));
+(s=(s+1));
+(c=((rd(s))&255));
+}}}
+function bigText(row,x,s){{let half=((((page-row)<<16>>16))&255);if((half>1?1:0))return;let c=((rd(s))&255);while(c){if((c>=48?1:0)){let g=((1+(((((c-48)<<16>>16))*5)<<16>>16)));for(let i=((0)&255);(i<5?1:0);(i=((i+1)&255))){let v=((rd((g+i)))&255);if(half)(v=((((v>>sh(4))<<16>>16))&255));
+let d=((0)&255);if(((v&1)<<16>>16))(d=((((d|3)<<16>>16))&255));
+if(((v&2)<<16>>16))(d=((((d|12)<<16>>16))&255));
+if(((v&4)<<16>>16))(d=((((d|48)<<16>>16))&255));
+if(((v&8)<<16>>16))(d=((((d|192)<<16>>16))&255));
+put(((((x+((i*2)<<16>>16))<<16>>16))<<16>>16),((d)&255));
+put(((((((x+((i*2)<<16>>16))<<16>>16)+1)<<16>>16))<<16>>16),((d)&255));
+}}(x=((((x+12)<<16>>16))&255));
+(s=(s+1));
+(c=((rd(s))&255));
+}}}
+function number(row,x,v,digits){{if((row!=page?1:0))return;while(digits){(digits=((digits-1)&255));
+letter(((((x+((digits*6)<<16>>16))<<16>>16))&255),((((48+((((v)&65535)%((10)&65535))&65535))&65535))&255));
+(v=((((Math.trunc(((v)&65535)/((10)&65535)))&65535))&65535));
+}}}
+function loadHigh(){{let v=((H.eer((64)))&65535);if((((v)&65535)==((65535)&65535)?1:0))(v=((0)&65535));
+return ((v)&65535);}}
+function saveHigh(v){{H.eew((64),v);
+}}
+function* bootLogo(){{playTune((1191));
+for(let t=((0)&255);(t<90?1:0);(t=((t+1)&255))){for((page=((0)&255));(page<8?1:0);(page=((page+1)&255))){if((page<5?1:0)){for(let i=((0)&255);(i<46?1:0);(i=((i+1)&255))){if((i<((t*3)<<16>>16)?1:0))put(((((41+i)<<16>>16))<<16>>16),((rd(((216+((page*46)<<16>>16))+i)))&255));
+}}if((t>16?1:0))text(((6)&255),((28)&255),(1200));
+sendStrip();
+}(yield* endFrame());
+if((((t>20?1:0)&&pressed)?1:0))return;}}}
+function* consoleInit(){{(R.CLKPR=(((1<<7))&255));
+(R.CLKPR=((0)&255));
+(R.DDRB=(((((((1<<1)|(1<<3))<<16>>16)|(1<<4))<<16>>16))&255));
+(R.PORTB=(((((1<<3)|(1<<4))<<16>>16))&255));
+(R.TCCR0A=(((1<<1))&255));
+(R.TCCR0B=((5)&255));
+(R.OCR0A=((255)&255));
+(R.TIMSK=((0)&255));
+for(let i=((0)&255);(i<6?1:0);(i=((i+1)&255)))(yield* endFrame());
+i2cStart();
+i2cByte(((120)&255));
+i2cByte(((0)&255));
+for(let i=((0)&255);(((i)&65535)<((25)&65535)?1:0);(i=((i+1)&255)))i2cByte(((rd((1166+i)))&255));
+i2cStop();
+(seed=((44257)&65535));
+(yield* bootLogo());
+}}
+let level=0;
+let lives=0;
+let charge=0;
+let drain=0;
+let safe=0;
+let air=0;
+let want=0;
+let sprung=0;
+let boosted=0;
+let jet=0;
+let jetX=0;
+let jetY=0;
+let go=0;
+let facing=0;
+let heroX=0;
+let heroY=0;
+let heroVX=0;
+let heroVY=0;
+let backChunk=0;
+let backX=0;
+let backY=0;
+let ticks=0;
+let score=0;
+let high=0;
+const gone=new Uint8Array(6);
+let thingX=0;
+let thingY=0;
+function swing(t){{(t=((((t&63)<<16>>16))&255));
+if((t>31?1:0))(t=((((63-t)<<16>>16))&255));
+return ((t)&255);}}
+function chunkAt(c){{return ((rd(((1026+((level*14)<<16>>16))+c)))&255);}}
+function tilesAt(col){{if((col>=((14*8)<<16>>16)?1:0))return ((0)&255);return ((rd(((718+((chunkAt(((((col>>sh(3))<<16>>16))&255))*8)<<16>>16))+(((col&7)<<16>>16)))))&255);}}
+function solid(x,y){{if((((((y<8?1:0)||(y>63?1:0))?1:0)||(x<0?1:0))?1:0))return ((0)&255);if((((((y>=40?1:0)&&(x>=872?1:0))?1:0)&&(x<((872+16)<<16>>16)?1:0))?1:0))return ((1)&255);return (((((((tilesAt(((((x>>sh(3))<<16>>16))&255))>>sh((((y>>sh(3))<<16>>16))))<<16>>16))&1)<<16>>16))&255);}}
+function isGone(id){{return (((((((gone[ix(((id>>sh(3))<<16>>16),6,'gone')]>>sh((((id&7)<<16>>16))))<<16>>16))&1)<<16>>16))&255);}}
+function take(id){{(gone[ix(((id>>sh(3))<<16>>16),6,'gone')]=((((gone[ix(((id>>sh(3))<<16>>16),6,'gone')]|((1<<sh((((id&7)<<16>>16))))<<16>>16))<<16>>16))&255));
+}}
+function findThing(c,k){{let p=(((894+((chunkAt(((c)&255))*6)<<16>>16))+((k*2)<<16>>16)));let b=((rd(p))&255);let kind=((((b>>sh(3))<<16>>16))&255);if((((kind==0?1:0)||isGone(((((((c*3)<<16>>16)+k)<<16>>16))&255)))?1:0))return ((0)&255);if((kind==1?1:0)){if((((level>2?1:0)&&((((c&3)<<16>>16))==1?1:0))?1:0))return ((0)&255);if((((level>5?1:0)&&(((c&1)<<16>>16)))?1:0))return ((0)&255);}(thingX=((((((c*64)<<16>>16)+(((((b&7)<<16>>16))*8)<<16>>16))<<16>>16))<<16>>16));
+(thingY=((rd((p+1)))<<16>>16));
+let t=((((((((((ticks*(((4+(((level>>sh(1))<<16>>16)))<<16>>16)))&65535))>>sh(3))&65535))+((c*16)<<16>>16))&65535))&255);if((kind==2?1:0))(thingX=((((thingX+((swing(((t)&255))-16)<<16>>16))<<16>>16))<<16>>16));
+if((kind==4?1:0))(thingY=((((thingY+swing(((((t+((k*32)<<16>>16))<<16>>16))&255)))<<16>>16))<<16>>16));
+return ((kind)&255);}}
+function toRestart(){{(heroX=((backX)<<16>>16));
+(heroY=((backY)<<16>>16));
+(heroVX=((0)<<16>>16));
+(heroVY=((0)<<16>>16));
+(go=((0)&255));
+(want=((0)&255));
+(air=((0)&255));
+}}
+function hurt(){{if(lives)(lives=((lives-1)&255));
+(safe=((45)&255));
+if((charge<30?1:0))(charge=((30)&255));
+sfx(((60)&255),((12)<<24>>24),((10)&255));
+toRestart();
+}}
+function moveHero(){{(ticks=((ticks+1)&65535));
+if(safe)(safe=((safe-1)&255));
+if(want)(want=((want-1)&255));
+if((held==1?1:0))(go=((1)&255));
+if((held==2?1:0))(go=((2)&255));
+if((held==0?1:0))(go=((0)&255));
+if(go)(facing=((go)&255));
+if(((pressed&&(held==(((1|2)<<16>>16))?1:0))?1:0))(want=((5)&255));
+let target=((0)<<16>>16);if((go==2?1:0))(target=((28)<<16>>16));
+if((go==1?1:0))(target=((((-28)<<16>>16))<<16>>16));
+if((heroVX<target?1:0))(heroVX=((((heroVX+4)<<16>>16))<<16>>16));
+if((heroVX>target?1:0))(heroVX=((((heroVX-4)<<16>>16))<<16>>16));
+if(((want&&(air<4?1:0))?1:0)){(want=((0)&255));
+(air=((4)&255));
+(sprung=((0)&255));
+(heroVY=((((-72)<<16>>16))<<16>>16));
+sfx(((100)&255),((((-7)<<16>>16))<<24>>24),((5)&255));
+}if(jet)(jet=((jet-1)&255));
+if(((((((((want&&(air>=4?1:0))?1:0)&&(boosted?0:1))?1:0)&&(charge>3?1:0))?1:0)&&(heroVY>((-52)<<16>>16)?1:0))?1:0)){let bx=((((heroX>>sh(4))<<16>>16))<<16>>16);let by=(((((((heroY>>sh(4))<<16>>16))+14)<<16>>16))<<16>>16);if((((heroVY<0?1:0)||((((solid(((((bx+1)<<16>>16))<<16>>16),((by)<<16>>16))?0:1)&&(solid(((((bx+6)<<16>>16))<<16>>16),((by)<<16>>16))?0:1))?1:0)))?1:0)){(want=((0)&255));
+(boosted=((1)&255));
+(sprung=((1)&255));
+(charge=((((charge-3)<<16>>16))&255));
+(heroVY=((((-54)<<16>>16))<<16>>16));
+(jet=((10)&255));
+(jetX=((bx)<<16>>16));
+(jetY=((((by-6)<<16>>16))<<16>>16));
+sfx(((12)&255),((5)<<24>>24),((7)&255));
+}}if((((((held!=(((1|2)<<16>>16))?1:0)&&(sprung?0:1))?1:0)&&(heroVY<((-28)<<16>>16)?1:0))?1:0))(heroVY=((((-28)<<16>>16))<<16>>16));
+(heroX=((((heroX+heroVX)<<16>>16))<<16>>16));
+if((heroX<0?1:0))(heroX=((0)<<16>>16));
+if((heroX>(((((896-8)<<16>>16))*16)<<16>>16)?1:0))(heroX=(((((((896-8)<<16>>16))*16)<<16>>16))<<16>>16));
+let px=((((heroX>>sh(4))<<16>>16))<<16>>16);let py=((((heroY>>sh(4))<<16>>16))<<16>>16);if((heroVX>0?1:0)){if(((solid(((((px+6)<<16>>16))<<16>>16),((((py+1)<<16>>16))<<16>>16))||solid(((((px+6)<<16>>16))<<16>>16),((((py+7)<<16>>16))<<16>>16)))?1:0)){(px=((((((((((px+6)<<16>>16))&((~7)<<16>>16))<<16>>16))-7)<<16>>16))<<16>>16));
+(heroX=((((px<<sh(4))<<16>>16))<<16>>16));
+(heroVX=((0)<<16>>16));
+}}else if((heroVX<0?1:0)){if(((solid(((((px+1)<<16>>16))<<16>>16),((((py+1)<<16>>16))<<16>>16))||solid(((((px+1)<<16>>16))<<16>>16),((((py+7)<<16>>16))<<16>>16)))?1:0)){(px=((((((((((px+1)<<16>>16))&((~7)<<16>>16))<<16>>16))+7)<<16>>16))<<16>>16));
+(heroX=((((px<<sh(4))<<16>>16))<<16>>16));
+(heroVX=((0)<<16>>16));
+}}(heroVY=((((heroVY+6)<<16>>16))<<16>>16));
+if((heroVY>80?1:0))(heroVY=((80)<<16>>16));
+(heroY=((((heroY+heroVY)<<16>>16))<<16>>16));
+(py=((((heroY>>sh(4))<<16>>16))<<16>>16));
+if((air<255?1:0))(air=((air+1)&255));
+if((heroVY>=0?1:0)){if(((solid(((((px+1)<<16>>16))<<16>>16),((((py+8)<<16>>16))<<16>>16))||solid(((((px+6)<<16>>16))<<16>>16),((((py+8)<<16>>16))<<16>>16)))?1:0)){(py=((((((((((py+8)<<16>>16))&((~7)<<16>>16))<<16>>16))-8)<<16>>16))<<16>>16));
+(heroY=((((py<<sh(4))<<16>>16))<<16>>16));
+(heroVY=((0)<<16>>16));
+(air=((0)&255));
+(sprung=((0)&255));
+(boosted=((0)&255));
+let c=((((px>>sh(6))<<16>>16))&255);if((c>backChunk?1:0)){(backChunk=((c)&255));
+(backX=((heroX)<<16>>16));
+(backY=((heroY)<<16>>16));
+}}}else if(((solid(((((px+1)<<16>>16))<<16>>16),((py)<<16>>16))||solid(((((px+6)<<16>>16))<<16>>16),((py)<<16>>16)))?1:0)){(py=(((((((py&((~7)<<16>>16))<<16>>16))+8)<<16>>16))<<16>>16));
+(heroY=((((py<<sh(4))<<16>>16))<<16>>16));
+(heroVY=((0)<<16>>16));
+}if((py>70?1:0))hurt();
+(drain=((drain+1)&255));
+if((drain>((17-level)<<16>>16)?1:0)){(drain=((0)&255));
+if(charge)(charge=((charge-1)&255));
+if((charge==0?1:0))hurt();
+else if((charge<10?1:0))sfx(((50)&255),((0)<<24>>24),((2)&255));
+}}}
+function touchThings(){{let px=((((heroX>>sh(4))<<16>>16))<<16>>16);let py=((((heroY>>sh(4))<<16>>16))<<16>>16);let c=((((px>>sh(6))<<16>>16))&255);let last=((((c+2)<<16>>16))&255);if((last>14?1:0))(last=((14)&255));
+if(c)(c=((c-1)&255));
+while((c<last?1:0)){for(let k=((0)&255);(k<3?1:0);(k=((k+1)&255))){let kind=((findThing(((c)&255),((k)&255)))&255);if((kind==0?1:0))continue;if((((((((((px+6)<<16>>16)<=thingX?1:0)||(px>=((thingX+6)<<16>>16)?1:0))?1:0)||(((py+7)<<16>>16)<=thingY?1:0))?1:0)||(py>=((thingY+6)<<16>>16)?1:0))?1:0))continue;if((kind==1?1:0)){take(((((((c*3)<<16>>16)+k)<<16>>16))&255));
+(charge=((((charge+12)<<16>>16))&255));
+if((charge>60?1:0))(charge=((60)&255));
+(score=((((score+10)&65535))&65535));
+sfx(((70)&255),((((-8)<<16>>16))<<24>>24),((4)&255));
+}else if((kind==5?1:0)){take(((((((c*3)<<16>>16)+k)<<16>>16))&255));
+if((lives<5?1:0))(lives=((lives+1)&255));
+(score=((((score+50)&65535))&65535));
+sfx(((100)&255),((((-8)<<16>>16))<<24>>24),((10)&255));
+}else if((kind==6?1:0)){if((heroVY>=0?1:0)){(heroVY=((((-94)<<16>>16))<<16>>16));
+(sprung=((1)&255));
+(boosted=((0)&255));
+(air=((4)&255));
+sfx(((150)&255),((((-14)<<16>>16))<<24>>24),((8)&255));
+}}else if((((((kind==2?1:0)&&(heroVY>0?1:0))?1:0)&&(((py+1)<<16>>16)<thingY?1:0))?1:0)){take(((((((c*3)<<16>>16)+k)<<16>>16))&255));
+(heroVY=((((-50)<<16>>16))<<16>>16));
+(sprung=((1)&255));
+(boosted=((0)&255));
+(score=((((score+20)&65535))&65535));
+sfx(((120)&255),((15)<<24>>24),((6)&255));
+}else if((safe==0?1:0)){hurt();
+return;}}(c=((c+1)&255));
+}}}
+function* drawGame(){{let px=((((heroX>>sh(4))<<16>>16))<<16>>16);let py=((((heroY>>sh(4))<<16>>16))<<16>>16);let cam=((((px-50)<<16>>16))<<16>>16);if((cam<0?1:0))(cam=((0)<<16>>16));
+if((cam>((896-128)<<16>>16)?1:0))(cam=((((896-128)<<16>>16))<<16>>16));
+for((page=((0)&255));(page<8?1:0);(page=((page+1)&255))){if((page==0?1:0)){for(let i=((0)&255);(i<lives?1:0);(i=((i+1)&255)))letter(((((i*6)<<16>>16))&255),((59)&255));
+bar(((34)<<16>>16),((1)<<16>>16),((1)&255),((63)&255));
+bar(((((35+((Math.trunc(((charge)<<16>>16)/((2)<<16>>16)))<<16>>16))<<16>>16))<<16>>16),((2)<<16>>16),((1)&255),((15)&255));
+bar(((35)<<16>>16),((2)<<16>>16),((((Math.trunc(((charge)<<16>>16)/((2)<<16>>16)))<<16>>16))&255),((15)&255));
+bar(((65)<<16>>16),((1)<<16>>16),((1)&255),((63)&255));
+letter(((78)&255),((76)&255));
+number(((0)&255),((84)&255),((((level+1)<<16>>16))&65535),((2)&255));
+number(((0)&255),((98)&255),((score)&65535),((5)&255));
+}else {let art=((654+(((((level&3)<<16>>16))*16)<<16>>16)));let mask=((((1<<sh(page))<<16>>16))&255);for(let x=((0)&255);(x<128?1:0);(x=((x+1)&255))){let wx=((((cam+x)<<16>>16))&65535);let t=((tilesAt(((((wx>>sh(3))&65535))&255)))&255);let sub=((((wx&7)&65535))&255);let a=(0);if(((t&mask)<<16>>16)){(a=(art));
+if(((t&(((mask>>sh(1))<<16>>16)))<<16>>16))(a=((art+8)));
+}while((((sub<8?1:0)&&(x<128?1:0))?1:0)){if(a)(buf[ix(x,128,'buf')]=((rd((a+sub)))&255));
+(sub=((sub+1)&255));
+(x=((x+1)&255));
+}(x=((x-1)&255));
+}let first=((((cam>>sh(6))<<16>>16))&255);for(let c=((first)&255);(((c<((first+3)<<16>>16)?1:0)&&(c<14?1:0))?1:0);(c=((c+1)&255))){for(let k=((0)&255);(k<3?1:0);(k=((k+1)&255))){let kind=((findThing(((c)&255),((k)&255)))&255);if(kind){let s=((494+(((((kind-1)<<16>>16))*16)<<16>>16)));if(((ticks&8)&65535))(s=((s+8)));
+sprite(((((thingX-cam)<<16>>16))<<16>>16),((thingY)<<16>>16),(s),((8)&255),((0)&255));
+}}}sprite(((((872-cam)<<16>>16))<<16>>16),((40)<<16>>16),(614),((16)&255),((1)&255));
+if((px<((872-6)<<16>>16)?1:0))sprite(((((((872+4)<<16>>16)-cam)<<16>>16))<<16>>16),((((22+((((((ticks>>sh(3))&65535))&3)&65535)))&65535))<<16>>16),(646),((8)&255),((0)&255));
+if(jet){let s=(590);if((jet<7?1:0))(s=((s+8)));
+if((jet<4?1:0))(s=((s+8)));
+sprite(((((jetX-cam)<<16>>16))<<16>>16),((((jetY+((Math.trunc((((((10-jet)<<16>>16)))<<16>>16)/((2)<<16>>16)))<<16>>16))<<16>>16))<<16>>16),(s),((8)&255),((0)&255));
+}if(((lives&&((((safe&2)<<16>>16))?0:1))?1:0)){let s=(462);if((facing==1?1:0))(s=((s+16)));
+if((((((px>>sh(2))<<16>>16))&1)<<16>>16))(s=((s+8)));
+sprite(((((px-cam)<<16>>16))<<16>>16),((py)<<16>>16),(s),((8)&255),((0)&255));
+}}sendStrip();
+}(yield* endFrame());
+}}
+function* levelIntro(){{playTune((1213));
+for(let t=((0)&255);(t<50?1:0);(t=((t+1)&255))){for((page=((0)&255));(page<8?1:0);(page=((page+1)&255))){bigText(((2)&255),((34)&255),(1263));
+number(((5)&255),((58)&255),((((level+1)<<16>>16))&65535),((2)&255));
+sendStrip();
+}(yield* endFrame());
+}}}
+function docked(){{let px=((((heroX>>sh(4))<<16>>16))<<16>>16);return (((((((((air==0?1:0)&&(heroY==(((((40-8)<<16>>16))*16)<<16>>16)?1:0))?1:0)&&(px>((872-7)<<16>>16)?1:0))?1:0)&&(px<((872+15)<<16>>16)?1:0))?1:0))&255);}}
+function* playLevel(){{for(let i=((0)&255);(i<6?1:0);(i=((i+1)&255)))(gone[ix(i,6,'gone')]=((0)&255));
+(ticks=((0)&65535));
+(charge=((60)&255));
+(drain=((0)&255));
+(safe=((0)&255));
+(facing=((2)&255));
+(sprung=((0)&255));
+(boosted=((0)&255));
+(jet=((0)&255));
+(backChunk=((0)&255));
+(backX=((128)<<16>>16));
+(backY=((768)<<16>>16));
+toRestart();
+while((docked()?0:1)){moveHero();
+touchThings();
+(yield* drawGame());
+if((lives==0?1:0))return ((0)&255);}playTune((1224));
+while(charge){(charge=((charge-1)&255));
+(score=((((score+2)&65535))&65535));
+(yield* drawGame());
+}for(let t=((0)&255);(t<15?1:0);(t=((t+1)&255)))(yield* drawGame());
+return ((1)&255);}}
+function* endScreen(won){{if((((score)&65535)>((high)&65535)?1:0)){(high=((score)&65535));
+saveHigh(((high)&65535));
+}if(won)playTune((1248));
+else playTune((1237));
+let t=((0)&255);while((((t<40?1:0)||(pressed?0:1))?1:0)){if((t<255?1:0))(t=((t+1)&255));
+for((page=((0)&255));(page<8?1:0);(page=((page+1)&255))){if(won){bigText(((0)&255),((16)&255),(1269));
+text(((3)&255),((25)&255),(1278));
+}else {bigText(((0)&255),((10)&255),(1292));
+}text(((5)&255),((25)&255),(1302));
+number(((5)&255),((73)&255),((score)&65535),((5)&255));
+text(((6)&255),((25)&255),(1308));
+number(((6)&255),((73)&255),((high)&65535),((5)&255));
+sendStrip();
+}(yield* endFrame());
+}}}
+function* titleScreen(){{while(1){for((page=((0)&255));(page<8?1:0);(page=((page+1)&255))){bigPicture(((6)<<16>>16),((0)<<16>>16),(446));
+bigText(((0)&255),((48)&255),(1313));
+bigText(((2)&255),((48)&255),(1320));
+text(((5)&255),((34)&255),(1325));
+number(((5)&255),((64)&255),((high)&65535),((5)&255));
+if(level){text(((6)&255),((0)&255),(1330));
+number(((6)&255),((114)&255),((((level+1)<<16>>16))&65535),((2)&255));
+text(((7)&255),((0)&255),(1349));
+}else if(((frame&16)<<16>>16)){text(((7)&255),((31)&255),(1359));
+}sendStrip();
+}(yield* endFrame());
+if(((pressed&1)<<16>>16))return ((level)&255);if(((pressed&2)<<16>>16))return ((0)&255);}}}
+function* main(){{(yield* consoleInit());
+(high=((loadHigh())&65535));
+while(1){(level=(((yield* titleScreen()))&255));
+(lives=((4)&255));
+(score=((0)&65535));
+let alive=((1)&255);while(((alive&&(level<10?1:0))?1:0)){(yield* levelIntro());
+(alive=(((yield* playLevel()))&255));
+if(alive)(level=((level+1)&255));
+}(yield* endScreen(((alive)&255)));
+if(alive)(level=((0)&255));
+}}}
+;return{main,get:()=>({buf,page,frame,held,pressed,seed,sndPeriod,sndTime,sndSlide,tune,level,lives,charge,drain,safe,air,want,sprung,boosted,jet,jetX,jetY,go,facing,heroX,heroY,heroVX,heroVY,backChunk,backX,backY,ticks,score,high,gone,thingX,thingY}),set:(k,v)=>{if(k=='page')page=v;if(k=='frame')frame=v;if(k=='held')held=v;if(k=='pressed')pressed=v;if(k=='seed')seed=v;if(k=='sndPeriod')sndPeriod=v;if(k=='sndTime')sndTime=v;if(k=='sndSlide')sndSlide=v;if(k=='tune')tune=v;if(k=='level')level=v;if(k=='lives')lives=v;if(k=='charge')charge=v;if(k=='drain')drain=v;if(k=='safe')safe=v;if(k=='air')air=v;if(k=='want')want=v;if(k=='sprung')sprung=v;if(k=='boosted')boosted=v;if(k=='jet')jet=v;if(k=='jetX')jetX=v;if(k=='jetY')jetY=v;if(k=='go')go=v;if(k=='facing')facing=v;if(k=='heroX')heroX=v;if(k=='heroY')heroY=v;if(k=='heroVX')heroVX=v;if(k=='heroVY')heroVY=v;if(k=='backChunk')backChunk=v;if(k=='backX')backX=v;if(k=='backY')backY=v;if(k=='ticks')ticks=v;if(k=='score')score=v;if(k=='high')high=v;if(k=='thingX')thingX=v;if(k=='thingY')thingY=v;}}},
+Cosmo_Snake:function(R,H){const ROM$=[0,62,81,73,69,62,0,66,127,64,0,66,97,81,73,70,33,65,69,75,49,24,20,18,127,16,39,69,69,69,57,60,74,73,73,48,1,113,9,5,3,54,73,73,73,54,6,73,73,41,30,0,54,54,0,0,14,31,62,31,14,8,28,62,127,0,8,8,8,8,8,0,127,62,28,8,0,0,95,0,0,42,28,127,28,42,126,17,17,17,126,127,73,73,73,54,62,65,65,65,34,127,65,65,34,28,127,73,73,73,65,127,9,9,9,1,62,65,73,73,122,127,8,8,8,127,0,65,127,65,0,32,64,65,63,1,127,8,20,34,65,127,64,64,64,64,127,2,12,2,127,127,4,8,16,127,62,65,65,65,62,127,9,9,9,6,62,65,81,33,94,127,9,25,41,70,70,73,73,73,49,1,1,127,1,1,63,64,64,64,63,31,32,64,32,31,63,64,56,64,63,99,20,8,20,99,7,8,112,8,7,97,81,73,69,67,0,0,0,0,0,0,0,192,224,248,254,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,254,248,224,192,0,0,0,0,0,0,0,0,0,128,224,248,252,255,255,255,255,255,255,63,15,3,129,224,240,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,240,224,128,0,0,28,126,255,255,255,255,255,63,31,7,1,0,0,0,6,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,199,255,255,255,255,255,255,255,255,126,28,0,0,1,7,7,3,192,224,248,254,255,255,252,240,224,128,0,0,0,0,0,0,0,0,0,0,0,0,0,0,128,224,248,252,255,255,255,255,255,255,63,15,3,1,0,0,0,0,0,0,0,0,0,1,7,31,127,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,63,31,7,1,0,0,0,0,0,0,0,192,224,224,240,254,123,187,255,3,7,15,31,63,85,234,255,174,213,128,168,63,211,0,64,141,20,32,2,161,200,218,18,129,207,217,241,219,64,164,166,175,118,4,79,4,59,4,46,10,0,65,82,77,79,85,82,32,71,82,65,68,69,0,79,3,59,3,46,6,0,94,6,118,6,141,6,188,16,0,10,7,12,0,8,4,6,1,23,4,6,1,13,4,6,0,13,10,6,0,3,6,3,0,26,7,3,0,0,1,6,7,24,30,31,102,103,126,76,69,86,69,76,0,76,69,86,69,76,0,69,78,68,76,69,83,83,32,77,79,68,69,0,70,65,83,84,69,82,0,71,65,77,69,32,79,86,69,82,0,76,69,86,69,76,0,83,67,79,82,69,0,66,69,83,84,0,78,69,87,32,82,69,67,79,82,68,0,67,79,83,77,79,0,83,78,65,75,69,0,66,69,83,84,0,80,82,69,83,83,32,83,84,65,82,84,0];const rd=a=>{if(!(a>0&&a<ROM$.length))throw new Error('flash read '+a);return ROM$[a]};
+const ix=(i,n,s)=>{if(!(i>=0&&i<n))throw new Error('index '+s+'['+i+']');return i};const sh=n=>{if(!(n>=0&&n<16))throw new Error('shift '+n);return n};
+const buf=new Uint8Array(128);
+let page=0;
+let frame=0;
+let held=0;
+let pressed=0;
+let seed=0;
+let sndPeriod=0;
+let sndTime=0;
+let sndSlide=0;
+let tune=0;
+function i2cStart(){{(R.PORTB=((((R.PORTB|(1<<3))<<16>>16))&255));
+(R.PORTB=((((R.PORTB|(1<<4))<<16>>16))&255));
+0;
+(R.PORTB=((((R.PORTB&((~(1<<3))<<16>>16))<<16>>16))&255));
+0;
+(R.PORTB=((((R.PORTB&((~(1<<4))<<16>>16))<<16>>16))&255));
+}}
+function i2cStop(){{(R.PORTB=((((R.PORTB&((~(1<<3))<<16>>16))<<16>>16))&255));
+(R.PORTB=((((R.PORTB|(1<<4))<<16>>16))&255));
+0;
+(R.PORTB=((((R.PORTB|(1<<3))<<16>>16))&255));
+}}
+function i2cByte(b){return;{for(let i=((8)&255);i;(i=((i-1)&255))){if(((b&128)<<16>>16))(R.PORTB=((((R.PORTB|(1<<3))<<16>>16))&255));
+else (R.PORTB=((((R.PORTB&((~(1<<3))<<16>>16))<<16>>16))&255));
+(R.PORTB=((((R.PORTB|(1<<4))<<16>>16))&255));
+0;
+(R.PORTB=((((R.PORTB&((~(1<<4))<<16>>16))<<16>>16))&255));
+(b=((((b<<sh(1))<<16>>16))&255));
+}(R.PORTB=((((R.PORTB&((~(1<<3))<<16>>16))<<16>>16))&255));
+(R.PORTB=((((R.PORTB|(1<<4))<<16>>16))&255));
+0;
+(R.PORTB=((((R.PORTB&((~(1<<4))<<16>>16))<<16>>16))&255));
+}}
+function sendStrip(){H.strip(page,buf);buf.fill(0);return;{i2cStart();
+i2cByte(((120)&255));
+i2cByte(((0)&255));
+i2cByte(((((176+page)<<16>>16))&255));
+i2cByte(((0)&255));
+i2cByte(((16)&255));
+i2cStop();
+i2cStart();
+i2cByte(((120)&255));
+i2cByte(((64)&255));
+for(let i=((0)&255);(i<128?1:0);(i=((i+1)&255))){i2cByte(((buf[ix(i,128,'buf')])&255));
+(buf[ix(i,128,'buf')]=((0)&255));
+}i2cStop();
+}}
+function sfx(period,slide,time){{(tune=(0));
+(sndPeriod=((period)&255));
+(sndSlide=((slide)<<24>>24));
+(sndTime=((time)&255));
+}}
+function playTune(t){{(tune=(t));
+(sndTime=((0)&255));
+}}
+function soundStep(){{if((((sndTime==0?1:0)&&tune)?1:0)){let p=((rd(tune))&255);if(p){(sndPeriod=((p)&255));
+(sndSlide=((0)<<24>>24));
+(sndTime=((rd((tune+1)))&255));
+(tune=((tune+2)));
+}else {(tune=(0));
+}}if(sndTime){(R.OCR1A=((sndPeriod)&255));
+(R.OCR1C=((sndPeriod)&255));
+(R.TCCR1=((151)&255));
+(sndPeriod=((((sndPeriod+sndSlide)<<16>>16))&255));
+(sndTime=((sndTime-1)&255));
+}else {(R.TCCR1=((0)&255));
+}}}
+function* endFrame(){yield;{while(((((R.TIFR&(1<<4))<<16>>16))?0:1)){}(R.TIFR=(((1<<4))&255));
+(frame=((frame+1)&255));
+soundStep();
+let now=((0)&255);let pins=((R.PINB)&255);if(((pins&(1<<0))<<16>>16))(now=((((now|1)<<16>>16))&255));
+if(((pins&(1<<2))<<16>>16))(now=((((now|2)<<16>>16))&255));
+(pressed=((((now&((~held)<<16>>16))<<16>>16))&255));
+(held=((now)&255));
+}}
+function rnd(){{(seed=((((seed^((seed<<sh(7))&65535))&65535))&65535));
+(seed=((((seed^((seed>>sh(9))&65535))&65535))&65535));
+(seed=((((seed^((seed<<sh(8))&65535))&65535))&65535));
+return ((seed)&255);}}
+function put(x,bits){{if((((x>=0?1:0)&&(x<128?1:0))?1:0))(buf[ix(x,128,'buf')]=((((buf[ix(x,128,'buf')]|bits)<<16>>16))&255));
+}}
+function sprite(x,y,s,w,tall){{let top=((((((page*8)<<16>>16)-y)<<16>>16))<<16>>16);if((((top<=((-8)<<16>>16)?1:0)||(top>=16?1:0))?1:0))return;for(let i=((0)&255);(i<w?1:0);(i=((i+1)&255))){let v=((rd((s+i)))&65535);if(tall)(v=((((v|((((rd(((s+w)+i)))&65535)<<sh(8))&65535))&65535))&65535));
+if((top<0?1:0))(v=((((v<<sh(((-top)<<16>>16)))&65535))&65535));
+else (v=((((v>>sh(top))&65535))&65535));
+put(((((x+i)<<16>>16))<<16>>16),((v)&255));
+}}}
+function bar(x,y,w,bits){{let top=((((((page*8)<<16>>16)-y)<<16>>16))<<16>>16);if((((top<=((-8)<<16>>16)?1:0)||(top>=8?1:0))?1:0))return;let v=((bits)&255);if((top<0?1:0))(v=((((v<<sh(((-top)<<16>>16)))<<16>>16))&255));
+else (v=((((v>>sh(top))<<16>>16))&255));
+for(let i=((0)&255);(i<w?1:0);(i=((i+1)&255)))put(((((x+i)<<16>>16))<<16>>16),((v)&255));
+}}
+function bigPicture(x,y,s){{let top=((((((page*8)<<16>>16)-y)<<16>>16))<<16>>16);if((((top<=((-8)<<16>>16)?1:0)||(top>=32?1:0))?1:0))return;for(let i=((0)&255);(i<16?1:0);(i=((i+1)&255))){let c=((i)&255);if((c>7?1:0))(c=((((15-c)<<16>>16))&255));
+let v=((((rd((s+c))|((((rd(((s+8)+c)))&65535)<<sh(8))&65535))&65535))&65535);let bits=((0)&255);for(let b=((0)&255);(b<8?1:0);(b=((b+1)&255))){let r=((((top+b)<<16>>16))<<24>>24);if((((r>=0?1:0)&&(r<32?1:0))?1:0)){if((((((v>>sh((((r>>sh(1))<<16>>16))))&65535))&1)&65535))(bits=((((bits|((1<<sh(b))<<16>>16))<<16>>16))&255));
+}}put(((((x+((i*2)<<16>>16))<<16>>16))<<16>>16),((bits)&255));
+put(((((((x+((i*2)<<16>>16))<<16>>16)+1)<<16>>16))<<16>>16),((bits)&255));
+}}}
+function letter(x,c){{if((c<48?1:0))return;let g=((1+(((((c-48)<<16>>16))*5)<<16>>16)));for(let i=((0)&255);(i<5?1:0);(i=((i+1)&255)))put(((((x+i)<<16>>16))<<16>>16),((rd((g+i)))&255));
+}}
+function text(row,x,s){{if((row!=page?1:0))return;let c=((rd(s))&255);while(c){letter(((x)&255),((c)&255));
+(x=((((x+6)<<16>>16))&255));
+(s=(s+1));
+(c=((rd(s))&255));
+}}}
+function bigText(row,x,s){{let half=((((page-row)<<16>>16))&255);if((half>1?1:0))return;let c=((rd(s))&255);while(c){if((c>=48?1:0)){let g=((1+(((((c-48)<<16>>16))*5)<<16>>16)));for(let i=((0)&255);(i<5?1:0);(i=((i+1)&255))){let v=((rd((g+i)))&255);if(half)(v=((((v>>sh(4))<<16>>16))&255));
+let d=((0)&255);if(((v&1)<<16>>16))(d=((((d|3)<<16>>16))&255));
+if(((v&2)<<16>>16))(d=((((d|12)<<16>>16))&255));
+if(((v&4)<<16>>16))(d=((((d|48)<<16>>16))&255));
+if(((v&8)<<16>>16))(d=((((d|192)<<16>>16))&255));
+put(((((x+((i*2)<<16>>16))<<16>>16))<<16>>16),((d)&255));
+put(((((((x+((i*2)<<16>>16))<<16>>16)+1)<<16>>16))<<16>>16),((d)&255));
+}}(x=((((x+12)<<16>>16))&255));
+(s=(s+1));
+(c=((rd(s))&255));
+}}}
+function number(row,x,v,digits){{if((row!=page?1:0))return;while(digits){(digits=((digits-1)&255));
+letter(((((x+((digits*6)<<16>>16))<<16>>16))&255),((((48+((((v)&65535)%((10)&65535))&65535))&65535))&255));
+(v=((((Math.trunc(((v)&65535)/((10)&65535)))&65535))&65535));
+}}}
+function loadHigh(){{let v=((H.eer((32)))&65535);if((((v)&65535)==((65535)&65535)?1:0))(v=((0)&65535));
+return ((v)&65535);}}
+function saveHigh(v){{H.eew((32),v);
+}}
+function* bootLogo(){{playTune((487));
+for(let t=((0)&255);(t<90?1:0);(t=((t+1)&255))){for((page=((0)&255));(page<8?1:0);(page=((page+1)&255))){if((page<5?1:0)){for(let i=((0)&255);(i<46?1:0);(i=((i+1)&255))){if((i<((t*3)<<16>>16)?1:0))put(((((41+i)<<16>>16))<<16>>16),((rd(((216+((page*46)<<16>>16))+i)))&255));
+}}if((t>16?1:0))text(((6)&255),((28)&255),(496));
+sendStrip();
+}(yield* endFrame());
+if((((t>20?1:0)&&pressed)?1:0))return;}}}
+function* consoleInit(){{(R.CLKPR=(((1<<7))&255));
+(R.CLKPR=((0)&255));
+(R.DDRB=(((((((1<<1)|(1<<3))<<16>>16)|(1<<4))<<16>>16))&255));
+(R.PORTB=(((((1<<3)|(1<<4))<<16>>16))&255));
+(R.TCCR0A=(((1<<1))&255));
+(R.TCCR0B=((5)&255));
+(R.OCR0A=((255)&255));
+(R.TIMSK=((0)&255));
+for(let i=((0)&255);(i<6?1:0);(i=((i+1)&255)))(yield* endFrame());
+i2cStart();
+i2cByte(((120)&255));
+i2cByte(((0)&255));
+for(let i=((0)&255);(((i)&65535)<((25)&65535)?1:0);(i=((i+1)&255)))i2cByte(((rd((462+i)))&255));
+i2cStop();
+(seed=((44257)&65535));
+(yield* bootLogo());
+}}
+const solid=new Uint8Array(56);
+const walls=new Uint8Array(56);
+const path=new Uint8Array(96);
+let headAt=0;
+let tailAt=0;
+let headX=0;
+let headY=0;
+let tailX=0;
+let tailY=0;
+let dir=0;
+let turn1=0;
+let turn2=0;
+let grow=0;
+let foodX=0;
+let foodY=0;
+let eaten=0;
+let level=0;
+let pace=0;
+let score=0;
+let high=0;
+function cellByte(x,y){{return ((((((y*4)<<16>>16)+(((x>>sh(3))<<16>>16)))<<16>>16))&255);}}
+function isSolid(x,y){{return (((((((solid[ix(cellByte(((x)&255),((y)&255)),56,'solid')]>>sh((((x&7)<<16>>16))))<<16>>16))&1)<<16>>16))&255);}}
+function addWall(x,y){{let b=((cellByte(((x)&255),((y)&255)))&255);(walls[ix(b,56,'walls')]=((((walls[ix(b,56,'walls')]|((1<<sh((((x&7)<<16>>16))))<<16>>16))<<16>>16))&255));
+(solid[ix(b,56,'solid')]=((((solid[ix(b,56,'solid')]|((1<<sh((((x&7)<<16>>16))))<<16>>16))<<16>>16))&255));
+}}
+function stepX(x,d){{if((d==0?1:0))(x=((x+1)&255));
+if((d==2?1:0))(x=((x-1)&255));
+return ((x)&255);}}
+function stepY(y,d){{if((d==1?1:0))(y=((y+1)&255));
+if((d==3?1:0))(y=((y-1)&255));
+return ((y)&255);}}
+function remember(d){{let b=((((headAt>>sh(2))&65535))&255);let s=(((((((headAt&3)&65535))*2)&65535))&255);(path[ix(b,96,'path')]=(((((((path[ix(b,96,'path')]&((~(((3<<sh(s))<<16>>16)))<<16>>16))<<16>>16))|(((d<<sh(s))<<16>>16)))<<16>>16))&255));
+(headAt=((headAt+1)&65535));
+if((((headAt)&65535)==((384)&65535)?1:0))(headAt=((0)&65535));
+}}
+function placeHead(x,y){{(headX=((x)&255));
+(headY=((y)&255));
+(solid[ix(cellByte(((x)&255),((y)&255)),56,'solid')]=((((solid[ix(cellByte(((x)&255),((y)&255)),56,'solid')]|((1<<sh((((x&7)<<16>>16))))<<16>>16))<<16>>16))&255));
+}}
+function placeFood(){{let x=((((rnd()&31)<<16>>16))&255);let y=((((((rnd())<<16>>16)%((14)<<16>>16))<<16>>16))&255);for(let n=((0)&65535);(((n)&65535)<((448)&65535)?1:0);(n=((n+1)&65535))){if((isSolid(((x)&255),((y)&255))?0:1)){(foodX=((x)&255));
+(foodY=((y)&255));
+return ((1)&255);}(x=((x+1)&255));
+if((x==32?1:0)){(x=((0)&255));
+(y=((y+1)&255));
+if((y==14?1:0))(y=((0)&255));
+}}return ((0)&255);}}
+function startLevel(){{for(let i=((0)&255);(i<56?1:0);(i=((i+1)&255))){(solid[ix(i,56,'solid')]=((0)&255));
+(walls[ix(i,56,'walls')]=((0)&255));
+}for(let x=((0)&255);(x<32?1:0);(x=((x+1)&255))){addWall(((x)&255),((0)&255));
+addWall(((x)&255),((((14-1)<<16>>16))&255));
+}for(let y=((0)&255);(y<14?1:0);(y=((y+1)&255))){addWall(((0)&255),((y)&255));
+addWall(((((32-1)<<16>>16))&255),((y)&255));
+}let use=((rd((553+level)))&255);for(let i=((0)&255);(i<7?1:0);(i=((i+1)&255))){if((((((use>>sh(i))<<16>>16))&1)<<16>>16)){let p=((525+((i*4)<<16>>16)));let x=((rd(p))&255);let y=((rd((p+1)))&255);for(let n=((rd((p+2)))&255);n;(n=((n-1)&255))){addWall(((x)&255),((y)&255));
+if(rd((p+3)))(y=((y+1)&255));
+else (x=((x+1)&255));
+}}}(headAt=((0)&65535));
+(tailAt=((0)&65535));
+(tailX=((3)&255));
+(tailY=((2)&255));
+placeHead(((3)&255),((2)&255));
+for(let i=((0)&255);(i<3?1:0);(i=((i+1)&255))){remember(((0)&255));
+placeHead(((((headX+1)<<16>>16))&255),((2)&255));
+}(dir=((0)&255));
+(turn1=((0)&255));
+(turn2=((0)&255));
+(grow=((0)&255));
+(eaten=((0)&255));
+(pace=((0)&255));
+placeFood();
+}}
+function stepSnake(){{if(turn1){(dir=(((((((dir+turn1)<<16>>16))&3)<<16>>16))&255));
+(turn1=((turn2)&255));
+(turn2=((0)&255));
+}if(grow){(grow=((grow-1)&255));
+}else {let d=(((((((path[ix(((tailAt>>sh(2))&65535),96,'path')]>>sh(((((((tailAt&3)&65535))*2)&65535))))<<16>>16))&3)<<16>>16))&255);(solid[ix(cellByte(((tailX)&255),((tailY)&255)),56,'solid')]=((((solid[ix(cellByte(((tailX)&255),((tailY)&255)),56,'solid')]&((~(((1<<sh((((tailX&7)<<16>>16))))<<16>>16)))<<16>>16))<<16>>16))&255));
+(tailX=((stepX(((tailX)&255),((d)&255)))&255));
+(tailY=((stepY(((tailY)&255),((d)&255)))&255));
+(tailAt=((tailAt+1)&65535));
+if((((tailAt)&65535)==((384)&65535)?1:0))(tailAt=((0)&65535));
+}let x=((stepX(((headX)&255),((dir)&255)))&255);let y=((stepY(((headY)&255),((dir)&255)))&255);if(isSolid(((x)&255),((y)&255)))return ((0)&255);remember(((dir)&255));
+placeHead(((x)&255),((y)&255));
+if((((x==foodX?1:0)&&(y==foodY?1:0))?1:0)){(score=((((score+((level+1)<<16>>16))&65535))&65535));
+if((eaten<255?1:0))(eaten=((eaten+1)&255));
+(grow=((((grow+2)<<16>>16))&255));
+sfx(((70)&255),((((-8)<<16>>16))<<24>>24),((4)&255));
+if((placeFood()?0:1))return ((0)&255);}return ((1)&255);}}
+function* drawGame(showSnake){{for((page=((0)&255));(page<8?1:0);(page=((page+1)&255))){if((page==0?1:0)){text(((0)&255),((0)&255),(563));
+number(((0)&255),((36)&255),((((level+1)<<16>>16))&65535),((2)&255));
+if((level<9?1:0)){letter(((62)&255),((64)&255));
+number(((0)&255),((70)&255),((((8-eaten)<<16>>16))&65535),((1)&255));
+}number(((0)&255),((98)&255),((score)&65535),((5)&255));
+}else {let y=(((((((page-1)<<16>>16))*2)<<16>>16))&255);for(let half=((0)&255);(half<2?1:0);(half=((half+1)&255))){for(let x=((0)&255);(x<32?1:0);(x=((x+1)&255))){let b=((cellByte(((x)&255),((y)&255)))&255);let m=((((1<<sh((((x&7)<<16>>16))))<<16>>16))&255);let a=((0)&255);let c=((0)&255);if(((walls[ix(b,56,'walls')]&m)<<16>>16)){(a=((15)&255));
+(c=((15)&255));
+}else if(((solid[ix(b,56,'solid')]&m)<<16>>16)){if(showSnake)(a=((7)&255));
+}else if((((x==foodX?1:0)&&(y==foodY?1:0))?1:0)){(a=((2)&255));
+if(((frame&8)<<16>>16))(a=((5)&255));
+}if(half){(a=((((a<<sh(4))<<16>>16))&255));
+(c=((((c<<sh(4))<<16>>16))&255));
+}let px=((((x*4)<<16>>16))&255);(buf[ix(px,128,'buf')]=((((buf[ix(px,128,'buf')]|a)<<16>>16))&255));
+(buf[ix(((px+1)<<16>>16),128,'buf')]=((((buf[ix(((px+1)<<16>>16),128,'buf')]|a)<<16>>16))&255));
+(buf[ix(((px+2)<<16>>16),128,'buf')]=((((buf[ix(((px+2)<<16>>16),128,'buf')]|a)<<16>>16))&255));
+(buf[ix(((px+3)<<16>>16),128,'buf')]=((((buf[ix(((px+3)<<16>>16),128,'buf')]|c)<<16>>16))&255));
+if(((((showSnake&&(x==headX?1:0))?1:0)&&(y==headY?1:0))?1:0)){let eyes=((5)&255);if((dir==1?1:0))(eyes=((4)&255));
+if((dir==3?1:0))(eyes=((1)&255));
+if(half)(eyes=((((eyes<<sh(4))<<16>>16))&255));
+if((dir!=0?1:0))(buf[ix(px,128,'buf')]=((((buf[ix(px,128,'buf')]&((~eyes)<<16>>16))<<16>>16))&255));
+if((dir!=2?1:0))(buf[ix(((px+2)<<16>>16),128,'buf')]=((((buf[ix(((px+2)<<16>>16),128,'buf')]&((~eyes)<<16>>16))<<16>>16))&255));
+}if(((((((((solid[ix(b,56,'solid')]&m)<<16>>16))?0:1)&&(x==foodX?1:0))?1:0)&&(y==foodY?1:0))?1:0)){let mid=((7)&255);if(((frame&8)<<16>>16))(mid=((2)&255));
+if(half)(mid=((((mid<<sh(4))<<16>>16))&255));
+(buf[ix(((px+1)<<16>>16),128,'buf')]=(((((((buf[ix(((px+1)<<16>>16),128,'buf')]&((~a)<<16>>16))<<16>>16))|mid)<<16>>16))&255));
+}}(y=((y+1)&255));
+}}sendStrip();
+}(yield* endFrame());
+}}
+function* levelScreen(){{playTune((509));
+for(let t=((0)&255);(t<55?1:0);(t=((t+1)&255))){for((page=((0)&255));(page<8?1:0);(page=((page+1)&255))){bigText(((1)&255),((34)&255),(569));
+number(((4)&255),((58)&255),((((level+1)<<16>>16))&65535),((2)&255));
+if((level==9?1:0))text(((6)&255),((28)&255),(575));
+else if(level)text(((6)&255),((46)&255),(588));
+sendStrip();
+}(yield* endFrame());
+}}}
+function* playLevel(){{startLevel();
+while((((level==9?1:0)||(eaten<8?1:0))?1:0)){if(pressed){let t=((1)&255);if(((pressed&1)<<16>>16))(t=((3)&255));
+if(turn1)(turn2=((t)&255));
+else (turn1=((t)&255));
+}(pace=((((pace+((14+((level*3)<<16>>16))<<16>>16))<<16>>16))&255));
+if((pace>=100?1:0)){(pace=((((pace-100)<<16>>16))&255));
+if((stepSnake()?0:1)){sfx(((60)&255),((12)<<24>>24),((12)&255));
+for(let i=((0)&255);(i<40?1:0);(i=((i+1)&255)))(yield* drawGame(((((i&4)<<16>>16))&255)));
+return ((0)&255);}}(yield* drawGame(((1)&255)));
+}return ((1)&255);}}
+function* gameOver(){{let record=((0)&255);if((((score)&65535)>((high)&65535)?1:0)){(high=((score)&65535));
+saveHigh(((high)&65535));
+(record=((1)&255));
+}playTune((516));
+let t=((0)&255);while((((t<30?1:0)||(pressed?0:1))?1:0)){if((t<255?1:0))(t=((t+1)&255));
+for((page=((0)&255));(page<8?1:0);(page=((page+1)&255))){bigText(((0)&255),((10)&255),(595));
+text(((3)&255),((25)&255),(605));
+number(((3)&255),((91)&255),((((level+1)<<16>>16))&65535),((2)&255));
+text(((4)&255),((25)&255),(611));
+number(((4)&255),((73)&255),((score)&65535),((5)&255));
+text(((5)&255),((25)&255),(617));
+number(((5)&255),((73)&255),((high)&65535),((5)&255));
+if(((record&&(((frame&8)<<16>>16)))?1:0))text(((7)&255),((34)&255),(622));
+sendStrip();
+}(yield* endFrame());
+}}}
+function* titleScreen(){{while(1){for((page=((0)&255));(page<8?1:0);(page=((page+1)&255))){bigPicture(((8)<<16>>16),((0)<<16>>16),(446));
+bigText(((0)&255),((52)&255),(633));
+bigText(((2)&255),((52)&255),(639));
+text(((5)&255),((34)&255),(645));
+number(((5)&255),((64)&255),((high)&65535),((5)&255));
+if(((frame&16)<<16>>16))text(((7)&255),((31)&255),(650));
+sendStrip();
+}(yield* endFrame());
+(seed=((((seed+77)&65535))&65535));
+if((((seed)&65535)==((0)&65535)?1:0))(seed=((1)&65535));
+if(pressed)return;}}}
+function* main(){{(yield* consoleInit());
+(high=((loadHigh())&65535));
+while(1){(yield* titleScreen());
+(level=((0)&255));
+(score=((0)&65535));
+(yield* levelScreen());
+while((yield* playLevel())){(level=((level+1)&255));
+(yield* levelScreen());
+}(yield* gameOver());
+}}}
+;return{main,get:()=>({buf,page,frame,held,pressed,seed,sndPeriod,sndTime,sndSlide,tune,solid,walls,path,headAt,tailAt,headX,headY,tailX,tailY,dir,turn1,turn2,grow,foodX,foodY,eaten,level,pace,score,high}),set:(k,v)=>{if(k=='page')page=v;if(k=='frame')frame=v;if(k=='held')held=v;if(k=='pressed')pressed=v;if(k=='seed')seed=v;if(k=='sndPeriod')sndPeriod=v;if(k=='sndTime')sndTime=v;if(k=='sndSlide')sndSlide=v;if(k=='tune')tune=v;if(k=='headAt')headAt=v;if(k=='tailAt')tailAt=v;if(k=='headX')headX=v;if(k=='headY')headY=v;if(k=='tailX')tailX=v;if(k=='tailY')tailY=v;if(k=='dir')dir=v;if(k=='turn1')turn1=v;if(k=='turn2')turn2=v;if(k=='grow')grow=v;if(k=='foodX')foodX=v;if(k=='foodY')foodY=v;if(k=='eaten')eaten=v;if(k=='level')level=v;if(k=='pace')pace=v;if(k=='score')score=v;if(k=='high')high=v;}}}};
+const TREK_PLANS=["2222222223222222222232222222222222232322233322222222222232322222232222222222322222332232222222222232222222222222322222222312","22222223322232222332222222232222222223222222223222222222332222232222233222222222222222222222222223233322232222332232222232232","2222222223232222223222222222232222223222322222322322222232222222223222222222322222222222222233222223222222222233222332322232","22222223222202022222322223322222232223222232222332222332322232222223322222233222223222222222232222222222322223323222322322232","2222222222223222222322222223222222223222322222222222322222322232202201222222222222232223222232222322222232222322222322222222312","22222222233222223222222222223322222223222222223222222222232223222202223222220222223322222322222332222223322222222222233232232","22322222222222322222202023222232222222222322223222232222322223322222222222322322222322222222222222222233222222223322223232232","22322222222222222322232222223222222222232222232222222232202022222222222222322233222223322222223222222232222222232222332322232","222222222222322232223222232222222222322220022322223222332222222222232222223222233222222322222332222222222222222222222222222312","2222222222322223222223222222222332232222222322233222222322222222322222323222222222322222222332222222322232222222222222222312"];
+// Demo players. Each gets the game's variables and returns the buttons to hold (1 left, 2 right).
+function idle(S,key,n){if(S.k!==key){S.k=key;S.same=0}else S.same++;return S.same>0&&S.same%n==0}
+const TREK=typeof require=='undefined'?TREK_PLANS:[...Array(10)].map((_,i)=>require('fs').readFileSync('logo/plan'+i+'.txt','utf8'));
+const BOTS={
+Nova_Trooper(g,S){if(idle(S,[g.dist,g.bossX,g.heroY,g.bossTime].join(),110))return 2;if(S.same>12)return 0;
+ const wx=g.dist+22,hole=x=>{if(x<200||x>=g.goal)return 0;const t=x>>3,w=g.level>4?3:2;if((t&15)>=w)return 0;const k=((t>>4)+g.level)&3;return g.level<3?k==1:k!=0};
+ let j=hole(wx+6);const gr=g.heroY>=640,hy=g.heroY>>4;
+ for(let i=0;i<4;i++){const t=g.foeType[i];if(t&&t<5&&g.foeX[i]<44&&g.foeX[i]>14&&g.foeY[i]>28)j=1}
+ for(let i=0;i<6;i++)if(g.bulDX[i]&&g.bulX[i]<46&&g.bulX[i]>16&&g.bulY[i]>hy-2&&g.bulY[i]<hy+20)j=1;
+ if(g.bossHp&&g.bossX<95&&g.bossY<14&&gr&&g.frame%20==0)j=1;
+ S.h=S.h||0;if(j&&!S.h&&(gr||g.heroV>0&&g.jumps<2))S.h=14;const b=2|(S.h>1?1:0);if(S.h)S.h--;return b},
+Cosmo_Snake(g,S){const key=[g.headX,g.headY,g.level,g.score].join();const moved=S.k!==key;if(idle(S,key,110))return 2;if(!moved||S.b){S.b=0;if(S.todo&&!moved){S.b=S.todo;S.todo=0;return S.b}if(!moved)return 0}
+ const sol=(x,y)=>(g.solid[y*4+(x>>3)]>>(x&7))&1,D=[[1,0],[0,1],[-1,0],[0,-1]],len=(g.headAt-g.tailAt+384)%384+1;
+ const bfs=(sx,sy)=>{if(sx<0||sy<0||sx>31||sy>13||sol(sx,sy))return[-1,0];const d={},q=[[sx,sy]];d[sx+','+sy]=0;let hit=-1;for(const[x,y]of q){const c=d[x+','+y];if(x==g.foodX&&y==g.foodY)hit=c;for(const[a,b]of D){const X=x+a,Y=y+b,k=X+','+Y;if(!(k in d)&&X>=0&&Y>=0&&X<32&&Y<14&&!sol(X,Y)){d[k]=c+1;q.push([X,Y])}}}return[hit,q.length]};
+ let best=0,bs=-1e9;for(const u of[0,1,3]){const e=(g.dir+u)&3,[h,n]=bfs(g.headX+D[e][0],g.headY+D[e][1]);const s=n==0?-1e9:n<len+3?n-5000:h<0?n-1000:1000-h;if(s>bs){bs=s;best=u}}
+ S.todo=0;const b=best==1?2:best==3?1:0;if(b&&S.last){S.last=0;S.todo=b;return 0}S.last=b;S.b=b;return b},
+Nebula_Patrol(g,S){if(idle(S,g.ticks,80))return 2;if(S.same>3)return 0;const x=g.shipX;
+ const danger=(px,extra=0)=>{let d=0;for(let i=0;i<6;i++)if(g.bulY[i]>24&&g.bulX[i]>px-3-extra&&g.bulX[i]<px+10+extra)d+=g.bulY[i];
+  for(let i=0;i<7;i++){const t=g.foeType[i];if(t&&t<6&&g.foeY[i]>30&&g.foeX[i]>px-11&&g.foeX[i]<px+11)d+=g.foeY[i]}return d};
+ let want=x;if(g.giftY>15)want=g.giftX;else if(g.bossHp)want=g.bossX+12;else{let b=-1;for(let i=0;i<7;i++){const t=g.foeType[i];if(t&&t<6&&g.foeY[i]>b&&g.foeY[i]<42){b=g.foeY[i];want=g.foeX[i]}}}
+ let best=0,bs=1e9;for(const m of[0,-1,1]){let c=0;for(const k of[6,14,24]){const px=Math.max(0,Math.min(119,x+m*k));c+=danger(px)*4}c+=Math.abs(Math.max(0,Math.min(119,x+m*4))-want);if(c<bs){bs=c;best=m}}
+ const lined=(a,w)=>x+4>=a&&x+4<a+w;let hit=g.bossHp?lined(g.bossX,32):0;for(let i=0;i<7;i++){const t=g.foeType[i];if(t&&t<6&&g.foeY[i]>2&&g.foeY[i]<50&&lined(g.foeX[i]-2,12))hit=1}
+ if(danger(x)<60&&hit)return 3;return best<0?1:best>0?2:0},
+// Prism Raider: walks to the nearest spot and heading from which a shot reaches a reactor
+Prism_Raider(g,S){if(idle(S,[g.tankX[0],g.tankY[0],g.score,g.shotX[0],g.ticks].join(),110))return 2;
+ const live=S.t!==g.ticks;S.t=g.ticks;if(!live||!g.tankKind[0])return 0;if(S.tapped){S.tapped=0;return 0}
+ const D=[[1,0],[0,1],[-1,0],[0,-1]],at=(x,y)=>x<0||y<0||x>15||y>6?1:g.cells[y*16+x]&7,cx=(g.tankX[0]+4)>>3,cy=(g.tankY[0]+4)>>3,d=g.want;
+ const trace=(x,y,e)=>{for(let n=0;n<50;n++){x+=D[e][0];y+=D[e][1];const c=at(x,y);if(c==1)return 0;if(c==2)return 2;if(c==3)return 3;if(n<9)for(let i=1;i<5;i++)if(g.tankKind[i]&&((g.tankX[i]+4)>>3)==x&&((g.tankY[i]+4)>>3)==y)return 9;if(c==4)e=3-e;if(c==5)e^=1}return 0};
+ const turn=e=>{const r=(e-d)&3;if(!r)return 0;S.tapped=1;return r==3?1:2};
+ const settled=g.tankDir[0]==d;if(!settled&&S.wait!==0){S.wait=(S.wait||9)-1;return 0}S.wait=undefined;
+ if(!g.reactors)return 0;
+ const here=trace(cx,cy,d);if(here==9||here==3)return 3;
+ for(const u of[1,3,2])if(trace(cx,cy,(d+u)&3)==9&&((g.tankX[0]|g.tankY[0])&7)<3)return turn((d+u)&3);
+ // cheapest way over cells and headings
+ const best={},q=[[0,cx,cy,d,-1]];while(q.length){q.sort((a,b)=>a[0]-b[0]);const[c,x,y,e,f]=q.shift(),k=x+','+y+','+e;if(k in best)continue;best[k]=1;
+  if(c&&trace(x,y,e)==3){if(f==4)return at(cx+D[d][0],cy+D[d][1])==2?3:0;return f==5?turn((d+1)&3):turn((d+3)&3)}
+  const F=n=>f<0?n:f;q.push([c+3,x,y,(e+1)&3,F(5)],[c+3,x,y,(e+3)&3,F(6)]);const X=x+D[e][0],Y=y+D[e][1],o=at(X,Y);if(o==0||o==6)q.push([c+2,X,Y,e,F(4)]);if(o==2)q.push([c+4,X,Y,e,F(4)])}
+ return 3},
+// Comet Hauler: dodges, lines up, shoots, picks up pods
+Comet_Hauler(g,S){if(idle(S,g.scroll,80))return 2;if(S.same>3)return 0;const y=g.shipY,P=[0,2,4,6,9,12,13,12,9,7,6,4,3,2,2,4,7,10,13,14,14,11,8,5,3,1,0,0,3,5,4,2],L=g.level;
+ const fl=x=>L<2?0:P[(((g.scroll+x)>>3)+L)&31]>>(L<5?1:0),rf=x=>L<4?0:P[(((g.scroll+x)>>3)+11+L*3)&31]>>(L<8?1:0);
+ // cost of following a height plan: move m for k frames, then stay
+ const cost=(m,k)=>{let c=0,py=y;for(let t=1;t<34;t++){if(t<=k)py=Math.max(8,Math.min(56,py+m*(t<4?1:2)));const x=38+t;if(py<9+rf(38+t)||py>55-fl(38+t))c+=60/t+4;
+  for(let i=0;i<6;i++){const v=g.bulX[i]-2*t;if(g.bulX[i]&&v>31&&v<44){const by=g.bulY[i]+g.bulV[i]*t/2;if(by>py-2&&by<py+9)c+=40}const f=g.foeKind[i];if(f&&f<6){const fx=g.foeX[i]-t*[0,1,1.5,1,.5,2][f];if(Math.abs(fx-42)<9&&Math.abs(g.foeY[i]-py)<10)c+=30}}}return[c,py]};
+ let want=30;const near=g.looseX>44&&g.pods<3;if(g.bossHp)want=g.bossY+12;let b=999;if(!g.bossHp)for(let i=0;i<6;i++){const f=g.foeKind[i];if(f&&f<6&&g.foeX[i]>50&&g.foeX[i]<b){b=g.foeX[i];want=g.foeY[i]}}if(near&&g.looseX<110)want=g.looseY;
+ let best=null;for(const[m,k]of[[0,0],[-1,5],[1,5],[-1,10],[1,10],[-1,18],[1,18]]){const[c,py]=cost(m,k);const s=c*10+Math.abs(py-want)+k*.1;if(!best||s<best[0])best=[s,m]}
+ const m=best[1];let hit=g.bossHp&&y+3>=g.bossY&&y<g.bossY+29;for(let i=0;i<6;i++){const f=g.foeKind[i];if(f&&f<6&&g.foeX[i]>44&&g.foeX[i]<134&&Math.abs(g.foeY[i]-y)<5)hit=1}
+ if(cost(0,0)[0]<20&&hit)return 3;return m<0?1:m>0?2:0},
+// Tinker Trek replays a run found by tools/solve.js
+Tinker_Trek(g,S){if(idle(S,g.ticks+','+g.level+','+g.charge,110))return 2;const live=g.ticks!==S.t;S.t=g.ticks;if(!live)return 0;return+(TREK[g.level]||'')[(g.ticks-1)>>2]||0}};
+if(typeof module!='undefined')module.exports=BOTS;
+
+let active=null,ac=null;const all=[];
+for(const [id,name,desc,a,b] of LIST){const el=document.createElement('section');el.innerHTML='<h2></h2><p></p><canvas width="128" height="64"></canvas><div class="pad"><button></button><button></button></div><div class="row"><button class="who">Play it myself</button><button class="snd">Sound on</button><button class="re">Restart</button></div>';
+el.querySelector('h2').textContent=name;el.querySelector('p').textContent=desc;const pad=el.querySelectorAll('.pad button');pad[0].textContent=a;pad[1].textContent=b;el.querySelector('canvas').setAttribute('aria-label',name+' screen');
+document.querySelector('main').append(el);const cx=el.querySelector('canvas').getContext('2d'),img=cx.createImageData(128,64);
+const G={id,el,pad,btn:0,human:false,sound:false,ee:{},snd:el.querySelector('.snd'),who:el.querySelector('.who')};all.push(G);
+const H={eer:k=>G.ee[k]??65535,eew:(k,v)=>{G.ee[k]=v},strip(p,buf){for(let x=0;x<128;x++)for(let y=0;y<8;y++){const o=((p*8+y)*128+x)*4,on=buf[x]>>y&1;img.data[o]=on?205:3;img.data[o+1]=on?238:6;img.data[o+2]=on?255:9;img.data[o+3]=255}}};
+G.start=()=>{G.R={get PINB(){return(G.btn&1?1:0)|(G.btn&2?4:0)},get TIFR(){return 16},set TIFR(v){},PORTB:0,TCCR1:0,OCR1C:0};G.m=GAMES[id](G.R,H);G.g=G.m.main();G.b={}};G.start();
+G.tick=()=>{if(!G.human)G.btn=BOTS[id](G.m.get(),G.b);G.g.next();cx.putImageData(img,0,0);pad[0].classList.toggle('down',!!(G.btn&1));pad[1].classList.toggle('down',!!(G.btn&2));
+ if(G.osc){G.gain.gain.value=G.R.TCCR1?.04:0;if(G.R.TCCR1)G.osc.frequency.value=8e6/128/(G.R.OCR1C+1)}};
+G.take=h=>{for(const o of all){o.human=o===G&&h;o.btn=0;o.el.classList.toggle('on',o.human);o.who.textContent=o.human?'Watch the demo':'Play it myself'}active=h?G:null};
+G.who.onclick=()=>{const h=!G.human;G.take(h);if(h)G.start()};el.querySelector('.re').onclick=G.start;
+G.snd.onclick=()=>{const w=!G.osc;for(const o of all)if(o.osc){o.osc.stop();o.osc=null;o.snd.textContent='Sound on'}if(w){ac=ac||new AudioContext();ac.resume();G.osc=ac.createOscillator();G.osc.type='square';G.gain=ac.createGain();G.gain.gain.value=0;G.osc.connect(G.gain).connect(ac.destination);G.osc.start();G.snd.textContent='Sound off'}};
+pad.forEach((p,i)=>{const bit=1<<i;p.onpointerdown=e=>{p.setPointerCapture(e.pointerId);if(!G.human)G.take(true);G.btn|=bit};p.onpointerup=p.onpointercancel=()=>{if(G.human)G.btn&=~bit}})}
+const keys={ArrowLeft:1,ArrowRight:2};onkeydown=e=>{if(active&&keys[e.key]){active.btn|=keys[e.key];e.preventDefault()}};onkeyup=e=>{if(active&&keys[e.key])active.btn&=~keys[e.key]};onblur=()=>{if(active)active.btn=0};
+let last=performance.now(),acc=0;function loop(t){acc=Math.min(acc+t-last,150);last=t;while(acc>=32.768){acc-=32.768;for(const G of all)G.tick()}requestAnimationFrame(loop)}requestAnimationFrame(loop);
+</script></body></html>

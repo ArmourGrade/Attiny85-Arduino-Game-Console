@@ -30,6 +30,24 @@ Before soldering the Battery holder you should put a little solder on the PAD th
 The firmware used in the project is from: https://github.com/andyhighnumber/Attiny-Arduino-Games
 
 
+## Games added
+
+Six original games for this console are now in the [games](games) folder. All of them use the two buttons and save the high score.
+
+| Game | What it is |
+|---|---|
+| [Nova Trooper](games/Nova_Trooper) | Run and gun, 10 levels with 10 bosses |
+| [Nebula Patrol](games/Nebula_Patrol) | Space shooter, 10 sectors |
+| [Tinker Trek](games/Tinker_Trek) | Robot platform game, 10 levels |
+| [Cosmo Snake](games/Cosmo_Snake) | Snake, 10 levels, each one faster |
+| [Prism Raider](games/Prism_Raider) | Tank raid, 10 mazes |
+| [Comet Hauler](games/Comet_Hauler) | Side-scrolling space shooter, 10 routes |
+
+The controls and programming steps are in the [games README](games/README.md). To try the games without a console, download [preview.html](games/preview.html) and open it in a browser.
+
+Note: the games have been tested in simulation, but not yet on the real console. Click Verify in the Arduino IDE before programming the chip.
+
+
 ## Bill of Materials
 1. SSD1306 OLED with I2C
 2. Attiny85_20PU
