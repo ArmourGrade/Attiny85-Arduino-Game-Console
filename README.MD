@@ -45,7 +45,7 @@ Six original games for this console are now in the [games](games) folder. All of
 
 The controls and programming steps are in the [games README](games/README.md). To try the games without a console, download [preview.html](games/preview.html) and open it in a browser.
 
-Note: the games have been tested in simulation, but not yet on the real console. Click Verify in the Arduino IDE before programming the chip.
+The games have been played on the real console.
 
 
 ## Bill of Materials
