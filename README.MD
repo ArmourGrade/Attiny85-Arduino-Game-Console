@@ -43,6 +43,16 @@ Six original games for this console are now in the [games](games) folder. All of
 | [Prism Raider](games/Prism_Raider) | Tank raid, 10 mazes |
 | [Comet Hauler](games/Comet_Hauler) | Side-scrolling space shooter, 10 routes |
 
+### Screenshots
+
+| Nova Trooper | Nebula Patrol |
+|:---:|:---:|
+| [![Nova Trooper screenshot](Images/games/Nova_Trooper.png)](games/Nova_Trooper) | [![Nebula Patrol screenshot](Images/games/Nebula_Patrol.png)](games/Nebula_Patrol) |
+| **Tinker Trek** | **Cosmo Snake** |
+| [![Tinker Trek screenshot](Images/games/Tinker_Trek.png)](games/Tinker_Trek) | [![Cosmo Snake screenshot](Images/games/Cosmo_Snake.png)](games/Cosmo_Snake) |
+| **Prism Raider** | **Comet Hauler** |
+| [![Prism Raider screenshot](Images/games/Prism_Raider.png)](games/Prism_Raider) | [![Comet Hauler screenshot](Images/games/Comet_Hauler.png)](games/Comet_Hauler) |
+
 The controls and programming steps are in the [games README](games/README.md). To try the games without a console, download [preview.html](games/preview.html) and open it in a browser.
 
 The games have been played on the real console.
